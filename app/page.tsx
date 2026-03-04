@@ -1,65 +1,130 @@
-import Image from "next/image";
+import { getSiteConfig } from "@/lib/site-config";
+import { CardItem } from "@/components/ui/CardItem";
+import * as messiCards from "@/data/messi";
 
 export default function Home() {
+  const siteConfig = getSiteConfig();
+  
+  // Map section IDs to their card data
+  const sectionCards: Record<string, any[]> = {
+    "emergence": messiCards.emergenceCards,
+    "ascent": messiCards.ascentCards,
+    "dominance": messiCards.dominanceCards,
+    "international-pursuit": messiCards.internationalPursuitCards,
+    "credence": messiCards.credenceCards,
+    "culmination": messiCards.culminationCards,
+    "reverence": messiCards.reverenceCards,
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+    <>
+      <div className="container mx-auto px-4 py-24 md:py-32">
+      {/* Hero Section */}
+      <section className="mb-24 text-center">
+        <h1 
+          className="mb-8 text-7xl md:text-8xl font-normal leading-tight"
+          style={{ 
+            fontFamily: "var(--font-pinyon-script)",
+            color: siteConfig.theme.primary 
+          }}
+        >
+          {siteConfig.name}
+        </h1>
+        <p className="mx-auto max-w-3xl text-lg md:text-xl font-light leading-relaxed tracking-wide text-foreground/80">
+          {siteConfig.metadata.description}
+        </p>
+        
+        {/* Navigation Pills */}
+        <style dangerouslySetInnerHTML={{__html: `
+          .nav-pill-${siteConfig.id} {
+            border-color: ${siteConfig.theme.primary};
+            color: ${siteConfig.theme.primary};
+          }
+          .nav-pill-${siteConfig.id}:hover {
+            background-color: ${siteConfig.theme.primary};
+            color: #ffffff;
+          }
+        `}} />
+        <nav className="mt-48 flex flex-wrap justify-center gap-3">
+          <a href="#emergence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Emergence
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href="#ascent" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Ascent
           </a>
-        </div>
-      </main>
+          <a href="#dominance" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Dominance
+          </a>
+          <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            International Pursuit
+          </a>
+          <a href="#credence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Credence
+          </a>
+          <a href="#culmination" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Culmination
+          </a>
+          <a href="#reverence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+            Reverence
+          </a>
+        </nav>
+      </section>
     </div>
+
+    {/* Narrative Sections */}
+    {siteConfig.narrativeSections.map((section) => (
+      <section 
+        key={section.id} 
+        id={section.id}
+        className="w-full"
+      >
+        {/* Gradient Header */}
+        <div 
+          className="w-full pt-12 pb-8 md:pt-16 md:pb-12"
+          style={{ 
+            background: `linear-gradient(to bottom, ${siteConfig.theme.primary} 0%, #ffffff 100%)`
+          }}
+        >
+          <div className="container mx-auto px-4">
+            <h2 
+              className="mb-8 text-7xl md:text-8xl font-normal text-center text-white leading-tight"
+              style={{ fontFamily: "var(--font-pinyon-script)" }}
+            >
+              {section.title}
+            </h2>
+            <div 
+              className="mx-auto max-w-5xl backdrop-blur-xl bg-white/20 border border-white/40 rounded-2xl px-8 py-6 md:px-12 md:py-8"
+              style={{ backdropFilter: "blur(16px)" }}
+            >
+              <p className="text-center text-base md:text-lg font-light leading-relaxed text-gray-900 mb-6">
+                {section.description}
+              </p>
+              {section.description2 && (
+                <p className="text-center text-base md:text-lg font-light leading-relaxed text-gray-900">
+                  {section.description2}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        {/* Card Container - White Background */}
+        <div className="w-full bg-white py-8 md:py-12">
+          <div className="container mx-auto px-4 space-y-8">
+            {/* Render cards from data */}
+            {sectionCards[section.id]?.length > 0 ? (
+              sectionCards[section.id].map((card, index) => (
+                <CardItem key={index} {...card} />
+              ))
+            ) : (
+              <p className="text-center text-gray-500 italic">
+                No cards available for this section yet.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+    </>
   );
 }

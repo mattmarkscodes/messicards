@@ -1,0 +1,20 @@
+# Netlify Configuration for Multi-Site Deployment
+# This file provides the base configuration for all three sites
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Environment variables should be set in Netlify UI for each site:
+# - NEXT_PUBLIC_SITE_ID = "messi" | "beckham" | "ronaldo"
+
+# Example deployment setup:
+# 1. Create three separate Netlify sites
+# 2. Connect each to the same GitHub repository
+# 3. Set NEXT_PUBLIC_SITE_ID environment variable for each:
+#    - messicards.com: NEXT_PUBLIC_SITE_ID=messi
+#    - beckhamcards.com: NEXT_PUBLIC_SITE_ID=beckham
+#    - ronaldocards.com: NEXT_PUBLIC_SITE_ID=ronaldo
