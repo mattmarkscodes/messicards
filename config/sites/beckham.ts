@@ -28,6 +28,7 @@ const beckhamConfig: SiteConfig = {
       "LA Galaxy",
     ],
   },
+  navigation: sharedNavigation,
   narrativeSections: [
     {
       id: "emergence",
@@ -48,11 +49,6 @@ const beckhamConfig: SiteConfig = {
       id: "international-pursuit",
       title: "International Pursuit",
       description: "Three World Cups and the England captaincy. International tournament campaigns preserved in exclusive national team cards and memorabilia.",
-    },
-    {
-      id: "credence",
-      title: "Credence",
-      description: "Galáctico status at Real Madrid. Recognition among football's elite, captured in rare Spanish league cards and limited editions.",
     },
     {
       id: "culmination",

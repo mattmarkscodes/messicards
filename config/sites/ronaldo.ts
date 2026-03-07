@@ -72,11 +72,6 @@ const ronaldoConfig: SiteConfig = {
       description: "Leading Portugal to glory. Euro 2016 triumph and becoming the all-time international top scorer, preserved in exclusive national team cards.",
     },
     {
-      id: "credence",
-      title: "Credence",
-      description: "Italian excellence at Juventus. Serie A dominance and continued brilliance in his 30s, captured in rare Italian league collectibles.",
-    },
-    {
       id: "culmination",
       title: "Culmination",
       description: "Return to Manchester and beyond. Full-circle moments and record-breaking achievements, celebrated in special edition cards.",
