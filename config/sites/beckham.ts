@@ -5,6 +5,20 @@ const beckhamConfig: SiteConfig = {
   id: "beckham",
   name: "The Beckham Card Collection",
   domain: "beckhamcards.com",
+  player: {
+    name: "Beckham",
+    fullName: "David Beckham",
+    bio: "Widely regarded as one of the greatest players of all time, Messi has won a record eight Ballon d'Or awards and led Argentina to World Cup glory in 2022.",
+    nationality: "Argentina",
+    position: "Forward",
+    achievements: [
+      "8x Ballon d'Or Winner",
+      "2022 FIFA World Cup Champion",
+      "4x UEFA Champions League Winner",
+      "10x La Liga Champion",
+      "All-time top scorer for Barcelona",
+    ],
+  },
   theme: {
     primary: "#C8102E", // England red
     secondary: "#012169", // England blue
@@ -29,6 +43,12 @@ const beckhamConfig: SiteConfig = {
     ],
   },
   navigation: sharedNavigation,
+  social: {
+    twitter: "https://twitter.com/cristiano",
+    instagram: "https://instagram.com/cristiano",
+    facebook: "https://facebook.com/cristiano",
+    youtube: "https://youtube.com/c/cristiano",
+  },
   narrativeSections: [
     {
       id: "emergence",

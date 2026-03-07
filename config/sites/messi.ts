@@ -43,6 +43,12 @@ const messiConfig: SiteConfig = {
     ],
   },
   navigation: sharedNavigation,
+  social: {
+    twitter: "https://twitter.com/cristiano",
+    instagram: "https://instagram.com/cristiano",
+    facebook: "https://facebook.com/cristiano",
+    youtube: "https://youtube.com/c/cristiano",
+  },
   narrativeSections: [
     {
       id: "emergence",
