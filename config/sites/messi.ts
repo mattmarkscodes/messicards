@@ -28,7 +28,7 @@ const messiConfig: SiteConfig = {
   metadata: {
     title: "The Messi Card Collection",
     description:
-      "This collection documents Lionel Messi's full arc — emergence, ascent, dominance, international pursuit, credence, culmination, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
+      "This collection documents Lionel Messi's full arc — emergence, ascent, dominance, international pursuit, culmination, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
     ogImage: "/messi/og-image.jpg",
     keywords: [
       "Messi cards",
