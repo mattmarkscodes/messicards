@@ -43,11 +43,6 @@ const messiConfig: SiteConfig = {
     ],
   },
   navigation: sharedNavigation,
-  social: {
-    twitter: "https://twitter.com/leomessi",
-    instagram: "https://instagram.com/leomessi",
-    facebook: "https://facebook.com/leomessi",
-  },
   narrativeSections: [
     {
       id: "emergence",
@@ -55,7 +50,7 @@ const messiConfig: SiteConfig = {
       description:
       "We commence with the era of emergence, a period that captures Messi before his inevitable rise to stardom. These cards characterize his arrival: the raw energy of his youth and the first tangible evidence of an unprecedented talent entering the sport.",
       description2:
-      "Messi’s most sought-after and valuable cards belong to this era. Most notable are the 2004-2005 Megacracks cards, including the universally recognized “true rookie” card, the #71bis. The Barcelona team set features three cards: the #35 Base, #62 Acción, and #89 Autografó.",
+      "Messi’s most sought-after and valuable cards belong to this era. Most notable are the 2004-2005 Megacracks cards, including the universally recognized “true rookie” card, the #71 BIS. Megacracks also released a Barcelona team set that features three cards: the #35 Base, #62 Acción, and #89 Autografó.",
     },
     {
       id: "ascent",
@@ -74,12 +69,6 @@ const messiConfig: SiteConfig = {
       title: "International Pursuit",
       description:
       "This section characterizes the long, unresolved chase — greatness proven at club level, but still searching for legitimacy on the world’s biggest stage. With representation from all five World Cups that Messi has participated in, these cards depict effort, responsibility, expectation, and burden. Continuous motion and pursuit without immediate resolution.",
-    },
-    {
-      id: "credence",
-      title: "Credence",
-      description:
-      "Credence is not about achievement; it’s about belief that is no longer questioned. This section exists after doubt and before legacy. It answers the question: Who is allowed to speak with final authority? Credence is granted, not chased.",
     },
     {
       id: "culmination",

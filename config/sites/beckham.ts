@@ -5,20 +5,6 @@ const beckhamConfig: SiteConfig = {
   id: "beckham",
   name: "The Beckham Card Collection",
   domain: "beckhamcards.com",
-  player: {
-    name: "Beckham",
-    fullName: "David Robert Joseph Beckham",
-    bio: "An English football icon known for his exceptional crossing ability and free-kick prowess. Beckham became a global ambassador for the sport and a cultural phenomenon.",
-    nationality: "England",
-    position: "Midfielder",
-    achievements: [
-      "6x Premier League Champion",
-      "1x UEFA Champions League Winner",
-      "1x La Liga Champion",
-      "2x MLS Cup Winner",
-      "England's most capped outfield player",
-    ],
-  },
   theme: {
     primary: "#C8102E", // England red
     secondary: "#012169", // England blue
@@ -43,11 +29,6 @@ const beckhamConfig: SiteConfig = {
     ],
   },
   navigation: sharedNavigation,
-  social: {
-    twitter: "https://twitter.com/davidbeckham",
-    instagram: "https://instagram.com/davidbeckham",
-    facebook: "https://facebook.com/davidbeckham",
-  },
   narrativeSections: [
     {
       id: "emergence",

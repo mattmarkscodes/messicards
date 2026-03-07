@@ -69,52 +69,56 @@ export function CardItem({
   return (
     <>
       <div 
-        className="backdrop-blur-xl rounded-2xl p-6 md:p-8 max-w-5xl mx-auto"
+        className="backdrop-blur-xl rounded-2xl p-4 sm:p-5 md:p-6 lg:p-8 max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl mx-auto"
         style={{ 
           backdropFilter: "blur(16px)",
           ...glassStyle
         }}
       >
-        <div className="flex flex-col md:flex-row gap-6 md:gap-8">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6 lg:gap-8">
         {/* Card Images */}
-        <div className="flex gap-4 md:gap-6 flex-shrink-0">
+        <div className="flex gap-4 flex-shrink-0 w-full lg:w-auto justify-center lg:justify-start">
           {/* Front of Card */}
           <div 
-            className="relative bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
-            style={{ width: '220px', height: '370px' }}
+            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full lg:max-w-[220px] lg:w-[220px]"
             onClick={() => frontImage && openLightbox(0)}
           >
             {frontImage ? (
               <Image
                 src={frontImage}
                 alt={`${title} - Front`}
-                fill
-                className="object-cover"
-                sizes="220px"
+                width={220}
+                height={370}
+                className="w-full h-auto"
+                sizes="(max-width: 1024px) 100vw, 220px"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm">
-                Front
+              <div className="w-full" style={{ paddingBottom: '168.18%' }}>
+                <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
+                  Front
+                </div>
               </div>
             )}
           </div>
-          {/* Back of Card */}
+          {/* Back of Card - Hidden on mobile/tablet */}
           <div 
-            className="relative bg-gray-200 rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity"
-            style={{ width: '220px', height: '370px' }}
+            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-[220px] hidden lg:block"
             onClick={() => backImage && openLightbox(1)}
           >
             {backImage ? (
               <Image
                 src={backImage}
                 alt={`${title} - Back`}
-                fill
-                className="object-cover"
+                width={220}
+                height={370}
+                className="w-full h-auto"
                 sizes="220px"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm">
-                Back
+              <div className="w-full" style={{ paddingBottom: '168.18%' }}>
+                <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
+                  Back
+                </div>
               </div>
             )}
           </div>
@@ -123,34 +127,34 @@ export function CardItem({
         {/* Card Details */}
         <div className="flex-1 flex flex-col">
           {/* Title */}
-          <h3 className="text-xl md:text-2xl font-medium text-gray-900 mb-3">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-2 sm:mb-3">
             {title}
           </h3>
 
           {/* Attributes Pills */}
-          <div className="flex flex-wrap gap-2 mb-3">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
             <span 
-              className="px-3 py-1 rounded-full text-xs font-medium text-white"
+              className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-medium text-white"
               style={{ backgroundColor: siteConfig.theme.primary }}
             >
               {tier}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-white">
+            <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-gray-700 text-white">
               {psaGrade}
             </span>
           </div>
 
           {/* Role Callout */}
           {role && (
-            <div className="mb-3">
-              <span className="inline-block px-3 py-1 bg-white text-gray-700 text-sm font-medium rounded">
+            <div className="mb-2 sm:mb-3">
+              <span className="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 bg-white text-gray-700 text-xs sm:text-sm font-medium rounded">
                 {role}
               </span>
             </div>
           )}
 
           {/* Description */}
-          <p className="text-sm md:text-base text-gray-700 leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed">
             {description}
           </p>
         </div>
