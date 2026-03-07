@@ -15,7 +15,7 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004-05 Panini Megacracks Barça Campeón #62",
-    tier: "Tier 1",
+    tier: "Tier 2",
     psaGrade: "PSA 7",
     role: "Core Narrative Anchor",
     description: 
@@ -26,7 +26,7 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004-05 Panini Megacracks Barça Campeón #89",
-    tier: "Tier 1.5",
+    tier: "Tier 2",
     psaGrade: "BGS 8",
     role: "First Autograph",
     description: 

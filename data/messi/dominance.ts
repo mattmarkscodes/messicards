@@ -4,7 +4,7 @@ export const dominanceCards: CardData[] = [
   {
     team: "club",
     title: "2012–13 Panini Barcelona Stickers - “Titulómetro”",
-    tier: "Tier 1.5",
+    tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 14)",
     role: "Statistical Anchor",
     description: 
@@ -15,7 +15,7 @@ export const dominanceCards: CardData[] = [
   {
     team: "club",
     title: "2015-16 Topps UEFA Champions League Showcase #1",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 8 (Pop 21)",
     role: "Supporting Expression",
     description: 

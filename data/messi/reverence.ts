@@ -5,7 +5,7 @@ export const reverenceCards: CardData[] = [
     team: "club",
     club: "barcelona",
     title: "2013 Icons Official Messi – Scoring His First Goal",
-    tier: "Tier 1.5",
+    tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 3)",
     role: "Hindsight Sanctifies the Beginning",
     description: 
@@ -17,7 +17,7 @@ export const reverenceCards: CardData[] = [
     team: "club",
     club: "psg",
     title: "2022-23 Futera PSG Headliners – Red /10",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 8 (Pop 2)",
     role: "Milestone Transcending Clubs",
     description: 
@@ -29,7 +29,7 @@ export const reverenceCards: CardData[] = [
     team: "club",
     club: "miami",
     title: "2023 Leaf Web Exclusives — 1st Goal for Inter Miami",
-    tier: "Tier 3",
+    tier: "Tier 4",
     psaGrade: "PSA 10 (Pop 172)",
     role: "Arrival Becomes Event",
     description: 
@@ -40,7 +40,7 @@ export const reverenceCards: CardData[] = [
   {
     team: "international",
     title: "2024 Topps Now Argentina — Farewell",
-    tier: "Tier 3",
+    tier: "Tier 4",
     psaGrade: "PSA 10 (Pop 206)",
     role: "Mutual Gratitude",
     description: 

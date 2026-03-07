@@ -15,7 +15,7 @@ export const internationalPursuitCards: CardData[] = [
   {
     team: "international",
     title: "2010 Panini FIFA World Cup - South Africa",
-    tier: "Tier 1.5",
+    tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 117)",
     role: "Narrative Anchor",
     description: 
@@ -37,7 +37,7 @@ export const internationalPursuitCards: CardData[] = [
   {
     team: "international",
     title: "2018 Panini Prizm World Cup – Red/Blue Wave",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 10 (Pop 166)",
     role: "Persistence Without Closure",
     description: 

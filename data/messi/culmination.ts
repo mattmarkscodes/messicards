@@ -15,7 +15,7 @@ export const culminationCards: CardData[] = [
   {
     team: "international",
     title: "2023 Topps Argentina Fileteado – Champions",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 9 (Pop 45)",
     role: "National Icon Framing",
     description: 
@@ -26,7 +26,7 @@ export const culminationCards: CardData[] = [
   {
     team: "international",
     title: "2024 Panini Instant Copa América",
-    tier: "Tier 2",
+    tier: "Tier 4",
     psaGrade: "PSA 10",
     role: "Confirmation",
     description: 
