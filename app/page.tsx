@@ -1,28 +1,62 @@
-import { getSiteConfig } from "@/lib/site-config";
+import { getSiteConfig, getSiteId } from "@/lib/site-config";
 import { CardItem } from "@/components/ui/CardItem";
-import * as messiCards from "@/data/messi";
 
 export default function Home() {
   const siteConfig = getSiteConfig();
+  const siteId = getSiteId();
   
-  // Map section IDs to their card data
-  const sectionCards: Record<string, any[]> = {
-    "emergence": messiCards.emergenceCards,
-    "ascent": messiCards.ascentCards,
-    "dominance": messiCards.dominanceCards,
-    "international-pursuit": messiCards.internationalPursuitCards,
-    "credence": messiCards.credenceCards,
-    "culmination": messiCards.culminationCards,
-    "reverence": messiCards.reverenceCards,
-  };
+  // Dynamically import card data based on site
+  let sectionCards: Record<string, any[]> = {};
+  
+  try {
+    if (siteId === "messi") {
+      const messiCards = require("@/data/messi");
+      sectionCards = {
+        "emergence": messiCards.emergenceCards || [],
+        "ascent": messiCards.ascentCards || [],
+        "dominance": messiCards.dominanceCards || [],
+        "international-pursuit": messiCards.internationalPursuitCards || [],
+        "credence": messiCards.credenceCards || [],
+        "culmination": messiCards.culminationCards || [],
+        "reverence": messiCards.reverenceCards || [],
+      };
+    } else if (siteId === "beckham") {
+      // Beckham card data will be added later
+      const beckhamCards = require("@/data/beckham");
+      sectionCards = {
+        "emergence": beckhamCards.emergenceCards || [],
+        "ascent": beckhamCards.ascentCards || [],
+        "dominance": beckhamCards.dominanceCards || [],
+        "international-pursuit": beckhamCards.internationalPursuitCards || [],
+        "credence": beckhamCards.credenceCards || [],
+        "culmination": beckhamCards.culminationCards || [],
+        "reverence": beckhamCards.reverenceCards || [],
+      };
+    } else if (siteId === "ronaldo") {
+      // Ronaldo card data will be added later
+      const ronaldoCards = require("@/data/ronaldo");
+      sectionCards = {
+        "emergence": ronaldoCards.emergenceCards || [],
+        "ascent": ronaldoCards.ascentCards || [],
+        "dominance": ronaldoCards.dominanceCards || [],
+        "international-pursuit": ronaldoCards.internationalPursuitCards || [],
+        "credence": ronaldoCards.credenceCards || [],
+        "culmination": ronaldoCards.culminationCards || [],
+        "reverence": ronaldoCards.reverenceCards || [],
+      };
+    }
+  } catch (error) {
+    // If card data doesn't exist yet, sectionCards will remain empty
+    console.log(`Card data not yet available for ${siteId}`);
+  }
 
   return (
     <>
-      <div className="container mx-auto px-4 py-24 md:py-32">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24 lg:py-32">
       {/* Hero Section */}
-      <section className="mb-24 text-center">
+      <section className="mb-16 sm:mb-20 md:mb-24 text-center">
         <h1 
-          className="mb-8 text-7xl md:text-8xl font-normal leading-tight"
+          className="mb-6 sm:mb-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-tight"
           style={{ 
             fontFamily: "var(--font-pinyon-script)",
             color: siteConfig.theme.primary 
@@ -30,7 +64,7 @@ export default function Home() {
         >
           {siteConfig.name}
         </h1>
-        <p className="mx-auto max-w-3xl text-lg md:text-xl font-light leading-relaxed tracking-wide text-foreground/80">
+        <p className="mx-auto max-w-[90%] sm:max-w-2xl lg:max-w-3xl text-base sm:text-lg md:text-xl font-light leading-relaxed tracking-wide text-foreground/80">
           {siteConfig.metadata.description}
         </p>
         
@@ -45,26 +79,26 @@ export default function Home() {
             color: #ffffff;
           }
         `}} />
-        <nav className="mt-48 flex flex-wrap justify-center gap-3">
-          <a href="#emergence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+        <nav className="mt-24 sm:mt-32 md:mt-40 lg:mt-48 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Emergence
           </a>
-          <a href="#ascent" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#ascent" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Ascent
           </a>
-          <a href="#dominance" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#dominance" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Dominance
           </a>
-          <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             International Pursuit
           </a>
-          <a href="#credence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#credence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Credence
           </a>
-          <a href="#culmination" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#culmination" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Culmination
           </a>
-          <a href="#reverence" className={`nav-pill-${siteConfig.id} px-6 py-3 rounded-full border-2 text-sm font-medium transition-all`}>
+          <a href="#reverence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
             Reverence
           </a>
         </nav>
@@ -80,27 +114,27 @@ export default function Home() {
       >
         {/* Gradient Header */}
         <div 
-          className="w-full pt-12 pb-8 md:pt-16 md:pb-12"
+          className="w-full pt-8 sm:pt-10 md:pt-12 lg:pt-16 pb-6 sm:pb-7 md:pb-8 lg:pb-12"
           style={{ 
             background: `linear-gradient(to bottom, ${siteConfig.theme.primary} 0%, #ffffff 100%)`
           }}
         >
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 
-              className="mb-8 text-7xl md:text-8xl font-normal text-center text-white leading-tight"
+              className="mb-6 sm:mb-7 md:mb-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-center text-white leading-tight"
               style={{ fontFamily: "var(--font-pinyon-script)" }}
             >
               {section.title}
             </h2>
             <div 
-              className="mx-auto max-w-5xl backdrop-blur-xl bg-white/20 border border-white/40 rounded-2xl px-8 py-6 md:px-12 md:py-8"
+              className="mx-auto max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl backdrop-blur-xl bg-white/20 border border-white/40 rounded-2xl px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 md:py-6 lg:py-8"
               style={{ backdropFilter: "blur(16px)" }}
             >
-              <p className="text-center text-base md:text-lg font-light leading-relaxed text-gray-900 mb-6">
+              <p className="text-center text-sm sm:text-base md:text-lg font-light leading-relaxed text-gray-900 mb-4 sm:mb-5 md:mb-6">
                 {section.description}
               </p>
               {section.description2 && (
-                <p className="text-center text-base md:text-lg font-light leading-relaxed text-gray-900">
+                <p className="text-center text-sm sm:text-base md:text-lg font-light leading-relaxed text-gray-900">
                   {section.description2}
                 </p>
               )}
@@ -109,8 +143,8 @@ export default function Home() {
         </div>
         
         {/* Card Container - White Background */}
-        <div className="w-full bg-white py-8 md:py-12">
-          <div className="container mx-auto px-4 space-y-8">
+        <div className="w-full bg-white py-6 sm:py-7 md:py-8 lg:py-12">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
             {/* Render cards from data */}
             {sectionCards[section.id]?.length > 0 ? (
               sectionCards[section.id].map((card, index) => (
