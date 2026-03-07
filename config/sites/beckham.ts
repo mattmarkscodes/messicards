@@ -28,7 +28,6 @@ const beckhamConfig: SiteConfig = {
       "LA Galaxy",
     ],
   },
-  navigation: sharedNavigation,
   narrativeSections: [
     {
       id: "emergence",
