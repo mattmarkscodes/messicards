@@ -7,6 +7,7 @@ export default function Home() {
   
   // Dynamically import card data based on site
   let sectionCards: Record<string, any[]> = {};
+  let allCards: any[] = [];
   
   try {
     if (siteId === "messi") {
@@ -44,6 +45,10 @@ export default function Home() {
         "culmination": ronaldoCards.culminationCards || [],
         "reverence": ronaldoCards.reverenceCards || [],
       };
+    } else if (siteId === "verde") {
+      // Verde site - no narrative sections, just list all cards
+      const verdeData = require("@/data/verde");
+      allCards = verdeData.verdeCards || [];
     }
   } catch (error) {
     // If card data doesn't exist yet, sectionCards will remain empty
@@ -68,41 +73,45 @@ export default function Home() {
           {siteConfig.metadata.description}
         </p>
         
-        {/* Navigation Pills */}
-        <style dangerouslySetInnerHTML={{__html: `
-          .nav-pill-${siteConfig.id} {
-            border-color: ${siteConfig.theme.primary};
-            color: ${siteConfig.theme.primary};
-          }
-          .nav-pill-${siteConfig.id}:hover {
-            background-color: ${siteConfig.theme.primary};
-            color: #ffffff;
-          }
-        `}} />
-        <nav className="mt-24 sm:mt-32 md:mt-40 lg:mt-48 flex flex-wrap justify-center gap-2 sm:gap-3">
-          <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            Emergence
-          </a>
-          <a href="#ascent" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            Ascent
-          </a>
-          <a href="#dominance" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            Dominance
-          </a>
-          <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            International Pursuit
-          </a>
-          <a href="#culmination" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            Culmination
-          </a>
-          <a href="#reverence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-            Reverence
-          </a>
-        </nav>
+        {/* Navigation Pills - Only show for sites with narrative sections */}
+        {siteConfig.narrativeSections.length > 0 && (
+          <>
+            <style dangerouslySetInnerHTML={{__html: `
+              .nav-pill-${siteConfig.id} {
+                border-color: ${siteConfig.theme.primary};
+                color: ${siteConfig.theme.primary};
+              }
+              .nav-pill-${siteConfig.id}:hover {
+                background-color: ${siteConfig.theme.primary};
+                color: #ffffff;
+              }
+            `}} />
+            <nav className="mt-24 sm:mt-32 md:mt-40 lg:mt-48 flex flex-wrap justify-center gap-2 sm:gap-3">
+              <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                Emergence
+              </a>
+              <a href="#ascent" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                Ascent
+              </a>
+              <a href="#dominance" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                Dominance
+              </a>
+              <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                International Pursuit
+              </a>
+              <a href="#culmination" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                Culmination
+              </a>
+              <a href="#reverence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
+                Reverence
+              </a>
+            </nav>
+          </>
+        )}
       </section>
     </div>
 
-    {/* Narrative Sections */}
+    {/* Narrative Sections (for sites with narrative structure) */}
     {siteConfig.narrativeSections.map((section) => (
       <section 
         key={section.id} 
@@ -156,6 +165,17 @@ export default function Home() {
         </div>
       </section>
     ))}
+
+    {/* Simple Card List (for sites without narrative sections like verde) */}
+    {siteConfig.narrativeSections.length === 0 && allCards.length > 0 && (
+      <div className="w-full py-6 sm:py-7 md:py-8 lg:py-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
+          {allCards.map((card, index) => (
+            <CardItem key={index} {...card} />
+          ))}
+        </div>
+      </div>
+    )}
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { getSiteConfig } from "@/lib/site-config";
+import { getSiteConfig, getSiteId } from "@/lib/site-config";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
 import { useState } from "react";
@@ -18,6 +18,7 @@ export function CardItem({
   backImage
 }: CardData) {
   const siteConfig = getSiteConfig();
+  const siteId = getSiteId();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -32,10 +33,18 @@ export function CardItem({
     setLightboxOpen(true);
   };
   
-  // Determine glass color and border based on team and specific club
+  // Determine glass color and border based on site and team
   let glassStyle;
+  let textColor = "text-gray-900"; // Default dark text
   
-  if (team === "international") {
+  // Verde site uses green theme for all cards
+  if (siteId === "verde") {
+    glassStyle = {
+      background: "rgba(0, 177, 64, 0.15)", // Verde green with transparency
+      border: "2px solid rgb(0, 177, 64)" // Solid verde green
+    };
+    textColor = "text-white"; // White text for verde site
+  } else if (team === "international") {
     // Argentina blue (unchanged)
     glassStyle = {
       background: "rgba(30, 144, 255, 0.1)", // Argentina blue
@@ -127,7 +136,7 @@ export function CardItem({
         {/* Card Details */}
         <div className="flex-1 flex flex-col">
           {/* Title */}
-          <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-2 sm:mb-3">
+          <h3 className={`text-lg sm:text-xl md:text-2xl font-medium ${textColor} mb-2 sm:mb-3`}>
             {title}
           </h3>
 
@@ -154,7 +163,7 @@ export function CardItem({
           )}
 
           {/* Description */}
-          <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed">
+          <p className={`text-xs sm:text-sm md:text-base ${textColor === "text-white" ? "text-white/90" : "text-gray-700"} leading-relaxed`}>
             {description}
           </p>
         </div>

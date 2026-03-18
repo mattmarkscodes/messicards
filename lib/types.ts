@@ -54,7 +54,7 @@ export interface CardData {
 }
 
 export interface SiteConfig {
-  id: 'messi' | 'beckham' | 'ronaldo';
+  id: 'messi' | 'beckham' | 'ronaldo' | 'verde';
   name: string;
   domain: string;
   player: PlayerInfo;

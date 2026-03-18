@@ -9,7 +9,7 @@ export const reverenceCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 3)",
     role: "Hindsight Sanctifies the Beginning",
     description: 
-          "This is not an “Emergence” card — it is a looking-back card, created with hindsight, sanctifying the beginning once the career is underway. The group celebration, not Messi alone, reinforces reverence rather than heroics — this is remembrance, not discovery.",
+          "This is not an “Emergence” card — it is a looking-back card, created with hindsight, sanctifying the beginning once the career is underway. The group celebration, not Messi alone, reinforces reverence rather than heroics — this is remembrance, not discovery. A PSA 10 with low population cements it's place in this curated collection.",
     frontImage: "/messi/7_2013firstgoal.jpg",
     backImage: "/messi/7_2013firstgoalb.jpg"
   },

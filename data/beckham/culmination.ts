@@ -2,36 +2,25 @@ import { CardData } from "@/lib/types";
 
 export const culminationCards: CardData[] = [
   {
-    team: "international",
-    title: "2022 Panini Instant World Cup – Messi Finally Gets His Crown",
-    tier: "Tier 2",
-    psaGrade: "PSA 9",
-    role: "Legacy Fulfilled",
+    team: "club",
+    title: "David Beckham Culmination Card 1",
+    tier: "Placeholder",
+    psaGrade: "TBD",
+    role: "Placeholder - LA Galaxy Era",
     description: 
-          "The defining image of a legacy fulfilled, capturing triumph and celebration.",
-    frontImage: "/messi/6_2022wcqatar.jpg",
-    backImage: "/messi/6_2022wcqatarb.jpg"
+          "Placeholder card representing David Beckham's culmination period. This card will be replaced with actual Beckham cards from his LA Galaxy years, where he helped grow MLS and won multiple championships.",
+    frontImage: "/beckham/placeholder-culmination-1.jpg",
+    backImage: "/beckham/placeholder-culmination-1b.jpg"
   },
   {
-    team: "international",
-    title: "2023 Topps Argentina Fileteado – Champions",
-    tier: "Tier 3",
-    psaGrade: "PSA 9 (Pop 45)",
-    role: "National Icon Framing",
+    team: "club",
+    title: "David Beckham Culmination Card 2",
+    tier: "Placeholder",
+    psaGrade: "TBD",
+    role: "Placeholder - Global Ambassador",
     description: 
-          "A culturally authentic Argentine aesthetic framing Messi as national icon and world champion.",
-    frontImage: "/messi/6_2023champions.jpg",
-    backImage: "/messi/6_2023championsb.jpg"
-  },
-  {
-    team: "international",
-    title: "2024 Panini Instant Copa América",
-    tier: "Tier 4",
-    psaGrade: "PSA 10",
-    role: "Confirmation",
-    description: 
-          "Confirmation rather than discovery — proof that the World Cup victory was not singular or accidental.",
-    frontImage: "/messi/6_2024copa.jpg",
-    backImage: "/messi/6_2024copab.jpg"
+          "Placeholder card representing David Beckham's culmination period. This card will be replaced with actual Beckham cards celebrating his role as a global football ambassador and cultural icon.",
+    frontImage: "/beckham/placeholder-culmination-2.jpg",
+    backImage: "/beckham/placeholder-culmination-2b.jpg"
   }
 ];

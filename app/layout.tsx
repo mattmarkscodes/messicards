@@ -59,6 +59,8 @@ export default function RootLayout({
             --color-primary: ${siteConfig.theme.primary};
             --color-secondary: ${siteConfig.theme.secondary};
             --color-accent: ${siteConfig.theme.accent};
+            --background: ${siteConfig.theme.background};
+            --foreground: ${siteConfig.theme.foreground};
           }
         `}</style>
       </head>

@@ -8,7 +8,7 @@ export const internationalPursuitCards: CardData[] = [
     psaGrade: "PSA 8",
     role: "World Cup Debut",
     description: 
-          "This card captures Messi’s World Cup debut, a pivotal moment that would shape his international legacy. The back of the card reveals a humble reality: no prior appearances, no goals. That reality would swiftly change, as he recorded an assist and scored the final goal in his World Cup debut match. The card marks the beginning of a long and uncertain journey, serving as the indispensable origin of the international arc within the collection.",
+          "This card symbolizes Messi’s World Cup debut, a pivotal moment that would shape his international legacy. The back of the card reveals a humble reality: no prior appearances, no goals. That reality would swiftly change, as he recorded an assist and scored the final goal in his World Cup debut match. The card marks the beginning of a long and uncertain journey, serving as the indispensable origin of the international arc within the collection.",
     frontImage: "/messi/4_2006firstwc.jpg",
     backImage: "/messi/4_2006firstwcb.jpg"
   },
@@ -25,14 +25,14 @@ export const internationalPursuitCards: CardData[] = [
   },
   {
     team: "international",
-    title: "2014 Panini Prizm World Cup – World Cup Stars Silver Prizm",
-    tier: "Tier 2",
-    psaGrade: "PSA 8",
+    title: "2014 Panini Prizm World Cup – Brazil",
+    tier: "Tier 3",
+    psaGrade: "PSA 10",
     role: "Expectation and Burden",
     description: 
-          "2014 is when Messi learned how cruel international football can be even when you do almost everything right. “World Cup Stars” is aspirational branding, not celebratory — exactly right for this moment. While he won the Golden Ball of the tournament, Argentina lost the Final. But what's often ignored is that they were competitive, tactically coherent, and one moment away from winning the World Cup. That had not been true in 2010 or 2006. That lesson matters. The later triumphs are built directly on the scars of 2014. You don’t get the serenity of Qatar without the ache of Rio.",
-    frontImage: "/messi/4_2014wc1star.jpg",
-    backImage: "/messi/4_2014wc1starb.jpg"
+          "2014 is when Messi learned how cruel international football can be even when you do almost everything right. While he won the Golden Ball of the tournament, Argentina lost the Final. But what's often ignored is that they were competitive, tactically coherent, and one moment away from winning the World Cup. That had not been true in 2006 or 2010. That lesson matters. The later triumphs are built directly on the scars of 2014. You don’t get the serenity of Qatar without the ache of Rio.",
+    frontImage: "/messi/4_2014wc.jpg",
+    backImage: "/messi/4_2014wcb.jpg"
   },
   {
     team: "international",
@@ -41,7 +41,7 @@ export const internationalPursuitCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 166)",
     role: "Persistence Without Closure",
     description: 
-          "2018 is sandwiched between the 2014 disappointment and before the 2022 redemption — the most psychologically important stretch. The Red/Blue Wave visually feels unsettled, fractured, unresolved — perfect symbolism. This card quietly says: he’s still here, still trying, still carrying it.",
+          "2018 is sandwiched between the 2014 disappointment and before the 2022 redemption — the most psychologically important stretch. The Red/Blue Wave visually feels unsettled, fractured, unresolved. This card quietly says: he’s still here, still trying, still carrying it.",
     frontImage: "/messi/4_2018redblue.jpg",
     backImage: "/messi/4_2018redblueb.jpg"
   },
@@ -52,7 +52,7 @@ export const internationalPursuitCards: CardData[] = [
     psaGrade: "PSA/DNA Auto 10 (Pop 1)",
     role: "Authority Acknowledging Itself",
     description: 
-          "The on-card after-market autograph is Messi personally asserting authorship. The Argentina kit is international context without tournament framing. While this card is not from the 2022 World Cup set, it depicts the road and expectations ahead — it’s about identity, not competition. Auto 10 grade signifies a clean, confident, unhurried signature. The serial number to /10 emphasizes it's rarity. This is not proof of greatness. This is authority acknowledging itself.",
+          "The on-card after-market autograph is Messi personally asserting authorship. The Argentina kit is international context without tournament framing. While this card is not from the 2022 World Cup set, it depicts the expectations and road ahead — it’s about identity, not competition. Auto 10 grade signifies a clean, confident, unhurried signature. The serial number to /10 emphasizes it's rarity.",
     frontImage: "/messi/5_2021obsidianauto.jpg",
     backImage: "/messi/5_2021obsidianautob.jpg"
   },

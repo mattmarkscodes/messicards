@@ -3,13 +3,24 @@ import { CardData } from "@/lib/types";
 export const ascentCards: CardData[] = [
   {
     team: "club",
-    title: "2010-11 Panini FC Barcelona Stickers – “Autógrafo”",
-    tier: "Tier 2",
-    psaGrade: "PSA 9",
-    role: "Essential Milestones",
+    title: "David Beckham Ascent Card 1",
+    tier: "Placeholder",
+    psaGrade: "TBD",
+    role: "Placeholder - Rise to Stardom",
     description: 
-          "2010–11 is a critical inflection point — Messi has won his first Ballon d’Or (2009), Barcelona has entered its golden era, and he is no longer one of many stars. Visually it is calm, focused, and centered. This is not celebratory imagery, it’s ownership. The autograph (even as facsimile) is symbolic rather than transactional. His signature has matured, with the recognizable “LEO” making an appearance.",
-    frontImage: "/messi/2_2010autografo.jpg",
-    backImage: "/messi/2_2010autografob.jpg"
+          "Placeholder card representing David Beckham's ascent period. This card will be replaced with actual Beckham cards from his Manchester United prime years, including the Treble-winning season and his iconic moments.",
+    frontImage: "/beckham/placeholder-ascent-1.jpg",
+    backImage: "/beckham/placeholder-ascent-1b.jpg"
+  },
+  {
+    team: "club",
+    title: "David Beckham Ascent Card 2",
+    tier: "Placeholder",
+    psaGrade: "TBD",
+    role: "Placeholder - Rise to Stardom",
+    description: 
+          "Placeholder card representing David Beckham's ascent period. This card will be replaced with actual Beckham cards from his Manchester United prime years, including the Treble-winning season and his iconic moments.",
+    frontImage: "/beckham/placeholder-ascent-2.jpg",
+    backImage: "/beckham/placeholder-ascent-2b.jpg"
   }
 ];
