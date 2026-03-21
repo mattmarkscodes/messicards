@@ -49,7 +49,7 @@ export const internationalPursuitCards: CardData[] = [
     team: "international",
     title: "2021-22 Panini Obsidian Soccer - Electric Etch Yellow /10",
     tier: "Tier 1",
-    psaGrade: "PSA/DNA Auto 10 (Pop 1)",
+    psaGrade: "PSA/DNA Auto 10 (Pop 2)",
     role: "Authority Acknowledging Itself",
     description: 
           "The on-card after-market autograph is Messi personally asserting authorship. The Argentina kit is international context without tournament framing. While this card is not from the 2022 World Cup set, it depicts the expectations and road ahead — it’s about identity, not competition. Auto 10 grade signifies a clean, confident, unhurried signature. The serial number to /10 emphasizes it's rarity.",

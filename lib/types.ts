@@ -51,6 +51,12 @@ export interface CardData {
   description: string;
   frontImage?: string;
   backImage?: string;
+  // Support for duplicate cards (e.g., multiple copies of same card)
+  duplicateImages?: Array<{
+    frontImage: string;
+    backImage?: string;
+    description?: string;
+  }>;
 }
 
 export interface SiteConfig {

@@ -15,18 +15,31 @@ export function CardItem({
   role = "Rookie Card",
   description,
   frontImage,
-  backImage
+  backImage,
+  duplicateImages
 }: CardData) {
   const siteConfig = getSiteConfig();
   const siteId = getSiteId();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  // Prepare images for lightbox
+  // Prepare images for lightbox - include main card and duplicates
   const lightboxImages = [
     { src: frontImage || "", alt: `${title} - Front` },
     { src: backImage || "", alt: `${title} - Back` }
   ].filter(img => img.src); // Only include images that exist
+  
+  // Add duplicate images to lightbox
+  if (duplicateImages) {
+    duplicateImages.forEach((dup, index) => {
+      if (dup.frontImage) {
+        lightboxImages.push({ src: dup.frontImage, alt: `${title} - Duplicate ${index + 1} Front` });
+      }
+      if (dup.backImage) {
+        lightboxImages.push({ src: dup.backImage, alt: `${title} - Duplicate ${index + 1} Back` });
+      }
+    });
+  }
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -86,20 +99,20 @@ export function CardItem({
       >
         <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6 lg:gap-8">
         {/* Card Images */}
-        <div className="flex gap-4 flex-shrink-0 w-full lg:w-auto justify-center lg:justify-start">
+        <div className={`flex gap-4 flex-shrink-0 w-full lg:w-auto justify-center lg:justify-start ${siteId === "verde" && duplicateImages ? "lg:w-auto" : siteId === "verde" ? "lg:w-[280px]" : ""}`}>
           {/* Front of Card */}
           <div 
-            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full lg:max-w-[220px] lg:w-[220px]"
+            className={`relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full ${siteId === "verde" ? "lg:max-w-[280px] lg:w-[280px]" : "lg:max-w-[220px] lg:w-[220px]"}`}
             onClick={() => frontImage && openLightbox(0)}
           >
             {frontImage ? (
               <Image
                 src={frontImage}
                 alt={`${title} - Front`}
-                width={220}
-                height={370}
+                width={siteId === "verde" ? 280 : 220}
+                height={siteId === "verde" ? 470 : 370}
                 className="w-full h-auto"
-                sizes="(max-width: 1024px) 100vw, 220px"
+                sizes={siteId === "verde" ? "(max-width: 1024px) 100vw, 280px" : "(max-width: 1024px) 100vw, 220px"}
               />
             ) : (
               <div className="w-full" style={{ paddingBottom: '168.18%' }}>
@@ -109,28 +122,54 @@ export function CardItem({
               </div>
             )}
           </div>
-          {/* Back of Card - Hidden on mobile/tablet */}
-          <div 
-            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-[220px] hidden lg:block"
-            onClick={() => backImage && openLightbox(1)}
-          >
-            {backImage ? (
-              <Image
-                src={backImage}
-                alt={`${title} - Back`}
-                width={220}
-                height={370}
-                className="w-full h-auto"
-                sizes="220px"
-              />
-            ) : (
-              <div className="w-full" style={{ paddingBottom: '168.18%' }}>
-                <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
-                  Back
-                </div>
+          
+          {/* Duplicate Cards - Show like front/back on Messi site */}
+          {duplicateImages && duplicateImages.map((dup, index) => {
+            const lightboxStartIndex = 2 + (index * 2); // After main front and back
+            return (
+              <div 
+                key={index}
+                className={`relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full ${siteId === "verde" ? "lg:max-w-[280px] lg:w-[280px]" : "lg:max-w-[220px] lg:w-[220px]"} hidden lg:block`}
+                onClick={() => dup.frontImage && openLightbox(lightboxStartIndex)}
+              >
+                {dup.frontImage ? (
+                  <Image
+                    src={dup.frontImage}
+                    alt={`${title} - Duplicate ${index + 1}`}
+                    width={siteId === "verde" ? 280 : 220}
+                    height={siteId === "verde" ? 470 : 370}
+                    className="w-full h-auto"
+                    sizes={siteId === "verde" ? "280px" : "220px"}
+                  />
+                ) : null}
               </div>
-            )}
-          </div>
+            );
+          })}
+          
+          {/* Back of Card - Hidden on mobile/tablet and verde site */}
+          {siteId !== "verde" && (
+            <div 
+              className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-[220px] hidden lg:block"
+              onClick={() => backImage && openLightbox(1)}
+            >
+              {backImage ? (
+                <Image
+                  src={backImage}
+                  alt={`${title} - Back`}
+                  width={220}
+                  height={370}
+                  className="w-full h-auto"
+                  sizes="220px"
+                />
+              ) : (
+                <div className="w-full" style={{ paddingBottom: '168.18%' }}>
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
+                    Back
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Card Details */}

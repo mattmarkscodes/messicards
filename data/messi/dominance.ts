@@ -5,7 +5,7 @@ export const dominanceCards: CardData[] = [
     team: "club",
     title: "2012–13 Panini Barcelona Stickers - “Titulómetro”",
     tier: "Tier 2",
-    psaGrade: "PSA 10 (Pop 14)",
+    psaGrade: "PSA 10 (Pop 16)",
     role: "Statistical Anchor",
     description: 
           "2012–13 is the statistical apex of Messi’s Barcelona years — record‑breaking goal totals and relentless silverware. The card visually depicts trophy‑in‑hand and a scoreboard‑style list of achievements: 5 La Liga titles, 3 Champions League trophies, and so much more. This is dominance quantified. The PSA 10 signifies perfection, and the low population reinforces the rarity of both the collectible and Messi’s talent.",

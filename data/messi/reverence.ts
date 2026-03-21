@@ -41,7 +41,7 @@ export const reverenceCards: CardData[] = [
     team: "international",
     title: "2024 Topps Now Argentina — Farewell",
     tier: "Tier 4",
-    psaGrade: "PSA 10 (Pop 206)",
+    psaGrade: "PSA 10 (Pop 446)",
     role: "Mutual Gratitude",
     description: 
           "This is not about winning — it's about acknowledgment flowing both directions between Messi and Argentina. A quiet, dignified image of mutual gratitude between icon and nation, after all debts were paid.",
@@ -53,7 +53,7 @@ export const reverenceCards: CardData[] = [
     club: "miami",
     title: "2025 Topps Now MLS — Back-to-Back MVP",
     tier: "Tier 3",
-    psaGrade: "PSA 10 (Pop 1)",
+    psaGrade: "PSA 10 (Pop 26)",
     role: "Modern Epilogue",
     description: 
           "This card commemorates Messi's unprecedented back-to-back MLS MVPs, serving as a modern epilogue that honors sustained greatness and influence in his final competitive chapter without altering or competing with the foundational legacy established earlier in the collection.",
