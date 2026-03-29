@@ -115,7 +115,7 @@ export default function Home() {
     </div>
 
     {/* Parallax Card Scroll - Verde Site Only */}
-    {siteId === "verde" && <ParallaxCardScroll siteId={siteId} />}
+    {/* {siteId === "verde" && <ParallaxCardScroll siteId={siteId} />} */}
 
     {/* Narrative Sections (for sites with narrative structure) */}
     {siteConfig.narrativeSections.map((section) => (
