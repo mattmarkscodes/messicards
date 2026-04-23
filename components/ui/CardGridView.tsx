@@ -26,19 +26,8 @@ export function CardGridView({ cards }: CardGridViewProps) {
   };
 
   return (
-    <div className="w-full py-8 sm:py-10 md:py-12 lg:py-16">
+    <div className="w-full py-2 sm:py-3 md:py-4">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* Section Title */}
-        <h2
-          className="mb-6 sm:mb-8 md:mb-10 text-3xl sm:text-4xl md:text-5xl font-normal text-center"
-          style={{
-            fontFamily: "var(--font-pinyon-script)",
-            color: siteConfig.theme.primary,
-          }}
-        >
-          Complete Collection
-        </h2>
-
         {/* Grid of Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
           {cards.map((card, index) => (
