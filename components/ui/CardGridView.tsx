@@ -26,7 +26,7 @@ export function CardGridView({ cards }: CardGridViewProps) {
   };
 
   return (
-    <div className="w-full py-2 sm:py-3 md:py-4">
+    <div className="w-full py-2 sm:py-3 md:py-4 mb-16 sm:mb-20 md:mb-24 lg:mb-32">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl">
         {/* Grid of Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
