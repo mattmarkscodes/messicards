@@ -16,7 +16,6 @@ export default function Home() {
       const messiCards = require("@/data/messi");
       sectionCards = {
         "emergence": messiCards.emergenceCards || [],
-        "ascent": messiCards.ascentCards || [],
         "dominance": messiCards.dominanceCards || [],
         "international-pursuit": messiCards.internationalPursuitCards || [],
         "credence": messiCards.credenceCards || [],
@@ -102,9 +101,6 @@ export default function Home() {
             <nav className="mt-12 sm:mt-16 md:mt-20 mb-4 sm:mb-5 md:mb-6 flex flex-wrap justify-center gap-2 sm:gap-3">
               <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
                 Emergence
-              </a>
-              <a href="#ascent" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                Ascent
               </a>
               <a href="#dominance" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
                 Dominance

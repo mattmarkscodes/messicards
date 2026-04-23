@@ -28,7 +28,7 @@ const messiConfig: SiteConfig = {
   metadata: {
     title: "The Messi Card Collection",
     description:
-      "This collection documents Lionel Messi's full arc — emergence, ascent, dominance, international pursuit, culmination, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
+      "This collection documents Lionel Messi's full arc — emergence, dominance, international pursuit, culmination, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
     ogImage: "/messi/og-image.jpg",
     keywords: [
       "Messi cards",
@@ -54,27 +54,19 @@ const messiConfig: SiteConfig = {
       id: "emergence",
       title: "Emergence",
       description:
-      "We commence with the era of emergence, a period that captures Messi before his inevitable rise to stardom. These cards characterize his arrival: the raw energy of his youth and the first tangible evidence of an unprecedented talent entering the sport.",
-      description2:
-      "Messi’s most sought-after and valuable cards belong to this era. Most notable are the 2004-2005 Megacracks cards, including the universally recognized “true rookie” card, the #71 BIS. Megacracks also released a Barcelona team set that features three cards: the #35 Base, #62 Acción, and #89 Autografó.",
-    },
-    {
-      id: "ascent",
-      title: "Ascent",
-      description: 
-      "The promise of Emergence has resolved into responsibility: the club is no longer nurturing him — it is building around him. From securing the coveted #10 jersey number, to achieving the first treble in the history of Spanish football. Ascent captures Messi's climb and transition into the tactical focal point of Guardiola's dominant team.",
+      "Emergence captures Messi before his inevitable rise to stardom. These cards characterize his arrival: the raw energy of his youth and the first tangible evidence of an unprecedented talent entering the sport.",
     },
     {
       id: "dominance",
       title: "Dominance",
       description:
-      "Dominance represents the period where Messi is no longer proving anything — he is setting the terms of the sport. This is not potential, not ascent, not pursuit. This is the era where outcomes bend around him. It's about accumulation, inevitability, and authority. The game is no longer asking questions of Messi; Messi is answering questions about football itself.",
+      "Dominance represents the period where Messi is no longer proving anything — he is setting the terms of the sport. This is the era where outcomes bend around him. It's about accumulation, inevitability, and authority. The game is no longer asking questions of Messi; Messi is answering questions about football itself.",
     },
     {
       id: "international-pursuit",
       title: "International Pursuit",
       description:
-      "This section characterizes the long, unresolved chase — greatness proven at club level, but still searching for legitimacy on the world’s biggest stage. With representation from all five World Cups that Messi has participated in, these cards depict effort, responsibility, expectation, and burden. Continuous motion and pursuit without immediate resolution.",
+      "This section characterizes the long, unresolved chase — greatness proven at club level, but searching for legitimacy on the world’s biggest stage. These cards depict the effort, responsibility, expectation, and burden. Continuous motion and pursuit without immediate resolution. The cards are supplemented by rare artifacts from milestone matches of Messi's international career.",
     },
     {
       id: "culmination",

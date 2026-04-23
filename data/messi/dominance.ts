@@ -1,10 +1,21 @@
 import { CardData } from "@/lib/types";
 
-export const dominanceCards: CardData[] = [
+export const dominanceCards: CardData[] = [  
+   {
+    team: "club",
+    title: "2010-11 Panini FC Barcelona Stickers – “Autógrafo”",
+    tier: "Tier 3",
+    psaGrade: "PSA 9",
+    role: "Essential Milestones",
+    description: 
+          "2010–11 is a critical inflection point — Messi has won his first Ballon d’Or (2009) and Barcelona has entered its golden era. This sticker is visually calm, focused, and centered. This is not celebratory imagery, it’s ownership. The autograph (even as facsimile) is symbolic rather than transactional. His signature has matured, with the recognizable “LEO” making an appearance.",
+    frontImage: "/messi/2_2010autografo.jpg",
+    backImage: "/messi/2_2010autografob.jpg"
+  },
   {
     team: "club",
     title: "2012–13 Panini Barcelona Stickers - “Titulómetro”",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 10 (Pop 16)",
     role: "Statistical Anchor",
     description: 
@@ -15,7 +26,7 @@ export const dominanceCards: CardData[] = [
   {
     team: "club",
     title: "2015-16 Topps UEFA Champions League Showcase #1",
-    tier: "Tier 3",
+    tier: "Tier 4",
     psaGrade: "PSA 8 (Pop 21)",
     role: "Supporting Expression",
     description: 
