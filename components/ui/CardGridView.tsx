@@ -26,8 +26,8 @@ export function CardGridView({ cards }: CardGridViewProps) {
   };
 
   return (
-    <div className="w-full bg-gray-50 py-8 sm:py-10 md:py-12 lg:py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="w-full py-8 sm:py-10 md:py-12 lg:py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Title */}
         <h2
           className="mb-6 sm:mb-8 md:mb-10 text-3xl sm:text-4xl md:text-5xl font-normal text-center"
@@ -45,7 +45,7 @@ export function CardGridView({ cards }: CardGridViewProps) {
             <button
               key={index}
               onClick={() => scrollToCard(card.sectionId, card.cardIndex)}
-              className="group relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2"
+              className="group relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
               style={{ 
                 focusRingColor: siteConfig.theme.primary,
               }}

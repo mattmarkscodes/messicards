@@ -99,7 +99,7 @@ export default function Home() {
                 color: #ffffff;
               }
             `}} />
-            <nav className="mt-24 sm:mt-32 md:mt-40 lg:mt-48 flex flex-wrap justify-center gap-2 sm:gap-3">
+            <nav className="mt-12 sm:mt-16 md:mt-20 mb-8 sm:mb-10 md:mb-12 flex flex-wrap justify-center gap-2 sm:gap-3">
               <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
                 Emergence
               </a>
