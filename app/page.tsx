@@ -1,6 +1,7 @@
 import { getSiteConfig, getSiteId } from "@/lib/site-config";
 import { CardItem } from "@/components/ui/CardItem";
 import { ParallaxCardScroll } from "@/components/ui/ParallaxCardScroll";
+import { CardGridView } from "@/components/ui/CardGridView";
 
 export default function Home() {
   const siteConfig = getSiteConfig();
@@ -55,6 +56,15 @@ export default function Home() {
     // If card data doesn't exist yet, sectionCards will remain empty
     console.log(`Card data not yet available for ${siteId}`);
   }
+
+  // Flatten all section cards into a single array for grid view (with section metadata)
+  const gridCards = Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
+    cards.map((card, index) => ({
+      ...card,
+      sectionId,
+      cardIndex: index,
+    }))
+  );
 
   return (
     <>
@@ -114,6 +124,9 @@ export default function Home() {
       </section>
     </div>
 
+    {/* Card Grid View - Show all cards before narrative sections */}
+    {gridCards.length > 0 && <CardGridView cards={gridCards} />}
+
     {/* Parallax Card Scroll - Verde Site Only */}
     {/* {siteId === "verde" && <ParallaxCardScroll siteId={siteId} />} */}
 
@@ -161,7 +174,9 @@ export default function Home() {
             {/* Render cards from data */}
             {sectionCards[section.id]?.length > 0 ? (
               sectionCards[section.id].map((card, index) => (
-                <CardItem key={index} {...card} />
+                <div key={index} id={`card-${section.id}-${index}`}>
+                  <CardItem {...card} />
+                </div>
               ))
             ) : (
               <p className="text-center text-gray-500 italic">
