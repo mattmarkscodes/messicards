@@ -138,7 +138,8 @@ export default function Home() {
             >
               {section.title}
             </h2>
-            <div 
+            {/* Section descriptions commented out - can be restored if needed */}
+            {/* <div 
               className="mx-auto max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl backdrop-blur-xl bg-white/20 border border-white/40 rounded-2xl px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 md:py-6 lg:py-8"
               style={{ backdropFilter: "blur(16px)" }}
             >
@@ -150,7 +151,7 @@ export default function Home() {
                   {section.description2}
                 </p>
               )}
-            </div>
+            </div> */}
           </div>
         </div>
         
