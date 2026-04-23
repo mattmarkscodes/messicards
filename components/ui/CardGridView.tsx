@@ -36,7 +36,7 @@ export function CardGridView({ cards }: CardGridViewProps) {
               onClick={() => scrollToCard(card.sectionId, card.cardIndex)}
               className="group relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
               style={{ 
-                focusRingColor: siteConfig.theme.primary,
+                ["--focus-ring-color" as any]: siteConfig.theme.primary,
               }}
               aria-label={`View ${card.title} details`}
             >
