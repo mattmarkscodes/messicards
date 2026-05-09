@@ -57,11 +57,11 @@ export default function Home() {
   }
 
   // Flatten all section cards into a single array for grid view (with section metadata)
-  // For verde site, map allCards to gridCards format
+  // For verde site, use allCards directly; for others, use sectionCards
   const gridCards = siteId === "verde" 
     ? allCards.map((card, index) => ({
         ...card,
-        sectionId: "verde-cards",
+        sectionId: "verde",
         cardIndex: index,
       }))
     : Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
@@ -191,8 +191,9 @@ export default function Home() {
       </section>
     ))}
 
-    {/* Simple Card List (for sites without narrative sections like verde) */}
-    {siteConfig.narrativeSections.length === 0 && allCards.length > 0 && (
+    {/* Simple Card List (for sites without narrative sections) */}
+    {/* Verde site: only shows grid, no individual card items */}
+    {siteConfig.narrativeSections.length === 0 && allCards.length > 0 && siteId !== "verde" && (
       <div className="w-full py-6 sm:py-7 md:py-8 lg:py-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
           {allCards.map((card, index) => (
