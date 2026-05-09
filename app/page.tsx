@@ -57,13 +57,20 @@ export default function Home() {
   }
 
   // Flatten all section cards into a single array for grid view (with section metadata)
-  const gridCards = Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
-    cards.map((card, index) => ({
-      ...card,
-      sectionId,
-      cardIndex: index,
-    }))
-  );
+  // For verde site, map allCards to gridCards format
+  const gridCards = siteId === "verde" 
+    ? allCards.map((card, index) => ({
+        ...card,
+        sectionId: "verde-cards",
+        cardIndex: index,
+      }))
+    : Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
+        cards.map((card, index) => ({
+          ...card,
+          sectionId,
+          cardIndex: index,
+        }))
+      );
 
   return (
     <>
@@ -189,7 +196,9 @@ export default function Home() {
       <div className="w-full py-6 sm:py-7 md:py-8 lg:py-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
           {allCards.map((card, index) => (
-            <CardItem key={index} {...card} />
+            <div key={index} id={`verde-card-${index}`}>
+              <CardItem {...card} />
+            </div>
           ))}
         </div>
       </div>

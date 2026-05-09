@@ -18,7 +18,10 @@ export function CardGridView({ cards }: CardGridViewProps) {
   const siteId = getSiteId();
 
   const scrollToCard = (sectionId: string, cardIndex: number) => {
-    const cardId = `card-${sectionId}-${cardIndex}`;
+    // For verde site, use simplified card ID
+    const cardId = siteId === "verde" 
+      ? `verde-card-${cardIndex}` 
+      : `card-${sectionId}-${cardIndex}`;
     const element = document.getElementById(cardId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "center" });
