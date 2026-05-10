@@ -3,6 +3,7 @@ import messiConfig from "@/config/sites/messi";
 import beckhamConfig from "@/config/sites/beckham";
 import ronaldoConfig from "@/config/sites/ronaldo";
 import verdeConfig from "@/config/sites/verde";
+import deleAlliConfig from "@/config/sites/delealli";
 
 /**
  * Get the current site configuration based on the NEXT_PUBLIC_SITE_ID environment variable
@@ -13,13 +14,15 @@ export function getSiteConfig(): SiteConfig {
     | "messi"
     | "beckham"
     | "ronaldo"
-    | "verde";
+    | "verde"
+    | "delealli";
 
   const configs = {
     messi: messiConfig,
     beckham: beckhamConfig,
     ronaldo: ronaldoConfig,
     verde: verdeConfig,
+    delealli: deleAlliConfig,
   };
 
   return configs[siteId];
@@ -28,10 +31,11 @@ export function getSiteConfig(): SiteConfig {
 /**
  * Get the current site ID
  */
-export function getSiteId(): "messi" | "beckham" | "ronaldo" | "verde" {
+export function getSiteId(): "messi" | "beckham" | "ronaldo" | "verde" | "delealli" {
   return (process.env.NEXT_PUBLIC_SITE_ID || "messi") as
     | "messi"
     | "beckham"
     | "ronaldo"
-    | "verde";
+    | "verde"
+    | "delealli";
 }
