@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Dele Alli Card Collection</title>
+  <desc id="desc">Social preview image for the Dele Alli card collection.</desc>
+  <rect width="1200" height="630" fill="#f7f8fb"/>
+  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#ffffff" stroke="#132257" stroke-width="6"/>
+  <path d="M860 78h240l-120 474z" fill="#1BB1E7" opacity="0.18"/>
+  <path d="M900 78h160l-80 474z" fill="#132257" opacity="0.12"/>
+  <text x="96" y="255" fill="#132257" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700">Dele Alli</text>
+  <text x="96" y="355" fill="#132257" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700">Card Collection</text>
+  <text x="100" y="445" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="32">A new football card collection in progress</text>
+  <text x="100" y="505" fill="#4b5563" font-family="Arial, Helvetica, sans-serif" font-size="24">delecards.com</text>
+</svg>

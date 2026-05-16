@@ -1,171 +1,76 @@
-# Project Summary - Multi-Site Soccer Card Platform
+# Project Summary
 
-## 🎯 What Was Built
+## Current State
 
-A complete multi-site architecture for three soccer card collection websites (Messi, Beckham, and Ronaldo) powered by a single Next.js codebase.
+AMS Collectibles is a Next.js 16 / React 19 / Tailwind CSS v4 multi-site card collection app. One codebase powers separate card collection sites through `NEXT_PUBLIC_SITE_ID`.
 
-## 📁 Files Created
+## Active Sites
 
-### Configuration Files
-- `lib/types.ts` - TypeScript interfaces for site configuration
-- `lib/site-config.ts` - Site configuration loader
-- `lib/utils.ts` - Utility functions (cn, formatDate, truncate)
-- `config/shared.ts` - Shared configuration across all sites
-- `config/sites/messi.ts` - Messi Cards configuration
-- `config/sites/beckham.ts` - Beckham Cards configuration
-- `config/sites/ronaldo.ts` - Ronaldo Cards configuration
+- `messi` -> messicards.com: mature, functional Netlify deployment.
+- `verde` -> verdecards.com: mature, functional Netlify deployment focused on Austin FC / Owen Wolff cards.
+- `delealli` -> delecards.com: new site, currently in infancy.
 
-### Components
-- `components/layout/Header.tsx` - Site-aware header component
-- `components/layout/Footer.tsx` - Site-aware footer component
-- `components/ui/Button.tsx` - Reusable button component
-- `components/ui/Card.tsx` - Reusable card component
+## Retired Legacy Sites
 
-### Data & Assets Directories
-- `data/messi/` - Messi-specific data directory
-- `data/beckham/` - Beckham-specific data directory
-- `data/ronaldo/` - Ronaldo-specific data directory
-- `public/messi/` - Messi-specific assets directory
-- `public/beckham/` - Beckham-specific assets directory
-- `public/ronaldo/` - Ronaldo-specific assets directory
+The repository still includes `beckham` and `ronaldo` config/data scaffolding from an earlier phase. These are not active products or deployment targets.
 
-### Deployment & Documentation
-- `netlify.toml` - Netlify deployment configuration
-- `.env.example` - Environment variable template
-- `.env.local` - Local development environment file
-- `DEPLOYMENT.md` - Comprehensive deployment guide
-- `README.md` - Updated project documentation
-- `PROJECT_SUMMARY.md` - This file
+## Key Files
 
-### Modified Files
-- `app/layout.tsx` - Updated with site-aware layout, metadata, and theme injection
-- `app/page.tsx` - Updated with site-aware home page content
-- `app/globals.css` - Enhanced with CSS variables for theming
-- `package.json` - Added clsx and tailwind-merge dependencies
+- `lib/site-config.ts`: central environment-based site loader.
+- `lib/types.ts`: shared TypeScript interfaces.
+- `config/sites/messi.ts`: Messi site configuration.
+- `config/sites/verde.ts`: Verde site configuration.
+- `config/sites/delealli.ts`: Dele Alli site configuration.
+- `data/messi/`: Messi card data.
+- `data/verde/`: Verde card data.
+- `data/delealli/`: placeholder directory for future Dele Alli data.
+- `public/messi/`: Messi card images.
+- `public/verde/`: Verde card images.
+- `public/delealli/`: placeholder directory for future Dele Alli assets.
+- `components/ui/CardGridView.tsx`: responsive card grid and Verde lightbox entry point.
+- `components/ui/CardItem.tsx`: detailed card display.
+- `components/ui/Lightbox.tsx`: image lightbox.
 
-## 🏗️ Architecture Highlights
+## Runtime Model
 
-### Site Configuration System
-Each site has a complete configuration including:
-- Player information (name, bio, achievements)
-- Theme colors (primary, secondary, accent)
-- Metadata for SEO (title, description, keywords, OG images)
-- Navigation structure
-- Social media links
-
-### Environment-Based Site Selection
-- Uses `NEXT_PUBLIC_SITE_ID` environment variable
-- Valid values: `messi`, `beckham`, `ronaldo`
-- Defaults to `messi` if not set
-- Easy to test locally by changing the env variable
-
-### Shared Component Library
-- Header and Footer adapt to site configuration
-- UI components (Button, Card) work across all sites
-- Consistent design system with site-specific theming
-
-### Dynamic Theming
-- CSS variables injected at runtime based on site config
-- Each site has unique primary, secondary, and accent colors
-- Dark mode support built-in
-
-## 🚀 How to Use
-
-### Local Development
-```bash
-# Install dependencies
-npm install
-
-# Test Messi site
-NEXT_PUBLIC_SITE_ID=messi npm run dev
-
-# Test Beckham site
-NEXT_PUBLIC_SITE_ID=beckham npm run dev
-
-# Test Ronaldo site
-NEXT_PUBLIC_SITE_ID=ronaldo npm run dev
+```text
+Netlify or local env
+  -> NEXT_PUBLIC_SITE_ID
+  -> getSiteConfig()
+  -> site config, data, theme variables, metadata
+  -> rendered Next.js app
 ```
 
-### Deployment to Netlify
-1. Create three separate Netlify sites
-2. Connect each to the same GitHub repository
-3. Set environment variables:
-   - Site 1: `NEXT_PUBLIC_SITE_ID=messi` → messicards.com
-   - Site 2: `NEXT_PUBLIC_SITE_ID=beckham` → beckhamcards.com
-   - Site 3: `NEXT_PUBLIC_SITE_ID=ronaldo` → ronaldocards.com
-4. Configure custom domains
-5. Deploy!
+## Development Commands
 
-## ✅ Build Verification
+```bash
+npm run dev
+npm run build
+npm run lint
+```
 
-The project successfully builds with:
-- ✓ TypeScript compilation passes
-- ✓ Static pages generated correctly
-- ✓ No critical errors or warnings
-- ✓ All dependencies installed
+Useful one-off site runs:
 
-## 🎨 Site Configurations
+```bash
+NEXT_PUBLIC_SITE_ID=messi npm run dev
+NEXT_PUBLIC_SITE_ID=verde npm run dev
+NEXT_PUBLIC_SITE_ID=delealli npm run dev
+```
 
-### Messi Cards
-- **Colors**: Argentina blue (#1E90FF), Sky blue, Gold
-- **Domain**: messicards.com
-- **Theme**: Argentina national team colors
+## Verification Status
 
-### Beckham Cards
-- **Colors**: England red (#C8102E), England blue, White
-- **Domain**: beckhamcards.com
-- **Theme**: England national team colors
+Production build succeeds for the app when network access is available for Google font fetching.
 
-### Ronaldo Cards
-- **Colors**: Portugal red (#FF0000), Portugal green, Gold
-- **Domain**: ronaldocards.com
-- **Theme**: Portugal national team colors
+Known cleanup still needed:
 
-## 📊 Technology Stack
+- Lint is not clean because of dynamic `require()` imports and explicit `any` in `app/page.tsx`.
+- `components/ui/Card.tsx` has an empty interface lint issue.
+- `components/ui/ParallaxCardScroll.tsx` is legacy/unused and has lint warnings/errors.
+- Retired Beckham/Ronaldo placeholders still reference missing image files because those sites are not active.
 
-- **Next.js 16.1.6** - App Router with Turbopack
-- **React 19.2.3** - Latest React features
-- **TypeScript 5** - Strict mode enabled
-- **Tailwind CSS v4** - Latest version with new PostCSS plugin
-- **Geist Fonts** - Modern typography
-- **clsx + tailwind-merge** - Class name utilities
+## Next Priorities
 
-## 🔄 Scalability
-
-The architecture is designed to easily add more sites:
-1. Create new config file in `config/sites/`
-2. Update TypeScript types
-3. Add new site ID to loader
-4. Create data/assets directories
-5. Deploy with new `NEXT_PUBLIC_SITE_ID`
-
-## 📝 Next Steps
-
-To continue development:
-1. Add more pages (Collection, About, Contact)
-2. Implement card data models
-3. Add card listing and detail pages
-4. Integrate a CMS for content management
-5. Add search and filtering functionality
-6. Implement user authentication (if needed)
-7. Add e-commerce features (if selling cards)
-8. Optimize images and assets
-9. Add analytics tracking
-10. Set up monitoring and error tracking
-
-## 🎉 Success Metrics
-
-✅ Single codebase powers three websites  
-✅ Type-safe configuration system  
-✅ Shared components reduce duplication  
-✅ Easy to test locally  
-✅ Simple deployment process  
-✅ Scalable architecture  
-✅ SEO-optimized metadata  
-✅ Responsive design  
-✅ Dark mode ready  
-✅ Production build successful  
-
----
-
-**Status**: ✅ Ready for deployment and further development
+1. Keep Messi and Verde stable while shared code changes are made.
+2. Add real Dele Alli data and assets when available.
+3. Decide whether to remove or fully quarantine retired Beckham/Ronaldo code paths.
+4. Clean lint once the active site model is settled.

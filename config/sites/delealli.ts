@@ -29,8 +29,8 @@ const deleAlliConfig: SiteConfig = {
   metadata: {
     title: "Dele Alli Card Collection",
     description:
-      "A comprehensive collection of Dele Alli trading cards celebrating his career from MK Dons to Tottenham Hotspur and beyond.",
-    ogImage: "/delealli/og-image.jpg",
+      "",
+    ogImage: "/delealli/og-image.svg",
     keywords: [
       "Dele Alli cards",
       "Dele Alli",

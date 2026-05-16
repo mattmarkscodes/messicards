@@ -41,6 +41,15 @@ export const verdeCards: CardData[] = [
   },
   {
     team: "club",
+    title: "Owen Wolff – 2023 Topps Chrome MLS – Derby Diamonds",
+    tier: "Autograph",
+    psaGrade: "PSA 10",
+    role: "Rookie Card",
+    description: "PSA 10",
+    frontImage: "/verde/wolff_2023_chrome_dd.jpg",
+  },
+  {
+    team: "club",
     title: "Owen Wolff – 2023 Topps Chrome MLS – 1958 Variation",
     tier: "Insert",
     psaGrade: "Serial Numbered",
@@ -61,7 +70,7 @@ export const verdeCards: CardData[] = [
     psaGrade: "Raw",
     role: "First Goal Milestone",
     description: "With a print run of 244, this Topps Now card celebrates Owen Wolff's first career MLS goal on March 11th, 2023. The card coined the goal as historic due to the Wolff's becoming the eighth father-son duo to score in MLS. Even more historic: Josh Wolff managed the Austin FC team during this moment.",
-    frontImage: "/verde/wolff_firstgoal.jpeg",
+    frontImage: "/verde/wolff_firstgoal.jpg",
   },
   {
     team: "club",
@@ -76,6 +85,15 @@ export const verdeCards: CardData[] = [
         description: "Gold /50"
       }
     ]
+  },
+  {
+    team: "club",
+    title: "Owen Wolff - 2025 Topps Chrome MLS – Black Wave /10 PSA 10",
+    tier: "Refractor Parallel",
+    role: "Chrome Rainbow",
+    psaGrade: "PSA 10",
+    description: "A Pop 1 PSA 10 of the Black Wave /10 serial number.",
+    frontImage: "/verde/wolff_chrome_10_black_03.jpg",
   },
   {
     team: "club",
@@ -94,12 +112,15 @@ export const verdeCards: CardData[] = [
     psaGrade: "Serial Numbered",
     description: "Only five of this variation exist, incredibly rare, but yet this collection is lucky enough to have two of the serials: 2/5 and 5/5. The 5/5 “bookend” version appears to have the better front-centering (top/bottom) and would be the candidate for grading.",
     frontImage: "/verde/wolff_chrome_05_redwave_02.jpg",
-    duplicateImages: [
-      {
-        frontImage: "/verde/wolff_chrome_05_redwave_05.jpg",
-        description: "Serial numbered 5/5"
-      }
-    ]
+  },
+  {
+    team: "club",
+    title: "Owen Wolff - 2025 Topps Chrome MLS – Red Wave /5",
+    tier: "Refractor Parallel",
+    role: "Chrome Rainbow",
+    psaGrade: "Serial Numbered",
+    description: "Only five of this variation exist, incredibly rare, but yet this collection is lucky enough to have two of the serials: 2/5 and 5/5. The 5/5 “bookend” version appears to have the better front-centering (top/bottom) and would be the candidate for grading.",
+    frontImage: "/verde/wolff_chrome_05_redwave_05.jpg",
   },
   {
     team: "club",
@@ -248,7 +269,6 @@ export const verdeCards: CardData[] = [
     psaGrade: "Serial Numbered",
     description: "Topps Total Football Team of the Season. Serial numbered 13/50.",
     frontImage: "/verde/wolff_total_1350.jpeg",
-    backImage: "/verde/backs/wolff_total_1350_b.jpeg",
   },
   // Osman Bukari Cards
   {
@@ -258,7 +278,6 @@ export const verdeCards: CardData[] = [
     psaGrade: "Raw",
     description: "",
     frontImage: "/verde/bukari_chrome_auto.jpeg",
-    backImage: "/verde/backs/bukari_chrome_auto_b.jpeg",
   },
   
   // Mikael Uzuni Cards
@@ -269,7 +288,6 @@ export const verdeCards: CardData[] = [
     psaGrade: "Raw",
     description: "",
     frontImage: "/verde/uzuni_chrome_auto.jpeg",
-    backImage: "/verde/backs/uzuni_chrome_auto_b.jpeg",
   },
   
   // Brandon Vazquez Cards
@@ -280,7 +298,6 @@ export const verdeCards: CardData[] = [
     psaGrade: "Raw",
     description: "",
     frontImage: "/verde/vazquez_chrome_1009.jpeg",
-    backImage: "/verde/backs/vazquez_chrome_1009_b.jpeg",
   },
 ];
 

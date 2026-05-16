@@ -4,11 +4,13 @@ This document provides comprehensive context for AI agents working on this proje
 
 ## 🎯 Project Overview
 
-**AMS Collectibles** is a Next.js 16 application that powers **three separate soccer card collection websites** from a **single codebase**:
+**AMS Collectibles** is a Next.js 16 application that powers **three active soccer card collection websites** from a **single codebase**:
 
 1. **messicards.com** - Lionel Messi trading cards
-2. **beckhamcards.com** - David Beckham trading cards
-3. **ronaldocards.com** - Cristiano Ronaldo trading cards
+2. **verdecards.com** - Austin FC / Owen Wolff trading cards
+3. **delecards.com** - Dele Alli trading cards
+
+Beckham and Ronaldo scaffolding still exists in the repository from an earlier phase, but those sites are retired and are not current deployment targets.
 
 ### Core Concept
 One codebase → Three websites with different content, branding, and domains
@@ -24,7 +26,7 @@ NEXT_PUBLIC_SITE_ID → Site Config → Components → Rendered Site
 ```
 
 **How it works:**
-1. Environment variable `NEXT_PUBLIC_SITE_ID` is set (values: `messi`, `beckham`, `ronaldo`)
+1. Environment variable `NEXT_PUBLIC_SITE_ID` is set (active values: `messi`, `verde`, `delealli`)
 2. `lib/site-config.ts` loads the appropriate configuration from `config/sites/`
 3. Components call `getSiteConfig()` to access site-specific data
 4. React components render with site-specific content, colors, and metadata
@@ -53,7 +55,7 @@ NEXT_PUBLIC_SITE_ID → Site Config → Components → Rendered Site
 
 ```
 amscollectibles/
-├── app/                          # Next.js App Router
+├── app/                         # Next.js App Router
 │   ├── layout.tsx               # Root layout - SITE-AWARE
 │   │                            # - Loads site config
 │   │                            # - Injects CSS variables for theming
@@ -80,8 +82,10 @@ amscollectibles/
 ├── config/                       # Site configurations
 │   ├── sites/
 │   │   ├── messi.ts             # Messi site configuration
-│   │   ├── beckham.ts           # Beckham site configuration
-│   │   └── ronaldo.ts           # Ronaldo site configuration
+│   │   ├── verde.ts             # Verde site configuration
+│   │   ├── delealli.ts          # Dele site configuration
+│   │   ├── beckham.ts           # Retired legacy configuration
+│   │   └── ronaldo.ts           # Retired legacy configuration
 │   │                            # Each contains:
 │   │                            # - Player info (name, bio, achievements)
 │   │                            # - Theme colors (primary, secondary, accent)
@@ -105,17 +109,19 @@ amscollectibles/
 │                                # - cn(): Merge Tailwind classes
 │                                # - formatDate(), truncate()
 │
-├── data/                         # Site-specific data
+├── data/                        # Site-specific data
 │   ├── messi/                   # Messi-specific data files
-│   ├── beckham/                 # Beckham-specific data files
-│   └── ronaldo/                 # Ronaldo-specific data files
-│                                # Future: JSON files, card data, etc.
+│   ├── verde/                   # Verde-specific data files
+│   ├── delealli/                # Dele-specific data placeholder
+│   ├── beckham/                 # Retired legacy data
+│   └── ronaldo/                 # Retired legacy data
 │
-└── public/                       # Static assets
+└── public/                      # Static assets
     ├── messi/                   # Messi-specific images/assets
-    ├── beckham/                 # Beckham-specific images/assets
-    └── ronaldo/                 # Ronaldo-specific images/assets
-                                 # Future: Player photos, card images, logos
+    ├── verde/                   # Verde-specific images/assets
+    ├── delealli/                # Dele-specific asset placeholder
+    ├── beckham/                 # Retired legacy asset placeholder
+    └── ronaldo/                 # Retired legacy asset placeholder
 ```
 
 ## 🔑 Critical Files for AI Agents
@@ -123,8 +129,20 @@ amscollectibles/
 ### 1. `lib/site-config.ts` - The Heart of the System
 ```typescript
 export function getSiteConfig(): SiteConfig {
-  const siteId = (process.env.NEXT_PUBLIC_SITE_ID || "messi") as "messi" | "beckham" | "ronaldo";
-  const configs = { messi: messiConfig, beckham: beckhamConfig, ronaldo: ronaldoConfig };
+  const siteId = (process.env.NEXT_PUBLIC_SITE_ID || "messi") as
+    | "messi"
+    | "verde"
+    | "delealli"
+    | "beckham"
+    | "ronaldo";
+
+  const configs = {
+    messi: messiConfig,
+    verde: verdeConfig,
+    delealli: deleAlliConfig,
+    beckham: beckhamConfig, // retired legacy
+    ronaldo: ronaldoConfig, // retired legacy
+  };
   return configs[siteId];
 }
 ```
@@ -203,16 +221,16 @@ export function getSiteConfig(): SiteConfig {
 
 ```bash
 # Method 1: Edit .env.local
-echo "NEXT_PUBLIC_SITE_ID=beckham" > .env.local
+echo "NEXT_PUBLIC_SITE_ID=verde" > .env.local
 npm run dev
 
 # Method 2: Inline environment variable
-NEXT_PUBLIC_SITE_ID=ronaldo npm run dev
+NEXT_PUBLIC_SITE_ID=delealli npm run dev
 
 # Method 3: Test all sites
 NEXT_PUBLIC_SITE_ID=messi npm run build
-NEXT_PUBLIC_SITE_ID=beckham npm run build
-NEXT_PUBLIC_SITE_ID=ronaldo npm run build
+NEXT_PUBLIC_SITE_ID=verde npm run build
+NEXT_PUBLIC_SITE_ID=delealli npm run build
 ```
 
 ### Adding a New Site
@@ -240,7 +258,7 @@ NEXT_PUBLIC_SITE_ID=ronaldo npm run build
    ```typescript
    // lib/types.ts
    export interface SiteConfig {
-     id: 'messi' | 'beckham' | 'ronaldo' | 'neymar'; // Add 'neymar'
+     id: 'messi' | 'verde' | 'delealli' | 'neymar'; // Add 'neymar'
      // ...
    }
    ```
@@ -252,12 +270,14 @@ NEXT_PUBLIC_SITE_ID=ronaldo npm run build
    
    export function getSiteConfig(): SiteConfig {
      const siteId = (process.env.NEXT_PUBLIC_SITE_ID || "messi") as
-       | "messi" | "beckham" | "ronaldo" | "neymar"; // Add 'neymar'
+       | "messi" | "verde" | "delealli" | "neymar"; // Add 'neymar'
      
      const configs = {
        messi: messiConfig,
-       beckham: beckhamConfig,
-       ronaldo: ronaldoConfig,
+       verde: verdeConfig,
+       delealli: deleAlliConfig,
+       beckham: beckhamConfig, // retired legacy
+       ronaldo: ronaldoConfig, // retired legacy
        neymar: neymarConfig, // Add neymar
      };
      
@@ -494,9 +514,9 @@ social: {
 ```typescript
 const twitterUrl = siteId === "messi" 
   ? "https://twitter.com/leomessi"
-  : siteId === "beckham"
-  ? "https://twitter.com/davidbeckham"
-  : "https://twitter.com/cristiano";
+  : siteId === "verde"
+  ? "https://twitter.com/AustinFC"
+  : "https://twitter.com/dele_official";
 ```
 
 ### Questions to Ask Before Coding
@@ -509,7 +529,7 @@ const twitterUrl = siteId === "messi"
    - Yes → Add to site config
    - No → Hardcode in component
 
-3. **Will this work for all three sites?**
+3. **Will this work for all active sites?**
    - Test with different `NEXT_PUBLIC_SITE_ID` values
 
 4. **Does this affect types?**
@@ -521,7 +541,7 @@ const twitterUrl = siteId === "messi"
 ## 🚀 Deployment Context
 
 ### Netlify Setup
-- **Three separate sites** from one repository
+- **Three active separate sites** from one repository
 - Each site has different `NEXT_PUBLIC_SITE_ID`
 - Automatic deployments on git push
 - Each site has its own domain
@@ -570,8 +590,8 @@ npm run build
 
 ---
 
-**Last Updated**: February 28, 2026  
-**Version**: 1.0  
+**Last Updated**: May 16, 2026
+**Version**: 1.0
 **Maintainer**: Development Team
 
 This document should be updated whenever significant architectural changes are made to the project.

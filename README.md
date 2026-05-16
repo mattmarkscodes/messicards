@@ -1,239 +1,97 @@
-# AMS Collectibles - Multi-Site Soccer Card Platform
+# AMS Collectibles
 
-A Next.js 16 application that powers three separate soccer card collection websites from a single codebase.
+A Next.js 16 application for soccer card collection sites powered by one shared codebase.
 
-## 🌐 Websites
+## Active Sites
 
-This project powers three distinct websites:
+- **[messicards.com](https://messicards.com)** - Lionel Messi trading cards. Fully functional and deployed on Netlify.
+- **verdecards.com** - Austin FC / Owen Wolff trading cards. Fully functional and deployed on Netlify.
+- **delecards.com** - Dele Alli trading cards. New site, currently in infancy.
 
-- **[messicards.com](https://messicards.com)** - Lionel Messi trading cards
-- **[beckhamcards.com](https://beckhamcards.com)** - David Beckham trading cards  
-- **[ronaldocards.com](https://ronaldocards.com)** - Cristiano Ronaldo trading cards
+## Retired Legacy Sites
 
-Each site shares the same design system and components but displays unique content, branding, and player information.
+The repository still contains older Beckham and Ronaldo config/data scaffolding, but those sites are no longer active deployment targets. Do not treat `beckhamcards.com` or `ronaldocards.com` as current production sites unless the project owner reactivates them.
 
-## 🏗️ Architecture
+## Architecture
 
-### Multi-Site Strategy
+The app uses an environment-selected site configuration:
 
-The project uses a **site configuration-based architecture**:
-
-- **Single Codebase**: All three sites are built from the same code
-- **Environment-Based**: Site selection via `NEXT_PUBLIC_SITE_ID` environment variable
-- **Shared Components**: Common UI components and design system
-- **Site-Specific Content**: Individual configurations for each player/site
-- **Independent Deployments**: Each site deploys separately on Netlify
-
-### Project Structure
-
+```text
+NEXT_PUBLIC_SITE_ID -> lib/site-config.ts -> config/sites/* -> shared app/components
 ```
+
+Current production-oriented site IDs:
+
+- `messi`
+- `verde`
+- `delealli`
+
+Legacy IDs still present in code:
+
+- `beckham`
+- `ronaldo`
+
+## Project Structure
+
+```text
 amscollectibles/
-├── app/                      # Next.js App Router
-│   ├── layout.tsx           # Root layout (site-aware)
-│   ├── page.tsx             # Home page
-│   └── globals.css          # Global styles with CSS variables
-│
-├── components/              # Shared React components
-│   ├── layout/             # Header, Footer
-│   └── ui/                 # Button, Card, etc.
-│
-├── config/                 # Site configurations
-│   ├── sites/
-│   │   ├── messi.ts       # Messi site config
-│   │   ├── beckham.ts     # Beckham site config
-│   │   └── ronaldo.ts     # Ronaldo site config
-│   └── shared.ts          # Shared configuration
-│
-├── lib/                    # Utilities and helpers
-│   ├── site-config.ts     # Site configuration loader
-│   ├── types.ts           # TypeScript types
-│   └── utils.ts           # Utility functions
-│
-├── data/                   # Site-specific data
-│   ├── messi/
-│   ├── beckham/
-│   └── ronaldo/
-│
-└── public/                 # Static assets
-    ├── messi/
-    ├── beckham/
-    └── ronaldo/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx          # Site-aware metadata, fonts, theme variables
+│   ├── page.tsx            # Home/collection page orchestration
+│   └── globals.css         # Tailwind v4 and global CSS variables
+├── components/
+│   ├── layout/             # Header/Footer shells
+│   └── ui/                 # Card, grid, lightbox, and utility UI
+├── config/
+│   ├── shared.ts
+│   └── sites/              # Site-specific config
+├── data/                   # Site-specific card data
+├── lib/                    # Types, site loader, utility functions
+└── public/                 # Site-specific card images and static assets
 ```
 
-## 🛠️ Technology Stack
+## Local Development
 
-- **Framework**: Next.js 16.1.6 (App Router)
-- **React**: 19.2.3
-- **TypeScript**: 5.x (strict mode)
-- **Styling**: Tailwind CSS v4
-- **Fonts**: Geist Sans & Geist Mono
-- **Deployment**: Netlify
-- **Version Control**: Git/GitHub
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 20+ 
-- npm or yarn
-- Git
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd amscollectibles
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Create environment file:
-   ```bash
-   cp .env.example .env.local
-   ```
-
-4. Set the site ID in `.env.local`:
-   ```
-   NEXT_PUBLIC_SITE_ID=messi
-   ```
-
-5. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-6. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-### Testing Different Sites Locally
-
-To test different sites, change the `NEXT_PUBLIC_SITE_ID` in `.env.local`:
+Install dependencies:
 
 ```bash
-# Test Messi site
+npm install
+```
+
+Run a site locally:
+
+```bash
 NEXT_PUBLIC_SITE_ID=messi npm run dev
-
-# Test Beckham site  
-NEXT_PUBLIC_SITE_ID=beckham npm run dev
-
-# Test Ronaldo site
-NEXT_PUBLIC_SITE_ID=ronaldo npm run dev
+NEXT_PUBLIC_SITE_ID=verde npm run dev
+NEXT_PUBLIC_SITE_ID=delealli npm run dev
 ```
 
-## 📦 Available Scripts
+The project defaults to `messi` if `NEXT_PUBLIC_SITE_ID` is not set. The current `.env.local` may point at an in-progress site, so check it before assuming what the dev server will render.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
+## Verification
 
-## 🎨 Site Configuration
+Build the active sites before deployment:
 
-Each site has its own configuration file in `config/sites/`:
-
-```typescript
-// config/sites/messi.ts
-export default {
-  id: "messi",
-  name: "Messi Cards",
-  domain: "messicards.com",
-  player: {
-    name: "Messi",
-    fullName: "Lionel Andrés Messi",
-    bio: "...",
-    // ...
-  },
-  theme: {
-    primary: "#1E90FF",    // Argentina blue
-    secondary: "#87CEEB",  // Sky blue
-    accent: "#FFD700",     // Gold
-  },
-  metadata: {
-    title: "Messi Cards - Lionel Messi Trading Card Collection",
-    description: "...",
-    // ...
-  },
-  // ...
-}
+```bash
+NEXT_PUBLIC_SITE_ID=messi npm run build
+NEXT_PUBLIC_SITE_ID=verde npm run build
+NEXT_PUBLIC_SITE_ID=delealli npm run build
 ```
 
-## 🌍 Deployment
+Run lint separately:
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
+```bash
+npm run lint
+```
 
-### Quick Deployment Summary
+At the time this doc was updated, production build succeeds when network access is available for `next/font` Google font fetching. Lint still has known cleanup items around dynamic `require()` imports, `any` usage, and an unused/legacy parallax component.
 
-1. Push code to GitHub
-2. Create three Netlify sites from the same repository
-3. Set `NEXT_PUBLIC_SITE_ID` environment variable for each:
-   - Site 1: `NEXT_PUBLIC_SITE_ID=messi`
-   - Site 2: `NEXT_PUBLIC_SITE_ID=beckham`
-   - Site 3: `NEXT_PUBLIC_SITE_ID=ronaldo`
-4. Configure custom domains
-5. Deploy!
+## Adding or Updating Site Content
 
-## 🔧 Customization
+- Player/site metadata lives in `config/sites/*.ts`.
+- Card data lives in `data/<site>/`.
+- Static images live in `public/<site>/`.
+- The central site loader is `lib/site-config.ts`.
+- Shared types live in `lib/types.ts`.
 
-### Adding a New Site
-
-1. Create a new config file: `config/sites/newplayer.ts`
-2. Update `lib/types.ts` to include the new site ID
-3. Update `lib/site-config.ts` to load the new config
-4. Create data directory: `data/newplayer/`
-5. Create assets directory: `public/newplayer/`
-6. Deploy with `NEXT_PUBLIC_SITE_ID=newplayer`
-
-### Modifying Site Content
-
-Edit the respective configuration file in `config/sites/`:
-- Player information
-- Theme colors
-- Metadata (SEO)
-- Navigation items
-- Social media links
-
-### Adding Components
-
-Create reusable components in `components/`:
-- `components/ui/` - Base UI components
-- `components/layout/` - Layout components
-- `components/cards/` - Card-specific components
-
-## 📝 Key Features
-
-✅ **Multi-Site Architecture** - One codebase, three websites  
-✅ **Type-Safe** - Full TypeScript with strict mode  
-✅ **Modern Stack** - Next.js 16, React 19, Tailwind v4  
-✅ **SEO Optimized** - Dynamic metadata per site  
-✅ **Responsive Design** - Mobile-first approach  
-✅ **Dark Mode Ready** - CSS variables for theming  
-✅ **Easy Deployment** - Netlify-ready configuration  
-✅ **Scalable** - Easy to add more sites  
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test all three sites locally
-5. Submit a pull request
-
-## 📄 License
-
-[Add your license here]
-
-## 🆘 Support
-
-For deployment issues, see [DEPLOYMENT.md](./DEPLOYMENT.md)
-
-For questions or issues:
-- Check existing documentation
-- Review configuration files
-- Verify environment variables
-
----
-
-Built with ⚽ for soccer card collectors worldwide
+For new active sites, add the site ID to the types and loader, create `config/sites/<id>.ts`, `data/<id>/`, and `public/<id>/`, then deploy a Netlify site with `NEXT_PUBLIC_SITE_ID=<id>`.

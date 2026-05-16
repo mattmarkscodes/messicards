@@ -59,7 +59,7 @@ The grid adapts to different screen sizes:
 - **Small (640-768px)**: 3 columns  
 - **Medium (768-1024px)**: 4 columns
 - **Large (1024-1280px)**: 5 columns
-- **XL (> 1280px)**: 6 columns
+- **XL (> 1280px)**: 5 columns
 
 ## Styling Features
 
@@ -87,7 +87,7 @@ Potential improvements:
 
 ## Usage Example
 
-The grid view automatically appears on any site with narrative sections. For sites like Verde without sections, it won't display (as there are no section cards to flatten).
+The grid view appears for Messi narrative cards and for the Verde collection. On narrative sites, clicking a grid card scrolls to the detailed card. On Verde, clicking a grid card opens the lightbox directly.
 
 ## Testing
 
@@ -106,8 +106,9 @@ npm run dev
 
 ## Notes
 
-- Only displays for sites with `sectionCards` (Messi, Beckham, Ronaldo)
-- Verde site currently uses `allCards` array, not shown in grid
+- Active sites are Messi, Verde, and the in-progress Dele Alli site
+- Beckham and Ronaldo are retired legacy scaffolds and are not current deployment targets
+- Verde uses the `allCards` array and opens cards in the lightbox from the grid
 - Grid view is client-side rendered for scroll functionality
 - Images use Next.js Image component for optimization
 - Responsive sizing ensures good performance across devices

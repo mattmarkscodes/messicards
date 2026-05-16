@@ -28,7 +28,7 @@ const verdeConfig: SiteConfig = {
     title: "The Verde Card Collection",
     description:
       "A collection of Austin FC trading cards celebrating the verde tradition and MLS soccer in Austin, Texas.",
-    ogImage: "/verde/og-image.jpg",
+    ogImage: "/verde/og-image.svg",
     keywords: [
       "Austin FC cards",
       "Austin FC",
