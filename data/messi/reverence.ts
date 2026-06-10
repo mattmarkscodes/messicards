@@ -3,18 +3,6 @@ import { CardData } from "@/lib/types";
 export const reverenceCards: CardData[] = [
   {
     team: "club",
-    club: "barcelona",
-    title: "2013 Icons Official Messi – Scoring His First Goal",
-    tier: "Tier 2",
-    psaGrade: "PSA 10 (Pop 3)",
-    role: "Hindsight Sanctifies the Beginning",
-    description: 
-          "This is not an “Emergence” card — it is a looking-back card, created with hindsight, sanctifying the beginning once the career is underway. The group celebration, not Messi alone, reinforces reverence rather than heroics — this is remembrance, not discovery. A PSA 10 with low population cements it's place in this curated collection.",
-    frontImage: "/messi/7_2013firstgoal.jpg",
-    backImage: "/messi/7_2013firstgoalb.jpg"
-  },
-  {
-    team: "club",
     club: "psg",
     title: "2022-23 Futera PSG Headliners – Red /10",
     tier: "Tier 3",
@@ -39,14 +27,14 @@ export const reverenceCards: CardData[] = [
   },
   {
     team: "international",
-    title: "2024 Topps Now Argentina — Farewell",
+    title: "2024 Panini Instant Copa América",
     tier: "Tier 4",
-    psaGrade: "PSA 10 (Pop 446)",
-    role: "Mutual Gratitude",
+    psaGrade: "PSA 10",
+    role: "Confirmation",
     description: 
-          "This is not about winning — it's about acknowledgment flowing both directions between Messi and Argentina. A quiet, dignified image of mutual gratitude between icon and nation, after all debts were paid.",
-    frontImage: "/messi/7_2024goodbyearg.jpg",
-    backImage: "/messi/7_2024goodbyeargb.jpg"
+          "Argentina’s 2024 Copa América victory proved that Qatar was not singular or accidental, but the beginning of a calmer afterlife for Messi’s international legacy. Even as his role changes, the team still orbits the standard he helped create. The card shows legacy becoming durable: the crown held, defended, and no longer questioned.",
+    frontImage: "/messi/6_2024copa.jpg",
+    backImage: "/messi/6_2024copab.jpg"
   },
   {
     team: "club",

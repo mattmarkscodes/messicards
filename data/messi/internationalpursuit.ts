@@ -30,7 +30,7 @@ export const internationalPursuitCards: CardData[] = [
     psaGrade: "PSA 10",
     role: "Expectation and Burden",
     description: 
-          "2014 is when Messi learned how cruel international football can be even when you do almost everything right. While he won the Golden Ball of the tournament, Argentina lost the Final. But what's often ignored is that they were competitive, tactically coherent, and one moment away from winning the World Cup. That had not been true in 2006 or 2010. That lesson matters. The later triumphs are built directly on the scars of 2014. You don’t get the serenity of Qatar without the ache of Rio.",
+          "2014 is when Messi learned how cruel international football can be even when you do almost everything right. While he won the Golden Ball of the tournament, Argentina lost the Final to Germany. What's often ignored is that Argentina were competitive, tactically coherent, and one moment away from winning the World Cup. That had not been true in 2006 or 2010. That lesson matters. The later triumphs are built directly on the scars of 2014. You don’t get the serenity of Qatar without the ache of Rio.",
     frontImage: "/messi/4_2014wc.jpg",
     backImage: "/messi/4_2014wcb.jpg"
   },
@@ -38,7 +38,7 @@ export const internationalPursuitCards: CardData[] = [
     team: "international",
     title: "2018 Panini Prizm World Cup – Red/Blue Wave",
     tier: "Tier 3",
-    psaGrade: "PSA 10 (Pop 166)",
+    psaGrade: "PSA 10",
     role: "Persistence Without Closure",
     description: 
           "2018 is sandwiched between the 2014 disappointment and before the 2022 redemption — the most psychologically important stretch. The Red/Blue Wave visually feels unsettled, fractured, unresolved. This card quietly says: he’s still here, still trying, still carrying it.",

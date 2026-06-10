@@ -3,12 +3,23 @@ import { CardData } from "@/lib/types";
 export const emergenceCards: CardData[] = [
   {
     team: "club",
+    title: "2004 Mundicromo Liga #617",
+    tier: "Tier 2",
+    psaGrade: "PSA 5",
+    role: "First Light",
+    description: 
+          "The first card ever to bear Messi’s image captures him before the world knew his name — quite literally. He appears as a youth-team prospect, not yet established in Barcelona’s first team, and so little known that the card mistakenly identifies him as “Luis Leonardo Messi.” The statistics on the back only deepen that snapshot, documenting his form with Barcelona’s youth and B teams rather than the senior side he would soon transform.",
+    frontImage: "/messi/1_04mundicromo.jpg",
+    backImage: "/messi/1_04mundicromob.jpg"
+  },
+  {
+    team: "club",
     title: "2004-05 Panini Megacracks #71 BIS",
     tier: "Tier 1",
     psaGrade: "PSA 2",
     role: "True Rookie",
     description: 
-          "The canonical Messi rookie card in any collection: culturally authentic, era-correct, and as a PSA 2, financially obtainable as the beginning of the story. The 71 BIS is one of the most famous soccer cards, with the PSA 10 drawing close to $1 million dollars at auction in 2025. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/3rd of the overall collection value.",
+          "The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million dollars in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.",
     frontImage: "/messi/1_04megacracks_71bis.jpg",
     backImage: "/messi/1_04megacracks_71bisb.jpg"
   },
@@ -19,7 +30,7 @@ export const emergenceCards: CardData[] = [
     psaGrade: "PSA 7",
     role: "Core Narrative Anchor",
     description: 
-          "The Barcelona set was released in two versions: Campeón (Spanish) and Campió (Catalan). This PSA 7 depicts Messi on the front “in action,” with his Nike shoes and ball overlaying the Acción word. The back of the card documents his La Liga debut at the age of 17 on October 16, 2004, when he substituted in at the 82nd minute during a derby against RCD Espanyol. Messi would later recount “I will remember those 10 minutes my whole life.”",
+          "As a result of Barcelona's 2005 league championship, Panini released a commemorative set in two versions: Campeón (Spanish) and Campió (Catalan). This PSA 7 depicts Messi on the front “in action,” with his Nike shoes and ball overlaying the Acción word. The back of the card documents his La Liga debut at the age of 17 on October 16, 2004, when he substituted in at the 82nd minute against RCD Espanyol. Messi would later recount “I will remember those 10 minutes my whole life.”",
     frontImage: "/messi/1_04megacracks_accion.jpg",
     backImage: "/messi/1_04megacracks_accionb.jpg"
   },
@@ -30,8 +41,19 @@ export const emergenceCards: CardData[] = [
     psaGrade: "BGS 8",
     role: "First Autograph",
     description: 
-          "The on-card facsimile autograph transforms emergence into acknowledged promise — Messi not just appearing, but formally documented by the club and the hobby. The back of card depicts him as a phenomenon on the pitch and grants him the nickname “The Maradona of Rosario.” Nothing here is celebratory yet — it’s quiet confidence.",
+          "The on-card facsimile autograph transforms emergence into acknowledged promise — Messi not just appearing, but formally documented by the club and The Hobby. The back of card depicts him as a phenomenon on the pitch and grants him the nickname “The Maradona of Rosario.” Nothing here is celebratory yet, it is quiet confidence.",
     frontImage: "/messi/1_04megacracks_auto.jpg",
     backImage: "/messi/1_04megacracks_autob.jpg"
+  },
+  {
+    team: "club",
+    title: "2013 Icons Official Messi – Scoring His First Goal",
+    tier: "Tier 2",
+    psaGrade: "PSA 10 (Pop 3)",
+    role: "Hindsight Sanctifies the Beginning",
+    description: 
+          "While not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the club at the time.",
+    frontImage: "/messi/1_2013firstgoal.jpg",
+    backImage: "/messi/1_2013firstgoalb.jpg"
   }
 ];

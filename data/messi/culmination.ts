@@ -4,11 +4,11 @@ export const culminationCards: CardData[] = [
   {
     team: "international",
     title: "2022 Panini Instant World Cup – Messi Finally Gets His Crown",
-    tier: "Tier 2",
+    tier: "Tier 3",
     psaGrade: "PSA 9",
     role: "Legacy Fulfilled",
     description: 
-          "The defining image of a legacy fulfilled, capturing triumph and celebration.",
+          "The argument ends here. After years of burden, near-misses, and inherited doubt, Qatar becomes the moment where pursuit turns into possession. The image is celebratory: Messi with the World Cup trophy, held to the sky on the shoulders of his teammates, finally holding the one object that had been used to measure the absence in his career. This card is culmination in its purest form — the visual proof that the debate is over. He is the greatest.",
     frontImage: "/messi/6_2022wcqatar.jpg",
     backImage: "/messi/6_2022wcqatarb.jpg"
   },
@@ -19,19 +19,8 @@ export const culminationCards: CardData[] = [
     psaGrade: "PSA 9 (Pop 45)",
     role: "National Icon Framing",
     description: 
-          "A culturally authentic Argentine aesthetic framing Messi as national icon and world champion.",
+          "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
     frontImage: "/messi/6_2023champions.jpg",
     backImage: "/messi/6_2023championsb.jpg"
-  },
-  {
-    team: "international",
-    title: "2024 Panini Instant Copa América",
-    tier: "Tier 4",
-    psaGrade: "PSA 10",
-    role: "Confirmation",
-    description: 
-          "Confirmation rather than discovery — proof that the World Cup victory was not singular or accidental.",
-    frontImage: "/messi/6_2024copa.jpg",
-    backImage: "/messi/6_2024copab.jpg"
   }
 ];
