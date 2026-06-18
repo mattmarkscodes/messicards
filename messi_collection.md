@@ -14,7 +14,7 @@ This collection documents Lionel Messi's full arc — emergence, dominance, inte
 * Grade: PSA 2
 * Collection Tier: 1
 * Role: True Rookie
-* The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million dollars in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.
+* The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.
 
 
 #### 2004-05 Panini Megacracks Barça Campeón #62
@@ -34,8 +34,15 @@ This collection documents Lionel Messi's full arc — emergence, dominance, inte
 #### 2013 Icons Official Messi – Scoring His First Goal
 * Grade: PSA 10 (Pop 3)
 * Collection Tier: 2
+* Role: First Hat Trick
+* While the card does not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the FC Barcelona at the time.
+
+
+#### 2006 Mundicromo – Las Fichas de Liga
+* Grade: PSA 7
+* Collection Tier: 4
 * Role: Hindsight Sanctifies the Beginning
-* While not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the club at the time.
+* During the 2006–07 season, Messi scored his first professional hat-trick during a game against Real Madrid, becoming the first player to score a hat-trick in the El Clásico in 12 years. He also scored two goals during the season that drew notice for their similarities to two famous goals scored by fellow Argentine Diego Maradona in the 1986 World Cup, leading to comparisons between Messi and Maradona that would endure throughout his career.
 
 
 ## Dominance
@@ -83,7 +90,7 @@ This collection documents Lionel Messi's full arc — emergence, dominance, inte
 * Grade: PSA 10 (Pop 117)
 * Collection Tier: 2
 * Role: Narrative Anchor
-* An artifact of the 2010 struggle — a perfect storm of pressure, tactics, and timing. Although he had zero goals in five matches, he remained the engine behind the team in South Africa: drawing defenders, creating chances, and bending the attack through gravity. The important thing, historically, is that 2010 became a hinge point — the weight before the breakthrough. A card from the year '10 deserves a PSA 10 representation in the collection.
+* An artifact of the 2010 struggle — a perfect storm of pressure, tactics, and timing. Although he had zero goals in five matches, he remained the engine behind the team in South Africa: drawing defenders, creating chances, and bending the attack through gravity. The important thing, historically, is that 2010 became a hinge point — the weight before the breakthrough. A card from the year '10, depciting Argentina's #10, deserves a PSA 10 representation in the collection.
 
 
 #### 2014 Panini Prizm World Cup – Brazil
@@ -117,18 +124,18 @@ This collection documents Lionel Messi's full arc — emergence, dominance, inte
 * The argument ends here. After years of burden, near-misses, and inherited doubt, Qatar becomes the moment where pursuit turns into possession. The image is celebratory: Messi with the World Cup trophy, held to the sky on the shoulders of his teammates, finally holding the one object that had been used to measure the absence in his career. This card is culmination in its purest form — the visual proof that the debate is over. He is the greatest.
 
 
-#### 2023 Topps Argentina Fileteado – Champions
-* Grade: PSA 9 (Pop 45)
-* Collection Tier: 3
+#### 2023 Topps Argentina Fileteado – Champions Yellow Tango /150
+* Grade: PSA 10 (Pop 12)
+* Collection Tier: 2
 * Role: National Icon Framing
 * The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.
 
 
-#### 2024 Panini Instant Copa América
-* Grade: PSA 10
-* Collection Tier: 4
-* Role: Confirmation
-* This card is confirmation rather than discovery. Argentina’s 2024 Copa América victory proves that Qatar was not singular or accidental, but the beginning of a calmer afterlife for Messi’s international legacy. Even as his role changes, the team still orbits the standard he helped create. The card shows legacy becoming durable: the crown held, defended, and no longer questioned.
+## Coronation
 
 
-## Reverence
+#### 2024-25 Panini Donruss FIFA – Pitch Kings Black 1/1
+* Grade: PSA 7 (1/1)
+* Collection Tier: 1
+* Role: The Grail
+* A respectable collection needs three things to feel complete: a true rookie, a hand-signed autograph, and a one-of-one. The Pitch Kings Black one-of-one is the most valuable card in the collection. It depicts Messi in Argentina’s historic kit, complete with the FIFA World Champions badge and the symbolic third star above the crest. Long after the pursuit was complete, this card presents Messi not simply as a champion, but as the true Pitch King: crowned by country, career, and legacy. This one-of-one now takes its place as a true grail of the collection, alongside the 71bis.

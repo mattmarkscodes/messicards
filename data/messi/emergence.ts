@@ -7,7 +7,7 @@ export const emergenceCards: CardData[] = [
     tier: "Tier 2",
     psaGrade: "PSA 5",
     role: "First Light",
-    description: 
+    description:
           "The first card ever to bear Messi’s image captures him before the world knew his name — quite literally. He appears as a youth-team prospect, not yet established in Barcelona’s first team, and so little known that the card mistakenly identifies him as “Luis Leonardo Messi.” The statistics on the back only deepen that snapshot, documenting his form with Barcelona’s youth and B teams rather than the senior side he would soon transform.",
     frontImage: "/messi/1_04mundicromo.jpg",
     backImage: "/messi/1_04mundicromob.jpg"
@@ -19,7 +19,7 @@ export const emergenceCards: CardData[] = [
     psaGrade: "PSA 2",
     role: "True Rookie",
     description: 
-          "The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million dollars in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.",
+          "The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.",
     frontImage: "/messi/1_04megacracks_71bis.jpg",
     backImage: "/messi/1_04megacracks_71bisb.jpg"
   },
@@ -52,8 +52,19 @@ export const emergenceCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 3)",
     role: "Hindsight Sanctifies the Beginning",
     description: 
-          "While not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the club at the time.",
+          "While the card does not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the FC Barcelona at the time.",
     frontImage: "/messi/1_2013firstgoal.jpg",
     backImage: "/messi/1_2013firstgoalb.jpg"
+  },
+  {
+    team: "club",
+    title: "2006 Mundicromo – Las Fichas de Liga",
+    tier: "Tier 4",
+    psaGrade: "PSA 7",
+    role: "First Hat Trick",
+    description:
+          "During the 2006–07 season, Messi scored his first professional hat-trick during a game against Real Madrid, becoming the first player to score a hat-trick in the El Clásico in 12 years. He also scored two goals during the season that drew notice for their similarities to two famous goals scored by fellow Argentine Diego Maradona in the 1986 World Cup, leading to comparisons between Messi and Maradona that would endure throughout his career.",
+    frontImage: "/messi/1_06mundicromo.jpg",
+    backImage: "/messi/1_06mundicromob.jpg"
   }
 ];

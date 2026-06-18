@@ -10,10 +10,6 @@ AMS Collectibles is a Next.js 16 / React 19 / Tailwind CSS v4 multi-site card co
 - `verde` -> verdecards.com: mature, functional Netlify deployment focused on Austin FC / Owen Wolff cards.
 - `delealli` -> delecards.com: new site, currently in infancy.
 
-## Retired Legacy Sites
-
-The repository still includes `beckham` and `ronaldo` config/data scaffolding from an earlier phase. These are not active products or deployment targets.
-
 ## Key Files
 
 - `lib/site-config.ts`: central environment-based site loader.
@@ -61,16 +57,7 @@ NEXT_PUBLIC_SITE_ID=delealli npm run dev
 
 Production build succeeds for the app when network access is available for Google font fetching.
 
-Known cleanup still needed:
-
-- Lint is not clean because of dynamic `require()` imports and explicit `any` in `app/page.tsx`.
-- `components/ui/Card.tsx` has an empty interface lint issue.
-- `components/ui/ParallaxCardScroll.tsx` is legacy/unused and has lint warnings/errors.
-- Retired Beckham/Ronaldo placeholders still reference missing image files because those sites are not active.
-
 ## Next Priorities
 
 1. Keep Messi and Verde stable while shared code changes are made.
 2. Add real Dele Alli data and assets when available.
-3. Decide whether to remove or fully quarantine retired Beckham/Ronaldo code paths.
-4. Clean lint once the active site model is settled.

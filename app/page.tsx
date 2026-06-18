@@ -1,60 +1,25 @@
 import { getSiteConfig, getSiteId } from "@/lib/site-config";
 import { CardItem } from "@/components/ui/CardItem";
-import { ParallaxCardScroll } from "@/components/ui/ParallaxCardScroll";
 import { CardGridView } from "@/components/ui/CardGridView";
+import { CardData } from "@/lib/types";
+import * as messiCards from "@/data/messi";
+import { verdeCards } from "@/data/verde";
 
 export default function Home() {
   const siteConfig = getSiteConfig();
   const siteId = getSiteId();
   
-  // Dynamically import card data based on site
-  let sectionCards: Record<string, any[]> = {};
-  let allCards: any[] = [];
-  
-  try {
-    if (siteId === "messi") {
-      const messiCards = require("@/data/messi");
-      sectionCards = {
-        "emergence": messiCards.emergenceCards || [],
-        "dominance": messiCards.dominanceCards || [],
-        "international-pursuit": messiCards.internationalPursuitCards || [],
-        "credence": messiCards.credenceCards || [],
-        "culmination": messiCards.culminationCards || [],
-        "reverence": messiCards.reverenceCards || [],
-      };
-    } else if (siteId === "beckham") {
-      // Beckham card data will be added later
-      const beckhamCards = require("@/data/beckham");
-      sectionCards = {
-        "emergence": beckhamCards.emergenceCards || [],
-        "ascent": beckhamCards.ascentCards || [],
-        "dominance": beckhamCards.dominanceCards || [],
-        "international-pursuit": beckhamCards.internationalPursuitCards || [],
-        "credence": beckhamCards.credenceCards || [],
-        "culmination": beckhamCards.culminationCards || [],
-        "reverence": beckhamCards.reverenceCards || [],
-      };
-    } else if (siteId === "ronaldo") {
-      // Ronaldo card data will be added later
-      const ronaldoCards = require("@/data/ronaldo");
-      sectionCards = {
-        "emergence": ronaldoCards.emergenceCards || [],
-        "ascent": ronaldoCards.ascentCards || [],
-        "dominance": ronaldoCards.dominanceCards || [],
-        "international-pursuit": ronaldoCards.internationalPursuitCards || [],
-        "credence": ronaldoCards.credenceCards || [],
-        "culmination": ronaldoCards.culminationCards || [],
-        "reverence": ronaldoCards.reverenceCards || [],
-      };
-    } else if (siteId === "verde") {
-      // Verde site - no narrative sections, just list all cards
-      const verdeData = require("@/data/verde");
-      allCards = verdeData.verdeCards || [];
-    }
-  } catch (error) {
-    // If card data doesn't exist yet, sectionCards will remain empty
-    console.log(`Card data not yet available for ${siteId}`);
-  }
+  const sectionCards: Record<string, CardData[]> = siteId === "messi"
+    ? {
+        emergence: messiCards.emergenceCards,
+        dominance: messiCards.dominanceCards,
+        "international-pursuit": messiCards.internationalPursuitCards,
+        culmination: messiCards.culminationCards,
+        coronation: messiCards.coronationCards,
+        reverence: messiCards.reverenceCards,
+      }
+    : {};
+  const allCards: CardData[] = siteId === "verde" ? verdeCards : [];
 
   // Flatten all section cards into a single array for grid view (with section metadata)
   // For verde site, use allCards directly; for others, use sectionCards
@@ -106,21 +71,15 @@ export default function Home() {
               }
             `}} />
             <nav className="mt-12 sm:mt-16 md:mt-20 mb-4 sm:mb-5 md:mb-6 flex flex-wrap justify-center gap-2 sm:gap-3">
-              <a href="#emergence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                Emergence
-              </a>
-              <a href="#dominance" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                Dominance
-              </a>
-              <a href="#international-pursuit" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                International Pursuit
-              </a>
-              <a href="#culmination" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                Culmination
-              </a>
-              <a href="#reverence" className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}>
-                Reverence
-              </a>
+              {siteConfig.narrativeSections.map((section) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}
+                >
+                  {section.title}
+                </a>
+              ))}
             </nav>
           </>
         )}
@@ -129,9 +88,6 @@ export default function Home() {
 
     {/* Card Grid View - Show all cards before narrative sections */}
     {gridCards.length > 0 && <CardGridView cards={gridCards} />}
-
-    {/* Parallax Card Scroll - Verde Site Only */}
-    {/* {siteId === "verde" && <ParallaxCardScroll siteId={siteId} />} */}
 
     {/* Narrative Sections (for sites with narrative structure) */}
     {siteConfig.narrativeSections.map((section) => (
@@ -154,20 +110,6 @@ export default function Home() {
             >
               {section.title}
             </h2>
-            {/* Section descriptions commented out - can be restored if needed */}
-            {/* <div 
-              className="mx-auto max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl backdrop-blur-xl bg-white/20 border border-white/40 rounded-2xl px-4 sm:px-6 md:px-8 lg:px-12 py-4 sm:py-5 md:py-6 lg:py-8"
-              style={{ backdropFilter: "blur(16px)" }}
-            >
-              <p className="text-center text-sm sm:text-base md:text-lg font-light leading-relaxed text-gray-900 mb-4 sm:mb-5 md:mb-6">
-                {section.description}
-              </p>
-              {section.description2 && (
-                <p className="text-center text-sm sm:text-base md:text-lg font-light leading-relaxed text-gray-900">
-                  {section.description2}
-                </p>
-              )}
-            </div> */}
           </div>
         </div>
         

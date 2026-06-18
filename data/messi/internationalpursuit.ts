@@ -19,7 +19,7 @@ export const internationalPursuitCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 117)",
     role: "Narrative Anchor",
     description: 
-          "An artifact of the 2010 struggle — a perfect storm of pressure, tactics, and timing. Although he had zero goals in five matches, he remained the engine behind the team in South Africa: drawing defenders, creating chances, and bending the attack through gravity. The important thing, historically, is that 2010 became a hinge point — the weight before the breakthrough. A card from the year '10 deserves a PSA 10 representation in the collection.",
+          "An artifact of the 2010 struggle — a perfect storm of pressure, tactics, and timing. Although he had zero goals in five matches, he remained the engine behind the team in South Africa: drawing defenders, creating chances, and bending the attack through gravity. The important thing, historically, is that 2010 became a hinge point — the weight before the breakthrough. A card from the year '10, depciting Argentina's #10, deserves a PSA 10 representation in the collection.",
     frontImage: "/messi/4_2010wcpremium.jpg",
     backImage: "/messi/4_2010wcpremiumb.jpg"
   },

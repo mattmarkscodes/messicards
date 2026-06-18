@@ -1,28 +1,11 @@
 import { SiteConfig } from "@/lib/types";
-import { sharedNavigation, sharedThemeDefaults } from "../shared";
+import { sharedThemeDefaults } from "../shared";
 
 const messiConfig: SiteConfig = {
   id: "messi",
   name: "The Messi Card Collection",
-  domain: "messicards.com",
-  player: {
-    name: "Messi",
-    fullName: "Lionel Andrés Messi",
-    bio: "Widely regarded as one of the greatest players of all time, Messi has won a record eight Ballon d'Or awards and led Argentina to World Cup glory in 2022.",
-    nationality: "Argentina",
-    position: "Forward",
-    achievements: [
-      "8x Ballon d'Or Winner",
-      "2022 FIFA World Cup Champion",
-      "4x UEFA Champions League Winner",
-      "10x La Liga Champion",
-      "All-time top scorer for Barcelona",
-    ],
-  },
   theme: {
     primary: "#1E90FF", // Argentina blue
-    secondary: "#87CEEB", // Sky blue
-    accent: "#FFD700", // Gold
     ...sharedThemeDefaults,
   },
   metadata: {
@@ -42,43 +25,30 @@ const messiConfig: SiteConfig = {
       "Inter Miami",
     ],
   },
-  navigation: sharedNavigation,
-  social: {
-    twitter: "https://twitter.com/cristiano",
-    instagram: "https://instagram.com/cristiano",
-    facebook: "https://facebook.com/cristiano",
-    youtube: "https://youtube.com/c/cristiano",
-  },
   narrativeSections: [
     {
       id: "emergence",
       title: "Emergence",
-      description:
-      "Emergence captures Messi before his inevitable rise to stardom. These cards characterize his arrival: the raw energy of his youth and the first tangible evidence of an unprecedented talent entering the sport.",
     },
     {
       id: "dominance",
       title: "Dominance",
-      description:
-      "Dominance represents the period where Messi is no longer proving anything — he is setting the terms of the sport. This is the era where outcomes bend around him. It's about accumulation, inevitability, and authority. The game is no longer asking questions of Messi; Messi is answering questions about football itself.",
     },
     {
       id: "international-pursuit",
       title: "International Pursuit",
-      description:
-      "This section characterizes the long, unresolved chase — greatness proven at club level, but searching for legitimacy on the world’s biggest stage. These cards depict the effort, responsibility, expectation, and burden. Continuous motion and pursuit without immediate resolution. The cards are supplemented by rare artifacts from milestone matches of Messi's international career.",
     },
     {
       id: "culmination",
       title: "Culmination",
-      description:
-      "Culmination is emotional resolution — the world finally catching up to what was always true.",
+    },
+    {
+      id: "coronation",
+      title: "Coronation",
     },
     {
       id: "reverence",
       title: "Reverence",
-      description:
-      "Reverence is not about achievement. It is not about dominance, validation, or completion. Reverence exists after the argument is already won. This section captures how the world responds to Messi once debate is over — when moments are commemorated not because they decide history, but because history has already decided.",
     },
   ],
 };

@@ -10,10 +10,6 @@ This project deploys multiple soccer card websites from one Next.js codebase usi
 
 Messi and Verde are functional production deployments. Dele Alli is a new site and may remain sparse while content and assets are added.
 
-## Retired Targets
-
-`beckham` and `ronaldo` scaffolding still exists in the repository, but Beckham and Ronaldo sites are no longer needed and should not be configured as active Netlify deployments.
-
 ## Netlify Setup
 
 Create one Netlify site per active domain, all connected to this same repository.
@@ -32,7 +28,7 @@ For each site:
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_ID` | Selects which site configuration to render at build time | `messi`, `verde`, `delealli` |
 
-The code currently still recognizes legacy values `beckham` and `ronaldo`, but those are not active deployment targets.
+Any other value causes the build to fail with an invalid site ID error.
 
 ## Local Development
 

@@ -3,7 +3,7 @@
 import { getSiteConfig, getSiteId } from "@/lib/site-config";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
-import { useState } from "react";
+import { CSSProperties, useState } from "react";
 import { Lightbox } from "./Lightbox";
 
 interface CardWithSection extends CardData {
@@ -20,6 +20,11 @@ export function CardGridView({ cards }: CardGridViewProps) {
   const siteId = getSiteId();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const isGrailCard = (card: CardWithSection) =>
+    siteId === "messi" &&
+    (card.role === "The Grail" || card.role === "True Rookie");
+  const showcaseCards = cards.filter(isGrailCard);
+  const gridCards = cards.filter((card) => !isGrailCard(card));
 
   // Prepare all images for lightbox (verde site only)
   const allLightboxImages = cards.flatMap((card) => {
@@ -77,24 +82,102 @@ export function CardGridView({ cards }: CardGridViewProps) {
     <>
       <div className="w-full py-2 sm:py-3 md:py-4 mb-16 sm:mb-20 md:mb-24 lg:mb-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl">
+          {/* Messi collection grails */}
+          {showcaseCards.length > 0 && (
+            <section className="mb-10 sm:mb-12 md:mb-16" aria-labelledby="collection-showcase-title">
+              <div className="mb-6 sm:mb-8 text-center">
+                <p
+                  className="mb-2 text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.3em]"
+                  style={{ color: siteConfig.theme.primary }}
+                >
+                  The Grails
+                </p>
+                <h2
+                  id="collection-showcase-title"
+                  className="text-3xl sm:text-4xl md:text-5xl font-normal"
+                  style={{ fontFamily: "var(--font-pinyon-script)" }}
+                >
+                  Collection Showcase
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-10 max-w-3xl mx-auto">
+                {showcaseCards.map((card) => (
+                  <button
+                    key={`${card.sectionId}-${card.cardIndex}`}
+                    onClick={() => scrollToCard(card.sectionId, card.cardIndex)}
+                    className="group relative min-w-0 rounded-xl sm:rounded-2xl border border-black/10 bg-white p-2 sm:p-3 md:p-4 text-left shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(0,0,0,0.16)] focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
+                    style={{
+                      "--focus-ring-color": siteConfig.theme.primary,
+                    } as CSSProperties}
+                    aria-label={`View ${card.title} details`}
+                  >
+                    <div className="relative overflow-hidden rounded-lg sm:rounded-xl bg-gray-100">
+                      {card.frontImage ? (
+                        <div className="relative w-full" style={{ paddingBottom: "168.18%" }}>
+                          <Image
+                            src={card.frontImage}
+                            alt={card.title}
+                            fill
+                            sizes="(max-width: 768px) 46vw, 360px"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                            priority
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative w-full bg-gray-200" style={{ paddingBottom: "168.18%" }}>
+                          <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-xs">
+                            No Image
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
+                    </div>
+
+                    <div className="px-1 pb-1 pt-3 sm:px-2 sm:pb-2 sm:pt-4">
+                      <p
+                        className="mb-1 text-[0.6rem] sm:text-xs font-semibold uppercase tracking-[0.18em]"
+                        style={{ color: siteConfig.theme.primary }}
+                      >
+                        {card.role}
+                      </p>
+                      <h3 className="text-xs sm:text-base md:text-lg font-medium leading-snug">
+                        {card.title}
+                      </h3>
+                      {card.psaGrade && (
+                        <p className="mt-1.5 text-[0.65rem] sm:text-sm text-foreground/55">
+                          {card.psaGrade}
+                        </p>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Grid of Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
-            {cards.map((card, index) => (
+            {gridCards.map((card) => {
+              const originalIndex = cards.indexOf(card);
+
+              return (
               <button
-                key={index}
+                key={`${card.sectionId}-${card.cardIndex}`}
                 onClick={() => {
                   // Verde site: open lightbox directly
                   // Other sites: scroll to card detail
                   if (siteId === "verde") {
-                    openLightboxForCard(index);
+                    openLightboxForCard(originalIndex);
                   } else {
                     scrollToCard(card.sectionId, card.cardIndex);
                   }
                 }}
                 className="group relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
-                style={{ 
-                  ["--focus-ring-color" as any]: siteConfig.theme.primary,
-                }}
+                style={{
+                  "--focus-ring-color": siteConfig.theme.primary,
+                } as CSSProperties}
                 aria-label={`View ${card.title} details`}
               >
                 {/* Card Image */}
@@ -137,7 +220,8 @@ export function CardGridView({ cards }: CardGridViewProps) {
                   </p>
                 </div>
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

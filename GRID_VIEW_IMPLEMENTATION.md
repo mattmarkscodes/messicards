@@ -107,7 +107,6 @@ npm run dev
 ## Notes
 
 - Active sites are Messi, Verde, and the in-progress Dele Alli site
-- Beckham and Ronaldo are retired legacy scaffolds and are not current deployment targets
 - Verde uses the `allCards` array and opens cards in the lightbox from the grid
 - Grid view is client-side rendered for scroll functionality
 - Images use Next.js Image component for optimization

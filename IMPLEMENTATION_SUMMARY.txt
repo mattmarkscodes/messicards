@@ -30,7 +30,7 @@
 📱 LAYOUT:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   1. Hero Section (site name + description)
-  2. Navigation Pills (Emergence, Ascent, etc.)
+  2. Navigation Pills (Emergence, Dominance, etc.)
   3. 🆕 Complete Collection Grid ← NEW!
   4. Narrative Sections (with detailed cards)
 
@@ -67,7 +67,6 @@
   • Works for active collection grids
   • Messi uses click-to-scroll into narrative sections
   • Verde uses click-to-open lightbox from the grid
-  • Beckham and Ronaldo are retired legacy scaffolds
   • Grid is client-side for scroll functionality
   • Uses Next.js Image optimization
   • Maintains consistent site theming

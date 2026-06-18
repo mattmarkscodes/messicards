@@ -1,28 +1,7 @@
-export interface NavigationItem {
-  label: string;
-  href: string;
-}
-
-export interface SocialLinks {
-  twitter?: string;
-  instagram?: string;
-  facebook?: string;
-  youtube?: string;
-}
-
-export interface PlayerInfo {
-  name: string;
-  fullName: string;
-  bio: string;
-  nationality: string;
-  position: string;
-  achievements: string[];
-}
+export type SiteId = "messi" | "verde" | "delealli";
 
 export interface ThemeConfig {
   primary: string;
-  secondary: string;
-  accent: string;
   background: string;
   foreground: string;
 }
@@ -37,8 +16,6 @@ export interface MetadataConfig {
 export interface NarrativeSection {
   id: string;
   title: string;
-  description: string;
-  description2?: string;
 }
 
 export interface CardData {
@@ -60,13 +37,9 @@ export interface CardData {
 }
 
 export interface SiteConfig {
-  id: 'messi' | 'beckham' | 'ronaldo' | 'verde' | 'delealli';
+  id: SiteId;
   name: string;
-  domain: string;
-  player: PlayerInfo;
   theme: ThemeConfig;
   metadata: MetadataConfig;
-  navigation: NavigationItem[];
-  social: SocialLinks;
   narrativeSections: NarrativeSection[];
 }

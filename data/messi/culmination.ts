@@ -14,13 +14,13 @@ export const culminationCards: CardData[] = [
   },
   {
     team: "international",
-    title: "2023 Topps Argentina Fileteado – Champions",
-    tier: "Tier 3",
-    psaGrade: "PSA 9 (Pop 45)",
+    title: "2023 Topps Argentina Fileteado – Champions Yellow Tango /150",
+    tier: "Tier 2",
+    psaGrade: "PSA 10 (Pop 12)",
     role: "National Icon Framing",
     description: 
           "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
-    frontImage: "/messi/6_2023champions.jpg",
-    backImage: "/messi/6_2023championsb.jpg"
+    frontImage: "/messi/6_2023champions150.jpg",
+    backImage: "/messi/6_2023champions150b.jpg"
   }
 ];

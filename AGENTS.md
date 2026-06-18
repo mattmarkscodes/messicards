@@ -10,8 +10,6 @@ This document provides comprehensive context for AI agents working on this proje
 2. **verdecards.com** - Austin FC / Owen Wolff trading cards
 3. **delecards.com** - Dele Alli trading cards
 
-Beckham and Ronaldo scaffolding still exists in the repository from an earlier phase, but those sites are retired and are not current deployment targets.
-
 ### Core Concept
 One codebase → Three websites with different content, branding, and domains
 
@@ -62,38 +60,28 @@ amscollectibles/
 │   │                            # - Sets dynamic metadata
 │   │                            # - Wraps with Header/Footer
 │   ├── page.tsx                 # Home page - SITE-AWARE
-│   │                            # - Displays player info
 │   │                            # - Shows site-specific content
 │   └── globals.css              # Global styles with CSS variables
 │
 ├── components/                   # Shared React components
 │   ├── layout/
-│   │   ├── Header.tsx           # Site-aware header
-│   │   │                        # - Displays site name with theme color
-│   │   │                        # - Renders navigation from config
-│   │   └── Footer.tsx           # Site-aware footer
-│   │                            # - Shows player info
-│   │                            # - Links to social media
-│   │                            # - Displays copyright with site name
+│   │   ├── Header.tsx           # Empty layout shell
+│   │   └── Footer.tsx           # Empty layout shell
 │   └── ui/
-│       ├── Button.tsx           # Reusable button component
-│       └── Card.tsx             # Reusable card component
+│       ├── CardGridView.tsx      # Responsive collection grid
+│       ├── CardItem.tsx          # Detailed card display
+│       └── Lightbox.tsx          # Full-size image viewer
 │
 ├── config/                       # Site configurations
 │   ├── sites/
 │   │   ├── messi.ts             # Messi site configuration
 │   │   ├── verde.ts             # Verde site configuration
-│   │   ├── delealli.ts          # Dele site configuration
-│   │   ├── beckham.ts           # Retired legacy configuration
-│   │   └── ronaldo.ts           # Retired legacy configuration
+│   │   └── delealli.ts          # Dele site configuration
 │   │                            # Each contains:
-│   │                            # - Player info (name, bio, achievements)
-│   │                            # - Theme colors (primary, secondary, accent)
+│   │                            # - Site name and section titles
+│   │                            # - Theme colors used by the rendered site
 │   │                            # - Metadata (title, description, keywords)
-│   │                            # - Navigation structure
-│   │                            # - Social media links
 │   └── shared.ts                # Shared configuration
-│                                # - Common navigation items
 │                                # - Default theme values
 │
 ├── lib/                          # Utilities and helpers
@@ -104,7 +92,7 @@ amscollectibles/
 │   │                            # - Defaults to 'messi' if not set
 │   ├── types.ts                 # TypeScript interfaces
 │   │                            # - SiteConfig: Main config interface
-│   │                            # - PlayerInfo, ThemeConfig, etc.
+│   │                            # - ThemeConfig, CardData, etc.
 │   └── utils.ts                 # Utility functions
 │                                # - cn(): Merge Tailwind classes
 │                                # - formatDate(), truncate()
@@ -112,16 +100,12 @@ amscollectibles/
 ├── data/                        # Site-specific data
 │   ├── messi/                   # Messi-specific data files
 │   ├── verde/                   # Verde-specific data files
-│   ├── delealli/                # Dele-specific data placeholder
-│   ├── beckham/                 # Retired legacy data
-│   └── ronaldo/                 # Retired legacy data
+│   └── delealli/                # Dele-specific data placeholder
 │
 └── public/                      # Static assets
     ├── messi/                   # Messi-specific images/assets
     ├── verde/                   # Verde-specific images/assets
-    ├── delealli/                # Dele-specific asset placeholder
-    ├── beckham/                 # Retired legacy asset placeholder
-    └── ronaldo/                 # Retired legacy asset placeholder
+    └── delealli/                # Dele-specific asset placeholder
 ```
 
 ## 🔑 Critical Files for AI Agents
@@ -129,23 +113,12 @@ amscollectibles/
 ### 1. `lib/site-config.ts` - The Heart of the System
 ```typescript
 export function getSiteConfig(): SiteConfig {
-  const siteId = (process.env.NEXT_PUBLIC_SITE_ID || "messi") as
-    | "messi"
-    | "verde"
-    | "delealli"
-    | "beckham"
-    | "ronaldo";
-
-  const configs = {
-    messi: messiConfig,
-    verde: verdeConfig,
-    delealli: deleAlliConfig,
-    beckham: beckhamConfig, // retired legacy
-    ronaldo: ronaldoConfig, // retired legacy
-  };
-  return configs[siteId];
+  return configs[getSiteId()];
 }
 ```
+
+`getSiteId()` validates the environment value and throws for anything other
+than `messi`, `verde`, or `delealli`.
 
 **When to modify:**
 - Adding a new site
@@ -160,10 +133,9 @@ export function getSiteConfig(): SiteConfig {
 
 ### 3. `config/sites/*.ts` - Site Configurations
 **When to modify:**
-- Updating player information
 - Changing theme colors
 - Modifying metadata for SEO
-- Updating navigation or social links
+- Updating narrative section titles
 
 ### 4. `app/layout.tsx` - Root Layout
 **Important features:**
@@ -184,8 +156,8 @@ export function getSiteConfig(): SiteConfig {
    ```typescript
    theme: {
      primary: "#1E90FF",    // Argentina blue
-     secondary: "#87CEEB",  // Sky blue
-     accent: "#FFD700",     // Gold
+     background: "#ffffff",
+     foreground: "#171717",
    }
    ```
 
@@ -194,8 +166,8 @@ export function getSiteConfig(): SiteConfig {
    <style>{`
      :root {
        --color-primary: ${siteConfig.theme.primary};
-       --color-secondary: ${siteConfig.theme.secondary};
-       --color-accent: ${siteConfig.theme.accent};
+       --background: ${siteConfig.theme.background};
+       --foreground: ${siteConfig.theme.foreground};
      }
    `}</style>
    ```
@@ -209,11 +181,11 @@ export function getSiteConfig(): SiteConfig {
 
 ### Adding New Theme Colors
 
-1. Add to `ThemeConfig` interface in `lib/types.ts`
-2. Add to each site config in `config/sites/*.ts`
-3. Inject in `app/layout.tsx`
-4. Add to `app/globals.css` theme definition
-5. Use in components
+Only add a color when a rendered component needs it:
+
+1. Add it to `ThemeConfig` in `lib/types.ts`
+2. Add it to each site config
+3. Inject or consume it where it is rendered
 
 ## 🚀 Development Workflows
 
@@ -239,66 +211,54 @@ NEXT_PUBLIC_SITE_ID=delealli npm run build
 
 1. **Create configuration file**
    ```bash
-   # Create config/sites/neymar.ts
+   # Create config/sites/newsite.ts
    ```
    ```typescript
    import { SiteConfig } from "@/lib/types";
-   import { sharedNavigation, sharedThemeDefaults } from "../shared";
+   import { sharedThemeDefaults } from "../shared";
    
-   const neymarConfig: SiteConfig = {
-     id: "neymar",
-     name: "Neymar Cards",
+   const newSiteConfig: SiteConfig = {
+     id: "newsite",
+     name: "New Site Cards",
      // ... rest of config
    };
    
-   export default neymarConfig;
+   export default newSiteConfig;
    ```
 
 2. **Update TypeScript types**
    ```typescript
    // lib/types.ts
-   export interface SiteConfig {
-     id: 'messi' | 'verde' | 'delealli' | 'neymar'; // Add 'neymar'
-     // ...
-   }
+   export type SiteId = "messi" | "verde" | "delealli" | "newsite";
    ```
 
 3. **Update site config loader**
    ```typescript
    // lib/site-config.ts
-   import neymarConfig from "@/config/sites/neymar";
+   import newSiteConfig from "@/config/sites/newsite";
    
-   export function getSiteConfig(): SiteConfig {
-     const siteId = (process.env.NEXT_PUBLIC_SITE_ID || "messi") as
-       | "messi" | "verde" | "delealli" | "neymar"; // Add 'neymar'
-     
-     const configs = {
-       messi: messiConfig,
-       verde: verdeConfig,
-       delealli: deleAlliConfig,
-       beckham: beckhamConfig, // retired legacy
-       ronaldo: ronaldoConfig, // retired legacy
-       neymar: neymarConfig, // Add neymar
-     };
-     
-     return configs[siteId];
-   }
+   const configs = {
+     messi: messiConfig,
+     verde: verdeConfig,
+     delealli: deleAlliConfig,
+     newsite: newSiteConfig,
+   } satisfies Record<SiteId, SiteConfig>;
    ```
 
 4. **Create data and asset directories**
    ```bash
-   mkdir -p data/neymar
-   mkdir -p public/neymar
+   mkdir -p data/newsite
+   mkdir -p public/newsite
    ```
 
 5. **Test locally**
    ```bash
-   NEXT_PUBLIC_SITE_ID=neymar npm run dev
+   NEXT_PUBLIC_SITE_ID=newsite npm run dev
    ```
 
 6. **Deploy to Netlify**
    - Create new Netlify site
-   - Set `NEXT_PUBLIC_SITE_ID=neymar`
+   - Set `NEXT_PUBLIC_SITE_ID=newsite`
    - Configure domain
 
 ### Adding New Pages
@@ -319,21 +279,11 @@ NEXT_PUBLIC_SITE_ID=delealli npm run build
      
      return (
        <div>
-         <h1>{siteConfig.player.name} Collection</h1>
-         {/* Site-specific content */}
-       </div>
-     );
+        <h1>{siteConfig.name}</h1>
+        {/* Site-specific content */}
+      </div>
+    );
    }
-   ```
-
-3. **Add to navigation** (if needed)
-   ```typescript
-   // config/shared.ts
-   export const sharedNavigation: NavigationItem[] = [
-     { label: "Home", href: "/" },
-     { label: "Collection", href: "/collection" }, // Add this
-     // ...
-   ];
    ```
 
 ### Adding New Components
@@ -355,13 +305,12 @@ NEXT_PUBLIC_SITE_ID=delealli npm run build
 
 import { getSiteConfig } from "@/lib/site-config";
 
-export function PlayerBanner() {
+export function SiteBanner() {
   const siteConfig = getSiteConfig();
   
   return (
     <div style={{ backgroundColor: siteConfig.theme.primary }}>
-      <h2>{siteConfig.player.fullName}</h2>
-      <p>{siteConfig.player.bio}</p>
+      <h2>{siteConfig.name}</h2>
     </div>
   );
 }
@@ -369,18 +318,9 @@ export function PlayerBanner() {
 
 ## 🔍 Common Tasks for AI Agents
 
-### Task: Update Player Information
-**Files to modify:**
-- `config/sites/[player].ts` - Update player object
-
 ### Task: Change Site Colors
 **Files to modify:**
 - `config/sites/[player].ts` - Update theme object
-
-### Task: Add New Navigation Item
-**Files to modify:**
-- `config/shared.ts` - Add to sharedNavigation array
-- Create corresponding page in `app/`
 
 ### Task: Modify SEO Metadata
 **Files to modify:**
@@ -499,24 +439,13 @@ export function MyComponent() {
 }
 ```
 
-**✅ Good: Configuration-driven**
-```typescript
-// Add to config
-social: {
-  twitter: "https://twitter.com/leomessi",
-}
-
-// Use in component
-<a href={siteConfig.social.twitter}>Twitter</a>
-```
-
 **❌ Bad: Conditional logic**
 ```typescript
-const twitterUrl = siteId === "messi" 
-  ? "https://twitter.com/leomessi"
+const heading = siteId === "messi"
+  ? "The Messi Card Collection"
   : siteId === "verde"
-  ? "https://twitter.com/AustinFC"
-  : "https://twitter.com/dele_official";
+  ? "The Verde Card Collection"
+  : "Dele Alli Card Collection";
 ```
 
 ### Questions to Ask Before Coding

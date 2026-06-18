@@ -11,8 +11,6 @@
   
   /* Site-specific colors (set dynamically in layout) */
   --color-primary: #1E90FF;
-  --color-secondary: #87CEEB;
-  --color-accent: #FFD700;
 }
 
 @theme inline {
@@ -24,8 +22,6 @@
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
-  --color-accent: var(--color-accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

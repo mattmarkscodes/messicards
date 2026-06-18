@@ -8,10 +8,6 @@ A Next.js 16 application for soccer card collection sites powered by one shared 
 - **verdecards.com** - Austin FC / Owen Wolff trading cards. Fully functional and deployed on Netlify.
 - **delecards.com** - Dele Alli trading cards. New site, currently in infancy.
 
-## Retired Legacy Sites
-
-The repository still contains older Beckham and Ronaldo config/data scaffolding, but those sites are no longer active deployment targets. Do not treat `beckhamcards.com` or `ronaldocards.com` as current production sites unless the project owner reactivates them.
-
 ## Architecture
 
 The app uses an environment-selected site configuration:
@@ -20,16 +16,11 @@ The app uses an environment-selected site configuration:
 NEXT_PUBLIC_SITE_ID -> lib/site-config.ts -> config/sites/* -> shared app/components
 ```
 
-Current production-oriented site IDs:
+Valid site IDs:
 
 - `messi`
 - `verde`
 - `delealli`
-
-Legacy IDs still present in code:
-
-- `beckham`
-- `ronaldo`
 
 ## Project Structure
 
@@ -84,11 +75,11 @@ Run lint separately:
 npm run lint
 ```
 
-At the time this doc was updated, production build succeeds when network access is available for `next/font` Google font fetching. Lint still has known cleanup items around dynamic `require()` imports, `any` usage, and an unused/legacy parallax component.
+Production builds require network access for `next/font` Google font fetching unless the fonts are already cached.
 
 ## Adding or Updating Site Content
 
-- Player/site metadata lives in `config/sites/*.ts`.
+- Site metadata lives in `config/sites/*.ts`.
 - Card data lives in `data/<site>/`.
 - Static images live in `public/<site>/`.
 - The central site loader is `lib/site-config.ts`.
