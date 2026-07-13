@@ -14,12 +14,12 @@ export const emergenceCards: CardData[] = [
   },
   {
     team: "club",
-    title: "2004-05 Panini Megacracks #71 BIS",
+    title: "2004-05 Panini Sports Megacracks #71 BIS",
     tier: "Tier 1",
     psaGrade: "PSA 2",
     role: "True Rookie",
     description: 
-          "The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the $71 BIS fetched $1.2 million in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.",
+          "The #71 BIS is one of the most famous soccer cards, representing the beginning of Messi's story. Chronologically it is the third card printed with his image, but the first to originate from a mainstream set. Therefore it is widely accepted in The Hobby as his true rookie. In early 2026 a PSA 10 of the #71 BIS fetched $1.2 million in a private sale. Our collection features a PSA 2, which reflects the reality of early sports cards: they were handled, traded, and cherished by fans worldwide. Even at the low grade, the #71 BIS represents 1/5th of the overall collection value.",
     frontImage: "/messi/1_04megacracks_71bis.jpg",
     backImage: "/messi/1_04megacracks_71bisb.jpg"
   },
@@ -52,7 +52,7 @@ export const emergenceCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 3)",
     role: "Hindsight Sanctifies the Beginning",
     description: 
-          "While the card does not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for the FC Barcelona at the time.",
+          "While chronologically not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for FC Barcelona at the time.",
     frontImage: "/messi/1_2013firstgoal.jpg",
     backImage: "/messi/1_2013firstgoalb.jpg"
   },

@@ -9,7 +9,7 @@ export const reverenceCards: CardData[] = [
     psaGrade: "PSA 8 (Pop 2)",
     role: "Milestone Transcending Clubs",
     description: 
-          "This is not about PSG excellence — it's about recognition during transition, marking a milestone that transcends clubs. A ceremonial acknowledgment of Messi's scale as a footballer, captured during a liminal era rather than a peak one.",
+          "",
     frontImage: "/messi/7_2022_700thgoal.jpg",
     backImage: "/messi/7_2022_700thgoalb.jpg"
   },
@@ -21,9 +21,21 @@ export const reverenceCards: CardData[] = [
     psaGrade: "PSA 10 (Pop 172)",
     role: "Arrival Becomes Event",
     description: 
-          "This is not about MLS quality; it's about arrival — the sport bending around Messi, not the other way around. A reverent documentation of Messi's gravitational effect, where a single goal becomes a cultural event.",
+          "",
     frontImage: "/messi/7_2023firstmiami.jpg",
     backImage: "/messi/7_2023firstmiamib.jpg"
+  },
+  {
+    team: "club",
+    club: "miami",
+    title: "2023 Topps Chrome MLS — Pink X Fractor Color Match",
+    tier: "Tier 4",
+    psaGrade: "PSA 8 (Pop 87)",
+    role: "Color Match",
+    description: 
+          "",
+    frontImage: "/messi/7_2023miamipink.jpg",
+    backImage: "/messi/7_2023miamipinkb.jpg"
   },
   {
     team: "international",
@@ -38,13 +50,37 @@ export const reverenceCards: CardData[] = [
   },
   {
     team: "club",
+    club: "barcelona",
+    title: "2024-25 Topps UCC — Historic Captains Orange Foilboard /25",
+    tier: "Tier 3",
+    psaGrade: "PSA 9 (Pop 3)",
+    role: "Low Numbered / Low Pop",
+    description: 
+          "",
+    frontImage: "/messi/7_2024historiccap.jpg",
+    backImage: "/messi/7_2024historiccapb.jpg"
+  },
+  {
+    team: "club",
+    club: "barcelona",
+    title: "2024-25 Topps Simplicidad UCC — Leyendas",
+    tier: "Tier 4",
+    psaGrade: "PSA 8 (Pop 44)",
+    role: "Low Numbered / Low Pop",
+    description: 
+          "",
+    frontImage: "/messi/7_2024leyendas.jpg",
+    backImage: "/messi/7_2024leyendasb.jpg"
+  },
+  {
+    team: "club",
     club: "miami",
     title: "2025 Topps Now MLS — Back-to-Back MVP",
     tier: "Tier 3",
     psaGrade: "PSA 10 (Pop 26)",
     role: "Modern Epilogue",
     description: 
-          "This card commemorates Messi's unprecedented back-to-back MLS MVPs, serving as a modern epilogue that honors sustained greatness and influence in his final competitive chapter without altering or competing with the foundational legacy established earlier in the collection.",
+          "",
     frontImage: "/messi/7_2025mlsmvp.jpg",
     backImage: "/messi/7_2025mlsmvpb.jpg"
   }

@@ -101,12 +101,12 @@ export function CardGridView({ cards }: CardGridViewProps) {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 md:gap-10 max-w-3xl mx-auto">
+              <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 md:gap-10 max-w-3xl mx-auto">
                 {showcaseCards.map((card) => (
                   <button
                     key={`${card.sectionId}-${card.cardIndex}`}
                     onClick={() => scrollToCard(card.sectionId, card.cardIndex)}
-                    className="group relative min-w-0 rounded-xl sm:rounded-2xl border border-black/10 bg-white p-2 sm:p-3 md:p-4 text-left shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(0,0,0,0.16)] focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
+                    className="group relative self-start min-w-0 rounded-xl sm:rounded-2xl border border-black/10 bg-white p-2 sm:p-3 md:p-4 text-left shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(0,0,0,0.16)] focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
                     style={{
                       "--focus-ring-color": siteConfig.theme.primary,
                     } as CSSProperties}
