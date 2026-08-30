@@ -1,4 +1,4 @@
-export type SiteId = "messi" | "verde" | "delealli";
+export type SiteId = "messi";
 
 export interface ThemeConfig {
   primary: string;

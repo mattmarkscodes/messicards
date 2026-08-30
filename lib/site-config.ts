@@ -1,12 +1,8 @@
 import { SiteConfig, SiteId } from "./types";
 import messiConfig from "@/config/sites/messi";
-import verdeConfig from "@/config/sites/verde";
-import deleAlliConfig from "@/config/sites/delealli";
 
 const configs = {
   messi: messiConfig,
-  verde: verdeConfig,
-  delealli: deleAlliConfig,
 } satisfies Record<SiteId, SiteConfig>;
 
 function isSiteId(value: string): value is SiteId {
@@ -14,15 +10,15 @@ function isSiteId(value: string): value is SiteId {
 }
 
 /**
- * Get the current site configuration based on the NEXT_PUBLIC_SITE_ID environment variable
- * Defaults to 'messi' if not set
+ * Get the current site configuration.
+ * Defaults to messicards.com if NEXT_PUBLIC_SITE_ID is not set.
  */
 export function getSiteConfig(): SiteConfig {
   return configs[getSiteId()];
 }
 
 /**
- * Get the current site ID
+ * Get the current site ID.
  */
 export function getSiteId(): SiteId {
   const siteId = process.env.NEXT_PUBLIC_SITE_ID || "messi";

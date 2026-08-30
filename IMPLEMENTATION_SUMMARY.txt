@@ -64,9 +64,8 @@
 
 💡 NOTES:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  • Works for active collection grids
-  • Messi uses click-to-scroll into narrative sections
-  • Verde uses click-to-open lightbox from the grid
+  • Works for the Messi collection grid
+  • Uses click-to-scroll into narrative sections
   • Grid is client-side for scroll functionality
   • Uses Next.js Image optimization
   • Maintains consistent site theming

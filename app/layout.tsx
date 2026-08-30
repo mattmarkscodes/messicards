@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteConfig = getSiteConfig();
   
   return {
+    metadataBase: new URL("https://messicards.com"),
     title: siteConfig.metadata.title,
     description: siteConfig.metadata.description,
     keywords: siteConfig.metadata.keywords,

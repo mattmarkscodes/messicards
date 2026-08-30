@@ -1,44 +1,38 @@
 # AMS Collectibles
 
-A Next.js 16 application for soccer card collection sites powered by one shared codebase.
+A Next.js 16 application for [messicards.com](https://messicards.com), a Lionel Messi trading card collection site.
 
-## Active Sites
+## Active Site
 
-- **[messicards.com](https://messicards.com)** - Lionel Messi trading cards. Fully functional and deployed on Netlify.
-- **verdecards.com** - Austin FC / Owen Wolff trading cards. Fully functional and deployed on Netlify.
-- **delecards.com** - Dele Alli trading cards. New site, currently in infancy.
+- **messicards.com** - Lionel Messi trading cards, deployed on Netlify.
 
 ## Architecture
 
-The app uses an environment-selected site configuration:
+The app now supports a single site configuration:
 
 ```text
-NEXT_PUBLIC_SITE_ID -> lib/site-config.ts -> config/sites/* -> shared app/components
+messicards.com -> lib/site-config.ts -> config/sites/messi.ts -> app/components
 ```
 
-Valid site IDs:
-
-- `messi`
-- `verde`
-- `delealli`
+`NEXT_PUBLIC_SITE_ID` is optional for local compatibility. If it is set, the only valid value is `messi`; when unset, the app defaults to `messi`.
 
 ## Project Structure
 
 ```text
 amscollectibles/
 ├── app/                    # Next.js App Router
-│   ├── layout.tsx          # Site-aware metadata, fonts, theme variables
-│   ├── page.tsx            # Home/collection page orchestration
+│   ├── layout.tsx          # Metadata, fonts, and theme variables
+│   ├── page.tsx            # Messi collection page orchestration
 │   └── globals.css         # Tailwind v4 and global CSS variables
 ├── components/
 │   ├── layout/             # Header/Footer shells
 │   └── ui/                 # Card, grid, lightbox, and utility UI
 ├── config/
 │   ├── shared.ts
-│   └── sites/              # Site-specific config
-├── data/                   # Site-specific card data
+│   └── sites/messi.ts      # Messi site config
+├── data/messi/             # Messi card data
 ├── lib/                    # Types, site loader, utility functions
-└── public/                 # Site-specific card images and static assets
+└── public/messi/           # Messi card images and static assets
 ```
 
 ## Local Development
@@ -49,24 +43,24 @@ Install dependencies:
 npm install
 ```
 
-Run a site locally:
+Run locally:
+
+```bash
+npm run dev
+```
+
+You can also run with the explicit site ID:
 
 ```bash
 NEXT_PUBLIC_SITE_ID=messi npm run dev
-NEXT_PUBLIC_SITE_ID=verde npm run dev
-NEXT_PUBLIC_SITE_ID=delealli npm run dev
 ```
-
-The project defaults to `messi` if `NEXT_PUBLIC_SITE_ID` is not set. The current `.env.local` may point at an in-progress site, so check it before assuming what the dev server will render.
 
 ## Verification
 
-Build the active sites before deployment:
+Build before deployment:
 
 ```bash
-NEXT_PUBLIC_SITE_ID=messi npm run build
-NEXT_PUBLIC_SITE_ID=verde npm run build
-NEXT_PUBLIC_SITE_ID=delealli npm run build
+npm run build
 ```
 
 Run lint separately:
@@ -77,12 +71,10 @@ npm run lint
 
 Production builds require network access for `next/font` Google font fetching unless the fonts are already cached.
 
-## Adding or Updating Site Content
+## Updating Content
 
-- Site metadata lives in `config/sites/*.ts`.
-- Card data lives in `data/<site>/`.
-- Static images live in `public/<site>/`.
+- Site metadata lives in `config/sites/messi.ts`.
+- Card data lives in `data/messi/`.
+- Static images live in `public/messi/`.
 - The central site loader is `lib/site-config.ts`.
 - Shared types live in `lib/types.ts`.
-
-For new active sites, add the site ID to the types and loader, create `config/sites/<id>.ts`, `data/<id>/`, and `public/<id>/`, then deploy a Netlify site with `NEXT_PUBLIC_SITE_ID=<id>`.

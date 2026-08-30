@@ -1,5 +1,4 @@
-# Netlify Configuration for Multi-Site Deployment
-# This file provides the base configuration for all active sites.
+# Netlify configuration for messicards.com.
 
 [build]
   command = "npm run build"
@@ -7,14 +6,3 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
-
-# Environment variables should be set in Netlify UI for each active site:
-# - NEXT_PUBLIC_SITE_ID = "messi" | "verde" | "delealli"
-
-# Active deployment setup:
-# 1. Create one Netlify site per active domain
-# 2. Connect each to the same GitHub repository
-# 3. Set NEXT_PUBLIC_SITE_ID environment variable for each:
-#    - messicards.com: NEXT_PUBLIC_SITE_ID=messi
-#    - verdecards.com: NEXT_PUBLIC_SITE_ID=verde
-#    - delecards.com: NEXT_PUBLIC_SITE_ID=delealli

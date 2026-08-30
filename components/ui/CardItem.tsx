@@ -1,6 +1,6 @@
 "use client";
 
-import { getSiteConfig, getSiteId } from "@/lib/site-config";
+import { getSiteConfig } from "@/lib/site-config";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
 import { useState } from "react";
@@ -19,7 +19,6 @@ export function CardItem({
   duplicateImages
 }: CardData) {
   const siteConfig = getSiteConfig();
-  const siteId = getSiteId();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -46,18 +45,9 @@ export function CardItem({
     setLightboxOpen(true);
   };
   
-  // Determine glass color and border based on site and team
+  // Determine glass color and border based on team.
   let glassStyle;
-  let textColor = "text-gray-900"; // Default dark text
-  
-  // Verde site uses green theme for all cards
-  if (siteId === "verde") {
-    glassStyle = {
-      background: "rgba(0, 177, 64, 0.15)", // Verde green with transparency
-      border: "2px solid rgb(0, 177, 64)" // Solid verde green
-    };
-    textColor = "text-white"; // White text for verde site
-  } else if (team === "international") {
+  if (team === "international") {
     // Argentina blue (unchanged)
     glassStyle = {
       background: "rgba(30, 144, 255, 0.1)", // Argentina blue
@@ -99,20 +89,20 @@ export function CardItem({
       >
         <div className="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6 lg:gap-8">
         {/* Card Images */}
-        <div className={`flex gap-4 flex-shrink-0 w-full lg:w-auto justify-center lg:justify-start ${siteId === "verde" && duplicateImages ? "lg:w-auto" : siteId === "verde" ? "lg:w-[280px]" : ""}`}>
+        <div className="flex gap-4 flex-shrink-0 w-full lg:w-auto justify-center lg:justify-start">
           {/* Front of Card */}
           <div 
-            className={`relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full ${siteId === "verde" ? "lg:max-w-[280px] lg:w-[280px]" : "lg:max-w-[220px] lg:w-[220px]"}`}
+            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full lg:max-w-[220px] lg:w-[220px]"
             onClick={() => frontImage && openLightbox(0)}
           >
             {frontImage ? (
               <Image
                 src={frontImage}
                 alt={`${title} - Front`}
-                width={siteId === "verde" ? 280 : 220}
-                height={siteId === "verde" ? 470 : 370}
+                width={220}
+                height={370}
                 className="w-full h-auto"
-                sizes={siteId === "verde" ? "(max-width: 1024px) 100vw, 280px" : "(max-width: 1024px) 100vw, 220px"}
+                sizes="(max-width: 1024px) 100vw, 220px"
               />
             ) : (
               <div className="w-full" style={{ paddingBottom: '168.18%' }}>
@@ -129,53 +119,51 @@ export function CardItem({
             return (
               <div 
                 key={index}
-                className={`relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full ${siteId === "verde" ? "lg:max-w-[280px] lg:w-[280px]" : "lg:max-w-[220px] lg:w-[220px]"} hidden lg:block`}
+                className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-full lg:max-w-[220px] lg:w-[220px] hidden lg:block"
                 onClick={() => dup.frontImage && openLightbox(lightboxStartIndex)}
               >
                 {dup.frontImage ? (
                   <Image
                     src={dup.frontImage}
                     alt={`${title} - Duplicate ${index + 1}`}
-                    width={siteId === "verde" ? 280 : 220}
-                    height={siteId === "verde" ? 470 : 370}
+                    width={220}
+                    height={370}
                     className="w-full h-auto"
-                    sizes={siteId === "verde" ? "280px" : "220px"}
+                    sizes="220px"
                   />
                 ) : null}
               </div>
             );
           })}
           
-          {/* Back of Card - Hidden on mobile/tablet and verde site */}
-          {siteId !== "verde" && (
-            <div 
-              className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-[220px] hidden lg:block"
-              onClick={() => backImage && openLightbox(1)}
-            >
-              {backImage ? (
-                <Image
-                  src={backImage}
-                  alt={`${title} - Back`}
-                  width={220}
-                  height={370}
-                  className="w-full h-auto"
-                  sizes="220px"
-                />
-              ) : (
-                <div className="w-full" style={{ paddingBottom: '168.18%' }}>
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
-                    Back
-                  </div>
+          {/* Back of Card - Hidden on mobile/tablet */}
+          <div 
+            className="relative rounded-lg overflow-hidden cursor-pointer hover:opacity-90 transition-opacity w-[220px] hidden lg:block"
+            onClick={() => backImage && openLightbox(1)}
+          >
+            {backImage ? (
+              <Image
+                src={backImage}
+                alt={`${title} - Back`}
+                width={220}
+                height={370}
+                className="w-full h-auto"
+                sizes="220px"
+              />
+            ) : (
+              <div className="w-full" style={{ paddingBottom: '168.18%' }}>
+                <div className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm">
+                  Back
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Card Details */}
         <div className="flex-1 flex flex-col">
           {/* Title */}
-          <h3 className={`text-lg sm:text-xl md:text-2xl font-medium ${textColor} mb-2 sm:mb-3`}>
+          <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-2 sm:mb-3">
             {title}
           </h3>
 
@@ -202,7 +190,7 @@ export function CardItem({
           )}
 
           {/* Description */}
-          <p className={`text-xs sm:text-sm md:text-base ${textColor === "text-white" ? "text-white/90" : "text-gray-700"} leading-relaxed`}>
+          <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed">
             {description}
           </p>
         </div>

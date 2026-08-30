@@ -1,10 +1,9 @@
 "use client";
 
-import { getSiteConfig, getSiteId } from "@/lib/site-config";
+import { getSiteConfig } from "@/lib/site-config";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
-import { CSSProperties, useState } from "react";
-import { Lightbox } from "./Lightbox";
+import { CSSProperties } from "react";
 
 interface CardWithSection extends CardData {
   sectionId: string;
@@ -17,65 +16,17 @@ interface CardGridViewProps {
 
 export function CardGridView({ cards }: CardGridViewProps) {
   const siteConfig = getSiteConfig();
-  const siteId = getSiteId();
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
   const isGrailCard = (card: CardWithSection) =>
-    siteId === "messi" &&
     (card.role === "The Grail" || card.role === "True Rookie");
   const showcaseCards = cards.filter(isGrailCard);
   const gridCards = cards.filter((card) => !isGrailCard(card));
 
-  // Prepare all images for lightbox (verde site only)
-  const allLightboxImages = cards.flatMap((card) => {
-    const images = [];
-    if (card.frontImage) {
-      images.push({ src: card.frontImage, alt: `${card.title} - Front` });
-    }
-    if (card.backImage) {
-      images.push({ src: card.backImage, alt: `${card.title} - Back` });
-    }
-    // Add duplicate images
-    if (card.duplicateImages) {
-      card.duplicateImages.forEach((dup, index) => {
-        if (dup.frontImage) {
-          images.push({ src: dup.frontImage, alt: `${card.title} - Duplicate ${index + 1} Front` });
-        }
-        if (dup.backImage) {
-          images.push({ src: dup.backImage, alt: `${card.title} - Duplicate ${index + 1} Back` });
-        }
-      });
-    }
-    return images;
-  });
-
   const scrollToCard = (sectionId: string, cardIndex: number) => {
-    // For verde site, use simplified card ID
-    const cardId = siteId === "verde" 
-      ? `verde-card-${cardIndex}` 
-      : `card-${sectionId}-${cardIndex}`;
+    const cardId = `card-${sectionId}-${cardIndex}`;
     const element = document.getElementById(cardId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-  };
-
-  const openLightboxForCard = (cardIndex: number) => {
-    // Calculate the starting image index for this card
-    let imageIndex = 0;
-    for (let i = 0; i < cardIndex; i++) {
-      const card = cards[i];
-      if (card.frontImage) imageIndex++;
-      if (card.backImage) imageIndex++;
-      if (card.duplicateImages) {
-        card.duplicateImages.forEach((dup) => {
-          if (dup.frontImage) imageIndex++;
-          if (dup.backImage) imageIndex++;
-        });
-      }
-    }
-    setLightboxIndex(imageIndex);
-    setLightboxOpen(true);
   };
 
   return (
@@ -159,21 +110,10 @@ export function CardGridView({ cards }: CardGridViewProps) {
 
           {/* Grid of Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
-            {gridCards.map((card) => {
-              const originalIndex = cards.indexOf(card);
-
-              return (
+            {gridCards.map((card) => (
               <button
                 key={`${card.sectionId}-${card.cardIndex}`}
-                onClick={() => {
-                  // Verde site: open lightbox directly
-                  // Other sites: scroll to card detail
-                  if (siteId === "verde") {
-                    openLightboxForCard(originalIndex);
-                  } else {
-                    scrollToCard(card.sectionId, card.cardIndex);
-                  }
-                }}
+                onClick={() => scrollToCard(card.sectionId, card.cardIndex)}
                 className="group relative rounded-lg overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
                 style={{
                   "--focus-ring-color": siteConfig.theme.primary,
@@ -220,22 +160,10 @@ export function CardGridView({ cards }: CardGridViewProps) {
                   </p>
                 </div>
               </button>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>
-
-      {/* Lightbox - Only for verde site */}
-      {siteId === "verde" && (
-        <Lightbox
-          isOpen={lightboxOpen}
-          onClose={() => setLightboxOpen(false)}
-          images={allLightboxImages}
-          currentIndex={lightboxIndex}
-          onNavigate={setLightboxIndex}
-        />
-      )}
     </>
   );
 }

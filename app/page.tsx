@@ -1,47 +1,34 @@
-import { getSiteConfig, getSiteId } from "@/lib/site-config";
+import { getSiteConfig } from "@/lib/site-config";
 import { CardItem } from "@/components/ui/CardItem";
 import { CardGridView } from "@/components/ui/CardGridView";
 import { CardData } from "@/lib/types";
 import * as messiCards from "@/data/messi";
-import { verdeCards } from "@/data/verde";
 
 export default function Home() {
   const siteConfig = getSiteConfig();
-  const siteId = getSiteId();
-  
-  const sectionCards: Record<string, CardData[]> = siteId === "messi"
-    ? {
-        emergence: messiCards.emergenceCards,
-        dominance: messiCards.dominanceCards,
-        "international-pursuit": messiCards.internationalPursuitCards,
-        culmination: messiCards.culminationCards,
-        coronation: messiCards.coronationCards,
-        reverence: messiCards.reverenceCards,
-      }
-    : {};
-  const allCards: CardData[] = siteId === "verde" ? verdeCards : [];
+  const sectionCards: Record<string, CardData[]> = {
+    emergence: messiCards.emergenceCards,
+    dominance: messiCards.dominanceCards,
+    "international-pursuit": messiCards.internationalPursuitCards,
+    culmination: messiCards.culminationCards,
+    coronation: messiCards.coronationCards,
+    reverence: messiCards.reverenceCards,
+  };
 
   // Flatten all section cards into a single array for grid view (with section metadata)
-  // For verde site, use allCards directly; for others, use sectionCards
-  const gridCards = siteId === "verde" 
-    ? allCards.map((card, index) => ({
-        ...card,
-        sectionId: "verde",
-        cardIndex: index,
-      }))
-    : Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
-        cards.map((card, index) => ({
-          ...card,
-          sectionId,
-          cardIndex: index,
-        }))
-      );
+  const gridCards = Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
+    cards.map((card, index) => ({
+      ...card,
+      sectionId,
+      cardIndex: index,
+    }))
+  );
 
   return (
     <>
-      <div className={`container mx-auto px-4 sm:px-6 lg:px-8 ${siteId === "verde" ? "pt-16 sm:pt-20 md:pt-24 lg:pt-32 pb-16 sm:pb-20 md:pb-24 lg:pb-32" : "py-16 sm:py-20 md:py-24 lg:py-32"}`}>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24 lg:py-32">
       {/* Hero Section */}
-      <section className={`text-center ${siteId === "verde" ? "" : "mb-16 sm:mb-20 md:mb-24"}`}>
+      <section className="text-center mb-16 sm:mb-20 md:mb-24">
         <h1 
           className="mb-6 sm:mb-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal leading-tight"
           style={{ 
@@ -51,11 +38,9 @@ export default function Home() {
         >
           {siteConfig.name}
         </h1>
-        {siteId !== "verde" && (
-          <p className="mx-auto max-w-[90%] sm:max-w-2xl lg:max-w-3xl text-base sm:text-lg md:text-xl font-light leading-relaxed tracking-wide text-foreground/80">
-            {siteConfig.metadata.description}
-          </p>
-        )}
+        <p className="mx-auto max-w-[90%] sm:max-w-2xl lg:max-w-3xl text-base sm:text-lg md:text-xl font-light leading-relaxed tracking-wide text-foreground/80">
+          {siteConfig.metadata.description}
+        </p>
         
         {/* Navigation Pills - Only show for sites with narrative sections */}
         {siteConfig.narrativeSections.length > 0 && (
@@ -132,20 +117,6 @@ export default function Home() {
         </div>
       </section>
     ))}
-
-    {/* Simple Card List (for sites without narrative sections) */}
-    {/* Verde site: only shows grid, no individual card items */}
-    {siteConfig.narrativeSections.length === 0 && allCards.length > 0 && siteId !== "verde" && (
-      <div className="w-full py-6 sm:py-7 md:py-8 lg:py-12">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
-          {allCards.map((card, index) => (
-            <div key={index} id={`verde-card-${index}`}>
-              <CardItem {...card} />
-            </div>
-          ))}
-        </div>
-      </div>
-    )}
     </>
   );
 }
