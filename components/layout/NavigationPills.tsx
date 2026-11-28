@@ -11,11 +11,11 @@ export function NavigationPills({ siteConfig }: { siteConfig: SiteConfig }) {
         {siteConfig.narrativeSections.length > 0 && (
           <>
             <style dangerouslySetInnerHTML={{__html: `
-              .nav-pill-${siteConfig.id} {
+              .nav-pill {
                 border-color: ${siteConfig.theme.primary};
                 color: ${siteConfig.theme.primary};
               }
-              .nav-pill-${siteConfig.id}:hover {
+              .nav-pill:hover {
                 background-color: ${siteConfig.theme.primary};
                 color: #ffffff;
               }
@@ -25,7 +25,7 @@ export function NavigationPills({ siteConfig }: { siteConfig: SiteConfig }) {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}
+                  className="nav-pill px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all"
                 >
                   {section.title}
                 </a>

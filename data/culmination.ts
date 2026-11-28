@@ -11,8 +11,8 @@ export const culminationCards: CardData[] = [
     role: "Legacy Fulfilled",
     description: 
           "The argument ends here. After years of burden, near-misses, and inherited doubt, Qatar becomes the moment where pursuit turns into possession. The image is celebratory: Messi with the World Cup trophy, held to the sky on the shoulders of his teammates, finally holding the one object that had been used to measure the absence in his career. This card is culmination in its purest form — the visual proof that the debate is over. He is the greatest.",
-    frontImage: "/messi/6_2022wcqatar.jpg",
-    backImage: "/messi/6_2022wcqatarb.jpg"
+    frontImage: "/cards/6_2022wcqatar.jpg",
+    backImage: "/cards/6_2022wcqatarb.jpg"
   },
   {
     team: "international",
@@ -24,8 +24,8 @@ export const culminationCards: CardData[] = [
     role: "Legacy Fulfilled",
     description: 
           "",
-    frontImage: "/messi/6_2022wcqatarteam.jpg",
-    backImage: "/messi/6_2022wcqatarteamb.jpg"
+    frontImage: "/cards/6_2022wcqatarteam.jpg",
+    backImage: "/cards/6_2022wcqatarteamb.jpg"
   },
   {
     team: "international",
@@ -37,8 +37,8 @@ export const culminationCards: CardData[] = [
     role: "National Icon Framing",
     description: 
           "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
-    frontImage: "/messi/6_2023champions150.jpg",
-    backImage: "/messi/6_2023champions150b.jpg"
+    frontImage: "/cards/6_2023champions150.jpg",
+    backImage: "/cards/6_2023champions150b.jpg"
   },
   {
     team: "international",
@@ -50,7 +50,7 @@ export const culminationCards: CardData[] = [
     role: "National Icon Framing",
     description: 
           "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
-    frontImage: "/messi/6_2023champions.jpg",
-    backImage: "/messi/6_2023championsb.jpg"
+    frontImage: "/cards/6_2023champions.jpg",
+    backImage: "/cards/6_2023championsb.jpg"
   }
 ];

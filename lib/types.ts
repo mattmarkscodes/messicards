@@ -1,5 +1,3 @@
-export type SiteId = "messi";
-
 export interface ThemeConfig {
   primary: string;
   background: string;
@@ -42,7 +40,6 @@ export interface CardData {
 }
 
 export interface SiteConfig {
-  id: SiteId;
   name: string;
   theme: ThemeConfig;
   metadata: MetadataConfig;

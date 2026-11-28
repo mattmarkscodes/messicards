@@ -1,18 +1,17 @@
-import { SiteConfig } from "@/lib/types";
-import { sharedThemeDefaults } from "../shared";
+import type { SiteConfig } from "@/lib/types";
 
-const messiConfig: SiteConfig = {
-  id: "messi",
+const siteConfig: SiteConfig = {
   name: "The Messi Card Collection",
   theme: {
     primary: "#1E90FF", // Argentina blue
-    ...sharedThemeDefaults,
+    background: "#ffffff",
+    foreground: "#171717",
   },
   metadata: {
     title: "The Messi Card Collection",
     description:
       "This collection documents Lionel Messi's full arc — emergence, dominance, international pursuit, culmination, coronation, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
-    ogImage: "/messi/og-image.svg",
+    ogImage: "/og-image.svg",
     keywords: [
       "Messi cards",
       "Lionel Messi",
@@ -53,4 +52,4 @@ const messiConfig: SiteConfig = {
   ],
 };
 
-export default messiConfig;
+export default siteConfig;

@@ -1,6 +1,6 @@
 "use client";
 
-import { getSiteConfig } from "@/lib/site-config";
+import siteConfig from "@/config/site";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
 import { useState } from "react";
@@ -19,7 +19,6 @@ export function CardItem({
   backImage,
   duplicateImages
 }: CardData & { era: string }) {
-  const siteConfig = getSiteConfig();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 

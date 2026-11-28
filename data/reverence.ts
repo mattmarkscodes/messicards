@@ -12,8 +12,8 @@ export const reverenceCards: CardData[] = [
     role: "Milestone Transcending Clubs",
     description: 
           "",
-    frontImage: "/messi/7_2022_700thgoal.jpg",
-    backImage: "/messi/7_2022_700thgoalb.jpg"
+    frontImage: "/cards/7_2022_700thgoal.jpg",
+    backImage: "/cards/7_2022_700thgoalb.jpg"
   },
   {
     team: "club",
@@ -26,8 +26,8 @@ export const reverenceCards: CardData[] = [
     role: "Arrival Becomes Event",
     description: 
           "",
-    frontImage: "/messi/7_2023firstmiami.jpg",
-    backImage: "/messi/7_2023firstmiamib.jpg"
+    frontImage: "/cards/7_2023firstmiami.jpg",
+    backImage: "/cards/7_2023firstmiamib.jpg"
   },
   {
     team: "club",
@@ -40,8 +40,8 @@ export const reverenceCards: CardData[] = [
     role: "Color Match",
     description: 
           "",
-    frontImage: "/messi/7_2023miamipink.jpg",
-    backImage: "/messi/7_2023miamipinkb.jpg"
+    frontImage: "/cards/7_2023miamipink.jpg",
+    backImage: "/cards/7_2023miamipinkb.jpg"
   },
   {
     team: "international",
@@ -53,8 +53,8 @@ export const reverenceCards: CardData[] = [
     role: "Confirmation",
     description: 
           "Argentina’s 2024 Copa América victory proved that Qatar was not singular or accidental, but the beginning of a calmer afterlife for Messi’s international legacy. Even as his role changes, the team still orbits the standard he helped create. The card shows legacy becoming durable: the crown held, defended, and no longer questioned.",
-    frontImage: "/messi/7_2024copa.jpg",
-    backImage: "/messi/7_2024copab.jpg"
+    frontImage: "/cards/7_2024copa.jpg",
+    backImage: "/cards/7_2024copab.jpg"
   },
   {
     team: "club",
@@ -67,7 +67,7 @@ export const reverenceCards: CardData[] = [
     role: "Modern Epilogue",
     description: 
           "",
-    frontImage: "/messi/7_2025mlsmvp.jpg",
-    backImage: "/messi/7_2025mlsmvpb.jpg"
+    frontImage: "/cards/7_2025mlsmvp.jpg",
+    backImage: "/cards/7_2025mlsmvpb.jpg"
   }
 ];

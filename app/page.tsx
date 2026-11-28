@@ -1,11 +1,10 @@
-import { getSiteConfig } from "@/lib/site-config";
+import siteConfig from "@/config/site";
 import { CardItem } from "@/components/ui/CardItem";
 import { CardGridView } from "@/components/ui/CardGridView";
 import { CardData } from "@/lib/types";
-import * as messiCards from "@/data/messi";
+import * as messiCards from "@/data";
 
 export default function Home() {
-  const siteConfig = getSiteConfig();
   const sectionCards: Record<string, CardData[]> = {
     emergence: messiCards.emergenceCards,
     dominance: messiCards.dominanceCards,

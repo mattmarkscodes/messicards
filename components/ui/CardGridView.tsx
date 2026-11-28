@@ -1,6 +1,6 @@
 "use client";
 
-import { getSiteConfig } from "@/lib/site-config";
+import siteConfig from "@/config/site";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
 import { CSSProperties, useState } from "react";
@@ -18,7 +18,6 @@ interface CardGridViewProps {
 type CardFilter = "all" | CardData["team"] | "megacracks";
 
 export function CardGridView({ cards }: CardGridViewProps) {
-  const siteConfig = getSiteConfig();
   const [sortOrder, setSortOrder] = useState<CardSortOrder>("narrative");
   const [cardFilter, setCardFilter] = useState<CardFilter>("all");
   const isGrailCard = (card: CardWithSection) =>
