@@ -4,6 +4,8 @@ export const internationalPursuitCards: CardData[] = [
   {
     team: "international",
     title: "2006 Panini FIFA World Cup - Germany",
+    year: 2006,
+    value: 875,
     tier: "Tier 1",
     psaGrade: "PSA 8",
     role: "World Cup Debut",
@@ -15,6 +17,8 @@ export const internationalPursuitCards: CardData[] = [
   {
     team: "international",
     title: "2010 Panini FIFA World Cup - South Africa",
+    year: 2010,
+    value: 1725,
     tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 117)",
     role: "Narrative Anchor",
@@ -25,7 +29,22 @@ export const internationalPursuitCards: CardData[] = [
   },
   {
     team: "international",
+    title: "2013 Futera Unique #125",
+    year: 2013,
+    value: 150,
+    tier: "Tier 4",
+    psaGrade: "PSA 8 (Pop 3)",
+    role: "Elegance",
+    description: 
+          "",
+    frontImage: "/messi/2013_futera.jpg",
+    backImage: "/messi/2013_futerab.jpg"
+  },
+  {
+    team: "international",
     title: "2014 Panini Prizm World Cup – Brazil",
+    year: 2014,
+    value: 500,
     tier: "Tier 3",
     psaGrade: "PSA 10",
     role: "Expectation and Burden",
@@ -37,6 +56,8 @@ export const internationalPursuitCards: CardData[] = [
   {
     team: "international",
     title: "2018 Panini Prizm World Cup – Red/Blue Wave",
+    year: 2018,
+    value: 800,
     tier: "Tier 3",
     psaGrade: "PSA 10",
     role: "Persistence Without Closure",
@@ -48,6 +69,8 @@ export const internationalPursuitCards: CardData[] = [
     {
     team: "international",
     title: "2021-22 Panini Obsidian Soccer - Electric Etch Yellow /10",
+    year: 2021,
+    value: 1700,
     tier: "Tier 1",
     psaGrade: "PSA/DNA Auto 10 (Pop 2)",
     role: "Authority Acknowledging Itself",
@@ -55,5 +78,18 @@ export const internationalPursuitCards: CardData[] = [
           "The on-card after-market autograph is Messi personally asserting authorship. The Argentina kit is international context without tournament framing. While this card is not from the 2022 World Cup set, it depicts the expectations and road ahead — it’s about identity, not competition. Auto 10 grade signifies a clean, confident, unhurried signature. The serial number to /10 emphasizes it's rarity.",
     frontImage: "/messi/5_2021obsidianauto.jpg",
     backImage: "/messi/5_2021obsidianautob.jpg"
+  },
+  {
+    team: "international",
+    title: "2022-23 Donruss FIFA Pitch Kings #1",
+    year: 2022,
+    value: 208,
+    tier: "Tier 4",
+    psaGrade: "PSA 10",
+    role: "",
+    description: 
+          "",
+    frontImage: "/messi/2022_pitchkings.jpg",
+    backImage: "/messi/2022_pitchkingsb.jpg"
   },
 ];

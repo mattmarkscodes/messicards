@@ -21,7 +21,12 @@ export interface NarrativeSection {
 export interface CardData {
   team: "club" | "international";
   club?: "barcelona" | "psg" | "miami";
+  series?: "megacracks";
   title: string;
+  /** Release year; use the first year for season-based sets. */
+  year: number;
+  /** Dollar value used for descending grid sorting; not displayed on cards. */
+  value?: number;
   tier?: string;
   psaGrade?: string;
   role?: string;

@@ -3,7 +3,8 @@
 import { getSiteConfig } from "@/lib/site-config";
 import { CardData } from "@/lib/types";
 import Image from "next/image";
-import { CSSProperties } from "react";
+import { CSSProperties, useState } from "react";
+import { sortCards, type CardSortOrder } from "@/lib/card-sort";
 
 interface CardWithSection extends CardData {
   sectionId: string;
@@ -14,12 +15,20 @@ interface CardGridViewProps {
   cards: CardWithSection[];
 }
 
+type CardFilter = "all" | CardData["team"] | "megacracks";
+
 export function CardGridView({ cards }: CardGridViewProps) {
   const siteConfig = getSiteConfig();
+  const [sortOrder, setSortOrder] = useState<CardSortOrder>("narrative");
+  const [cardFilter, setCardFilter] = useState<CardFilter>("all");
   const isGrailCard = (card: CardWithSection) =>
     (card.role === "The Grail" || card.role === "True Rookie");
   const showcaseCards = cards.filter(isGrailCard);
-  const gridCards = cards.filter((card) => !isGrailCard(card));
+  const regularCards = cards.filter((card) => !isGrailCard(card));
+  const filteredCards = cardFilter === "megacracks"
+    ? cards.filter((card) => card.series === "megacracks")
+    : regularCards.filter((card) => cardFilter === "all" || card.team === cardFilter);
+  const gridCards = sortCards(filteredCards, sortOrder);
 
   const scrollToCard = (sectionId: string, cardIndex: number) => {
     const cardId = `card-${sectionId}-${cardIndex}`;
@@ -34,7 +43,7 @@ export function CardGridView({ cards }: CardGridViewProps) {
       <div className="w-full py-2 sm:py-3 md:py-4 mb-16 sm:mb-20 md:mb-24 lg:mb-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[95%] sm:max-w-[90%] md:max-w-4xl lg:max-w-5xl">
           {/* Messi collection grails */}
-          {showcaseCards.length > 0 && (
+          {cardFilter !== "megacracks" && showcaseCards.length > 0 && (
             <section className="mb-10 sm:mb-12 md:mb-16" aria-labelledby="collection-showcase-title">
               <div className="mb-6 sm:mb-8 text-center">
                 <p
@@ -108,8 +117,61 @@ export function CardGridView({ cards }: CardGridViewProps) {
             </section>
           )}
 
+          <div role="group" aria-label="Filter cards" className="flex flex-wrap justify-center gap-2 mb-3">
+            {([
+              ["all", "All"],
+              ["club", "Club"],
+              ["international", "Argentina"],
+              ["megacracks", "MGK"],
+            ] as const).map(([filter, label]) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={cardFilter === filter}
+                aria-controls="collection-card-grid"
+                onClick={() => setCardFilter(filter)}
+                className="min-h-11 px-4 sm:px-5 py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                style={{
+                  borderColor: siteConfig.theme.primary,
+                  backgroundColor: cardFilter === filter ? siteConfig.theme.primary : "transparent",
+                  color: cardFilter === filter ? "#ffffff" : siteConfig.theme.primary,
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div role="group" aria-label="Sort cards" className="flex flex-wrap justify-center gap-2 mb-6 sm:mb-8">
+            {([
+              ["narrative", "Narrative"],
+              ["chronological", "Chronological"],
+              ["value", "Value"],
+            ] as const).map(([order, label]) => (
+              <button
+                key={order}
+                type="button"
+                aria-pressed={sortOrder === order}
+                aria-controls="collection-card-grid"
+                onClick={() => setSortOrder(order)}
+                className="min-h-11 px-4 sm:px-5 py-2 rounded-full border text-sm font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                style={{
+                  borderColor: siteConfig.theme.primary,
+                  backgroundColor: sortOrder === order ? siteConfig.theme.primary : "transparent",
+                  color: sortOrder === order ? "#ffffff" : siteConfig.theme.primary,
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {gridCards.length === 0 && (
+            <p className="text-center text-foreground/60 py-8">No cards match this filter.</p>
+          )}
+
           {/* Grid of Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+          <div id="collection-card-grid" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
             {gridCards.map((card) => (
               <button
                 key={`${card.sectionId}-${card.cardIndex}`}

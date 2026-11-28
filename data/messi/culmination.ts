@@ -4,6 +4,8 @@ export const culminationCards: CardData[] = [
   {
     team: "international",
     title: "2022 Panini Instant World Cup – Messi Finally Gets His Crown",
+    year: 2022,
+    value: 300,
     tier: "Tier 3",
     psaGrade: "PSA 9",
     role: "Legacy Fulfilled",
@@ -14,7 +16,22 @@ export const culminationCards: CardData[] = [
   },
   {
     team: "international",
+    title: "2022 Panini Instant World Cup – Argentina are Champions",
+    year: 2022,
+    value: 250,
+    tier: "Tier 3",
+    psaGrade: "PSA 10",
+    role: "Legacy Fulfilled",
+    description: 
+          "",
+    frontImage: "/messi/6_2022wcqatarteam.jpg",
+    backImage: "/messi/6_2022wcqatarteamb.jpg"
+  },
+  {
+    team: "international",
     title: "2023 Topps Argentina Fileteado – Champions Yellow Tango /150",
+    year: 2023,
+    value: 380,
     tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 12)",
     role: "National Icon Framing",
@@ -22,5 +39,18 @@ export const culminationCards: CardData[] = [
           "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
     frontImage: "/messi/6_2023champions150.jpg",
     backImage: "/messi/6_2023champions150b.jpg"
+  },
+  {
+    team: "international",
+    title: "2023 Topps Argentina Fileteado – Base",
+    year: 2023,
+    value: 50,
+    tier: "Tier 4",
+    psaGrade: "PSA 9",
+    role: "National Icon Framing",
+    description: 
+          "The Topps Argentina Fileteado set is celebratory by design, and this “Champions” insert makes that explicit: Messi blowing kisses to the Argentina fans, not chasing approval but returning affection. The Fileteado aesthetic matters because it places him inside an Argentine visual language rather than a generic championship template. This is Messi as national icon — absorbed into the culture that once demanded resolution from him and now celebrates him without condition.",
+    frontImage: "/messi/6_2023champions.jpg",
+    backImage: "/messi/6_2023championsb.jpg"
   }
 ];

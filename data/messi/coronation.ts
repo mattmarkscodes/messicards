@@ -4,6 +4,7 @@ export const coronationCards: CardData[] = [
   {
     team: "international",
     title: "2024-25 Panini Donruss FIFA – Pitch Kings Black 1/1",
+    year: 2024,
     tier: "Tier 1",
     psaGrade: "PSA 7 (1/1)",
     role: "The Grail",

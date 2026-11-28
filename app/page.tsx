@@ -15,11 +15,12 @@ export default function Home() {
     reverence: messiCards.reverenceCards,
   };
 
-  // Flatten all section cards into a single array for grid view (with section metadata)
-  const gridCards = Object.entries(sectionCards).flatMap(([sectionId, cards]) =>
-    cards.map((card, index) => ({
+  // Share one ordered list between the grid and continuous card details.
+  const collectionCards = siteConfig.narrativeSections.flatMap((section) =>
+    (sectionCards[section.id] ?? []).map((card, index) => ({
       ...card,
-      sectionId,
+      era: section.title,
+      sectionId: section.id,
       cardIndex: index,
     }))
   );
@@ -42,81 +43,23 @@ export default function Home() {
           {siteConfig.metadata.description}
         </p>
         
-        {/* Navigation Pills - Only show for sites with narrative sections */}
-        {siteConfig.narrativeSections.length > 0 && (
-          <>
-            <style dangerouslySetInnerHTML={{__html: `
-              .nav-pill-${siteConfig.id} {
-                border-color: ${siteConfig.theme.primary};
-                color: ${siteConfig.theme.primary};
-              }
-              .nav-pill-${siteConfig.id}:hover {
-                background-color: ${siteConfig.theme.primary};
-                color: #ffffff;
-              }
-            `}} />
-            <nav className="mt-12 sm:mt-16 md:mt-20 mb-4 sm:mb-5 md:mb-6 flex flex-wrap justify-center gap-2 sm:gap-3">
-              {siteConfig.narrativeSections.map((section) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className={`nav-pill-${siteConfig.id} px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full border-2 text-xs sm:text-sm font-medium transition-all`}
-                >
-                  {section.title}
-                </a>
-              ))}
-            </nav>
-          </>
-        )}
+        {/* Navigation pills are preserved in components/layout/NavigationPills.tsx. */}
       </section>
     </div>
 
-    {/* Card Grid View - Show all cards before narrative sections */}
-    {gridCards.length > 0 && <CardGridView cards={gridCards} />}
+    {/* Card grid links to the matching detail view below. */}
+    {collectionCards.length > 0 && <CardGridView cards={collectionCards} />}
 
-    {/* Narrative Sections (for sites with narrative structure) */}
-    {siteConfig.narrativeSections.map((section) => (
-      <section 
-        key={section.id} 
-        id={section.id}
-        className="w-full"
-      >
-        {/* Gradient Header */}
-        <div 
-          className="w-full pt-8 sm:pt-10 md:pt-12 lg:pt-16 pb-6 sm:pb-7 md:pb-8 lg:pb-12"
-          style={{ 
-            background: `linear-gradient(to bottom, ${siteConfig.theme.primary} 0%, #ffffff 100%)`
-          }}
-        >
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 
-              className="mb-6 sm:mb-7 md:mb-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-center text-white leading-tight"
-              style={{ fontFamily: "var(--font-pinyon-script)" }}
-            >
-              {section.title}
-            </h2>
+    {/* Continuous card details, with the era shown on each card. */}
+    <section aria-label="Card details" className="w-full bg-white py-6 sm:py-7 md:py-8 lg:py-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
+        {collectionCards.map(({ sectionId, cardIndex, ...card }) => (
+          <div key={`${sectionId}-${cardIndex}`} id={`card-${sectionId}-${cardIndex}`}>
+            <CardItem {...card} />
           </div>
-        </div>
-        
-        {/* Card Container - White Background */}
-        <div className="w-full bg-white py-6 sm:py-7 md:py-8 lg:py-12">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7 md:space-y-8">
-            {/* Render cards from data */}
-            {sectionCards[section.id]?.length > 0 ? (
-              sectionCards[section.id].map((card, index) => (
-                <div key={index} id={`card-${section.id}-${index}`}>
-                  <CardItem {...card} />
-                </div>
-              ))
-            ) : (
-              <p className="text-center text-gray-500 italic">
-                No cards available for this section yet.
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-    ))}
+        ))}
+      </div>
+    </section>
     </>
   );
 }

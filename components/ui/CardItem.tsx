@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Lightbox } from "./Lightbox";
 
 export function CardItem({
+  era,
   team,
   club,
   title, 
@@ -17,7 +18,7 @@ export function CardItem({
   frontImage,
   backImage,
   duplicateImages
-}: CardData) {
+}: CardData & { era: string }) {
   const siteConfig = getSiteConfig();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -163,12 +164,15 @@ export function CardItem({
         {/* Card Details */}
         <div className="flex-1 flex flex-col">
           {/* Title */}
-          <h3 className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-2 sm:mb-3">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-medium text-gray-900 mb-2 sm:mb-3">
             {title}
-          </h3>
+          </h2>
 
           {/* Attributes Pills */}
           <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+            <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-white text-gray-700 border border-gray-300">
+              {era}
+            </span>
             <span 
               className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-xs font-medium text-white"
               style={{ backgroundColor: siteConfig.theme.primary }}

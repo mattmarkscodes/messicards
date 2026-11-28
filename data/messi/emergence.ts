@@ -4,6 +4,8 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004 Mundicromo Liga #617",
+    year: 2004,
+    value: 1300,
     tier: "Tier 2",
     psaGrade: "PSA 5",
     role: "First Light",
@@ -15,6 +17,9 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004-05 Panini Sports Megacracks #71 BIS",
+    series: "megacracks",
+    year: 2004,
+    value: 5500,
     tier: "Tier 1",
     psaGrade: "PSA 2",
     role: "True Rookie",
@@ -26,6 +31,9 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004-05 Panini Megacracks Barça Campeón #62",
+    series: "megacracks",
+    year: 2004,
+    value: 1700,
     tier: "Tier 2",
     psaGrade: "PSA 7",
     role: "Core Narrative Anchor",
@@ -37,6 +45,9 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2004-05 Panini Megacracks Barça Campeón #89",
+    series: "megacracks",
+    year: 2004,
+    value: 2200,
     tier: "Tier 2",
     psaGrade: "BGS 8",
     role: "First Autograph",
@@ -48,6 +59,8 @@ export const emergenceCards: CardData[] = [
   {
     team: "club",
     title: "2013 Icons Official Messi – Scoring His First Goal",
+    year: 2013,
+    value: 292,
     tier: "Tier 2",
     psaGrade: "PSA 10 (Pop 3)",
     role: "Hindsight Sanctifies the Beginning",
@@ -58,7 +71,23 @@ export const emergenceCards: CardData[] = [
   },
   {
     team: "club",
+    title: "2005-06 Panini Megacracks #71 BIS",
+    series: "megacracks",
+    year: 2005,
+    value: 300,
+    tier: "Tier 4",
+    psaGrade: "PSA 6",
+    role: "",
+    description: 
+          "",
+    frontImage: "/messi/2005-06_mgk.jpg",
+    backImage: "/messi/2005-06_mgkb.jpg"
+  },
+  {
+    team: "club",
     title: "2006 Mundicromo – Las Fichas de Liga",
+    year: 2006,
+    value: 100,
     tier: "Tier 4",
     psaGrade: "PSA 7",
     role: "First Hat Trick",
