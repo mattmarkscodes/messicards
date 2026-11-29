@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Icon } from './Icons';
 export function SiteHeader({ active = 'collection' }: {
   active?: 'collection' | 'megacracks' | 'owner';
 }) {
@@ -15,9 +14,6 @@ export function SiteHeader({ active = 'collection' }: {
         <Link href="/#collection" aria-current={active === 'collection' ? 'page' : undefined}>Collection</Link>
         <Link href="/megacracks" aria-current={active === 'megacracks' ? 'page' : undefined}>Megacracks</Link>
       </nav>
-      <Link className="owner-link" href="/owner" aria-label="Private owner view" title="Private owner view">
-        <Icon name="lock" />
-      </Link>
     </div>
   </header>;
 }
@@ -27,8 +23,6 @@ export function SiteFooter() {
       <Link href="/" className="footer-brand">messi<span>cards.</span>
       </Link>
       <p>A personal collection. An ongoing pursuit.</p>
-      <Link href="/owner">Owner access <Icon name="lock" width="14" height="14" />
-      </Link>
     </div>
   </footer>;
 }

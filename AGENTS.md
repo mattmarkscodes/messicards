@@ -13,7 +13,7 @@ This is the Next.js 16 application for **messicards.com** only. Keep changes foc
 - `public/og-image.svg`: social preview image.
 - `app/page.tsx`: featured grails and mobile collection browser.
 - `app/cards/[slug]/page.tsx`: permanent individual card pages.
-- `app/owner/` and `app/api/owner/`: server-verified private owner access.
+- `app/10/` and `app/api/owner/`: server-verified private owner access.
 - `app/layout.tsx`: SEO metadata and native typography.
 - `app/collection.css`: responsive visual system.
 - `components/collection/`: browser, galleries, checklist, and private owner UI.

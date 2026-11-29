@@ -19,7 +19,6 @@ owner API are unchanged. Nothing in the terminal language is passed to a shell.
 | `megacracks` | Main-set Barcelona base run |
 | `megacracks full` | Main-set base and insert checklist |
 | `view list`, `view cards` | Compact file index or visual contact sheet |
-| `owner` | Verify the owner session before requesting private records |
 | `logout` | Close an owner session and clear private records from the terminal |
 | `rain off`, `rain on` | Control the digital rain; respect reduced-motion preferences |
 | `clear` | Clear the transcript, preserving filters |
@@ -50,5 +49,7 @@ The exact Megacracks checklist and raw inventory still await the collector's
 spreadsheet. The terminal never infers missing ownership from an absent record.
 
 Private amounts and upgrade plans are fetched only after server verification via
-`/api/owner/session`. The `owner` command does not bypass sign-in or enable access;
-Netlify Identity activation and live verification are still required.
+`/api/owner/session`. Typing `vault` opens `/10`; the keyword is deliberately
+absent from public help, autocomplete, and command history. Public pages have no
+sign-in links. The shortcut only navigates to the normal protected sign-in form;
+all session verification and private-data checks remain in place.

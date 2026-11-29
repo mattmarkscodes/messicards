@@ -13,7 +13,7 @@ export class OwnerAuthError extends Error {
 }
 export function ownerConfigured() { return Boolean(process.env.OWNER_EMAIL?.trim()); }
 export function identityBase() {
-  const url = new URL(process.env.NETLIFY_IDENTITY_URL || 'https://messicards.com/.netlify/identity');
+  const url = new URL(process.env.NETLIFY_IDENTITY_URL || 'https://www.messicards.com/.netlify/identity');
   if (url.protocol !== 'https:')
     throw new OwnerAuthError(503, 'Owner access is not configured correctly.');
   return url.toString().replace(/\/$/, '');
@@ -26,7 +26,10 @@ export async function identityRequest(path: string, init: RequestInit = {}) {
   if (!ownerConfigured())
     throw new OwnerAuthError(503, 'Owner access has not been enabled yet.');
   try {
-    return await fetch(`${identityBase()}${path}`, { ...init, cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    const response = await fetch(`${identityBase()}${path}`, { ...init, redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(10000) });
+    if (response.status >= 300 && response.status < 400)
+      throw new OwnerAuthError(503, 'The Identity URL redirects. Set NETLIFY_IDENTITY_URL to your site’s primary HTTPS domain followed by /.netlify/identity, then redeploy.');
+    return response;
   }
   catch (error) {
     if (error instanceof OwnerAuthError)

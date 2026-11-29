@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "no-referrer" },
     ];
     return [
-      { source: "/owner", headers: privateHeaders },
+      { source: "/10", headers: privateHeaders },
       { source: "/api/owner/:path*", headers: privateHeaders },
     ];
   },

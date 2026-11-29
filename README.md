@@ -14,7 +14,7 @@ The public collection needs no environment variables. Open `http://localhost:300
 - `/cards/[slug]`: individual cards, front/back inspection, population snapshots,
   collecting purpose, optional longer story.
 - `/megacracks`: Barcelona main-set run; exact target checklist awaits import.
-- `/owner`: authenticated, read-only private costs, values, and upgrade pursuits.
+- `/10`: authenticated, read-only private costs, values, and upgrade pursuits.
 
 Records are maintained through coding tools. The public inventory is
 `data/collection.ts`; financial records are encrypted separately.

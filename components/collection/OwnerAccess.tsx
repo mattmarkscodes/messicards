@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { OwnerRecord } from '@/lib/collection-types';
+import { OWNER_ACCESS_PATH } from '@/lib/owner-navigation';
 import { TerminalHeader } from '@/components/terminal/TerminalHeader';
 import { Icon } from './Icons';
 export function OwnerAccess() {
@@ -106,7 +107,7 @@ export function OwnerAccess() {
       <Link className="terminal-owner-back" href="/">← COLLECTION</Link>
       <div className="terminal-owner-layout">
         <div className="terminal-owner-copy">
-          <p className="terminal-path">~/owner/access</p>
+          <p className="terminal-path">~{OWNER_ACCESS_PATH}</p>
           <h1>{records ? 'SESSION VERIFIED' : 'OWNER ACCESS'}<span aria-hidden="true">_</span></h1>
           <p>{records ? 'Your private archive is ready.' : 'Purchase details, values, and the next pursuit. Visible only to you.'}</p>
           <p className="terminal-owner-privacy"><Icon name="lock" width="14" height="14" /> ONE OWNER / PRIVATE RECORDS</p>
@@ -189,8 +190,8 @@ export function PrivateCardDetails({ cardId }: {
     return <section className="private-card-panel">
       <p className="eyebrow">
         <Icon name="lock" width="14" height="14" /> PRIVATE RECORDS</p>
-      <p>{failed ? 'Private records are temporarily unavailable.' : 'Sign in to view purchase details and upgrade plans.'}</p>
-      <Link className="text-link" href="/owner">Owner access</Link>
+      <p>{failed ? 'Private records are temporarily unavailable.' : 'Your owner session is not active.'}</p>
+      <Link className="text-link" href="/">Back to the collection</Link>
     </section>;
   return <section className="private-card-panel">
     <p className="eyebrow">

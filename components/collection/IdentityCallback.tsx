@@ -1,13 +1,11 @@
 'use client';
 import { useEffect } from 'react';
+import { ownerCallbackDestination } from '@/lib/owner-navigation';
 /** Identity email links may land on the canonical home page by default. */
 export function IdentityCallback() {
   useEffect(() => {
-    if (window.location.pathname === '/owner')
-      return;
-    const hash = new URLSearchParams(window.location.hash.slice(1));
-    if (hash.has('invite_token') || hash.has('recovery_token'))
-      window.location.replace('/owner' + window.location.hash);
+    const destination = ownerCallbackDestination(window.location.pathname, window.location.hash);
+    if (destination) window.location.replace(destination);
   }, []);
   return null;
 }

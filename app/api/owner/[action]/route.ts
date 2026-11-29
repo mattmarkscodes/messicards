@@ -16,9 +16,15 @@ function clearSession(response: NextResponse) {
     response.cookies.set(name, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path, maxAge: 0 });
   return response;
 }
-async function openSession(response: Response) {
+async function openSession(response: Response, flow: 'login' | 'verify' = 'login') {
   if (!response.ok)
-    throw new OwnerAuthError(response.status === 429 ? 429 : 401, response.status === 429 ? 'Too many sign-in attempts. Please try again later.' : 'Unable to sign in. Check your details or request a recovery email.');
+    throw new OwnerAuthError(
+      response.status === 429 ? 429 : response.status >= 500 ? 502 : flow === 'verify' ? 400 : 401,
+      response.status === 429 ? 'Too many sign-in attempts. Please try again later.'
+        : response.status >= 500 ? 'The sign-in service is temporarily unavailable. Please try again.'
+          : flow === 'verify' ? 'Unable to set your password with this email link. Request a fresh invitation or recovery email and try again.'
+            : 'Unable to sign in. Check your details or request a recovery email.',
+    );
   const tokens = await response.json() as {
     access_token?: string;
     refresh_token?: string;
@@ -63,7 +69,7 @@ export async function POST(request: Request, context: Context) {
       const token = (await cookies()).get(REFRESH_COOKIE)?.value;
       if (!token)
         return clearSession(json({ error: 'Please sign in.' }, 401));
-      const response = await identityRequest('/token?grant_type=refresh_token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: token }) });
+      const response = await identityRequest('/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: token }).toString() });
       try {
         return await openSession(response);
       }
@@ -88,7 +94,7 @@ export async function POST(request: Request, context: Context) {
         throw new OwnerAuthError(400, 'Enter your email and password.');
       if (email.toLowerCase() !== process.env.OWNER_EMAIL?.trim().toLowerCase())
         throw new OwnerAuthError(401, 'Unable to sign in. Check your details or request a recovery email.');
-      return await openSession(await identityRequest('/token?grant_type=password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }));
+      return await openSession(await identityRequest('/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'password', username: email, password }).toString() }));
     }
     if (action === 'recover') {
       const email = typeof body.email === 'string' ? body.email.trim() : '';
@@ -103,7 +109,7 @@ export async function POST(request: Request, context: Context) {
       if (typeof body.token !== 'string' || !body.token || typeof body.password !== 'string' || body.password.length < 12 || !['signup', 'recovery'].includes(String(body.type)))
         throw new OwnerAuthError(400, 'Use the email link and choose a password with at least 12 characters.');
       const response = await identityRequest('/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: body.type, token: body.token, password: body.password }) });
-      return await openSession(response);
+      return await openSession(response, 'verify');
     }
     return json({ error: 'Not found.' }, 404);
   }

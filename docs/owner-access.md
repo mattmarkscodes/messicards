@@ -11,14 +11,16 @@ matches it. An authenticated visitor account is not sufficient.
 2. Set `OWNER_EMAIL` to the collector's Identity email in Netlify's runtime/Functions
    environment. It must not use a `NEXT_PUBLIC_` prefix.
 3. Set `NETLIFY_IDENTITY_URL` to
-   `https://messicards.com/.netlify/identity`. The app communicates with the official
+   `https://www.messicards.com/.netlify/identity`. The app communicates with the official
    Identity REST API; it does not implement password storage or JWT signing.
+   Use the primary domain directly: redirects can strip the authorization header
+   and make a newly issued session appear expired.
 4. Securely copy the existing `OWNER_LEDGER_KEY` from local `.env.local` to Netlify's
    runtime/Functions environment. Do not generate a replacement for an existing
    encrypted ledger. Keep the key backed up in a password manager.
 5. Deploy the application. Invite the owner account through Netlify. The owner
    accepts the email invitation and chooses their own password. Default invitation
-   and recovery links that land on `/` are forwarded to `/owner`.
+   and recovery links that land on `/` are forwarded to `/10`.
 6. Verify real login, recovery, logout, account restriction, and private record
    retrieval on Netlify before relying on this view. Local tests use a simulated
    provider and do not replace this deployment check.
@@ -26,7 +28,13 @@ matches it. An authenticated visitor account is not sufficient.
 Do not enable whole-site password protection: this design has a public collection
 and a private owner view within the same site.
 
-The `/owner` page shares the collection terminal's design, including session checks,
+There are no public sign-in links. Type `vault` into the collection command field
+and press Enter to open `/10`. The keyword is navigation only; credentials and
+server verification are still required. The old `/owner` page is removed and
+returns 404 without redirecting to the sign-in page. Default invitation and
+recovery emails must land on `/` or `/10`.
+
+The `/10` page shares the collection terminal's design, including session checks,
 activation notices, sign-in, recovery, and password setup. After sign-in, “Open
 collection” returns to `/?owner=1`, which requests fresh server verification before
 displaying private records in the terminal inspector. The query parameter only

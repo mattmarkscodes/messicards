@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import type { CollectionCard, OwnerRecord } from '@/lib/collection-types';
 import type { MegacracksTarget } from '@/data/megacracks-checklist';
 import { cardMatches, executeTerminalCommand, getTerminalCards, initialTerminalState, terminalCommands, type TerminalState } from '@/lib/terminal-commands';
@@ -9,6 +9,7 @@ import { MatrixRain } from './MatrixRain';
 import { TerminalTitle } from './TerminalTitle';
 import { TerminalHeader } from './TerminalHeader';
 import { cardPreviewPath } from '@/lib/card-images';
+import { OWNER_ACCESS_PATH } from '@/lib/owner-navigation';
 import { TerminalInspector } from './TerminalInspector';
 type Entry = {
   command: string;
@@ -24,7 +25,6 @@ const help = [
   ['grails', 'Open the two pinned collection cornerstones.'],
   ['megacracks', 'Explore the main-set Barcelona run.'],
   ['view list', 'Switch between a visual contact sheet and a compact file index.'],
-  ['owner', 'Check your private owner session. Sign-in is required for financial records.'],
   ['rain off', 'Disable the digital rain.'],
   ['clear', 'Clear the command log while keeping the collection state.'],
 ];
@@ -34,6 +34,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
   targets: MegacracksTarget[];
   initialQuery?: Record<string, string>;
 }) {
+  const router = useRouter();
   const [state, setState] = useState<TerminalState>(() => ({
     ...initialTerminalState,
     query: initialQuery.q ?? '',
@@ -107,6 +108,11 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
     if (!value.trim())
       return;
     const result = executeTerminalCommand(value, state, cards);
+    if (result.effect === 'owner-login') {
+      setCommand('');
+      router.push(OWNER_ACCESS_PATH);
+      return;
+    }
     if (result.state.selectedId !== state.selectedId)
       setSide(0);
     setState(result.state);
@@ -128,11 +134,9 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
       const count = (selected?.frontImage ? 1 : 0) + (selected?.backImage ? 1 : 0) + (selected?.extraImages.length ?? 0);
       setSide(previous => (previous + 1) % Math.max(count, 1));
     }
-    if (result.effect === 'owner')
-      void checkOwner();
     if (result.effect === 'logout')
       void logout();
-  }, [state, cards, selected, append, checkOwner, logout]);
+  }, [state, cards, selected, append, logout, router]);
   useEffect(() => {
     function keys(event: KeyboardEvent) {
       const target = event.target as HTMLElement;
@@ -259,12 +263,11 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
             ].map(([value, label]) => <button key={value} onClick={() => run(value)} data-active={value === state.view}> {label}</button>)}</div>
           <div className="terminal-sidebar-section">
             <h2>QUICK FILTERS</h2>{[['filter mgk', 'All Megacracks'], ['filter color-match', 'Color matches'], ['filter numbered', 'Numbered'], ['filter signed', 'Signed'], ['filter raw', 'Raw copies']].map(([value, label]) => <button key={value} onClick={() => run(value)}>{label}</button>)}</div>
-          <div className="terminal-sidebar-section terminal-sidebar-session">
+          {ownerRecords && <div className="terminal-sidebar-section terminal-sidebar-session">
             <h2>SESSION</h2>
-            <p>{ownerStatus === 'owner' ? 'OWNER / VERIFIED' : 'PUBLIC / READ ONLY'}</p>
-            <button onClick={() => run(ownerRecords ? 'logout' : 'owner')}>{ownerRecords ? 'logout' : 'owner login'}</button>
-            <Link href="/owner">Protected sign-in</Link>
-          </div>
+            <p>OWNER / VERIFIED</p>
+            <button onClick={() => run('logout')}>logout</button>
+          </div>}
           <div className="terminal-sidebar-bottom">
             <span>10</span>
             <p>ONE PLAYER.<br />EVERY REASON.</p>

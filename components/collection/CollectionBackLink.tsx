@@ -6,7 +6,7 @@ export function CollectionBackLink({ owner = false }: {
   owner?: boolean;
 }) {
   const router = useRouter();
-  return <Link className="back-link" href={owner ? '/owner' : '/#collection'} onClick={event => {
+  return <Link className="back-link" href={owner ? '/?owner=1#collection' : '/#collection'} onClick={event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
     try {

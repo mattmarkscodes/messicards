@@ -10,7 +10,7 @@ function readModule(file) {
   vm.runInNewContext(output, context);
   return context.exports;
 }
-const { executeTerminalCommand: execute, getTerminalCards: visible, initialTerminalState: initial } = readModule('../lib/terminal-commands.ts');
+const { executeTerminalCommand: execute, getTerminalCards: visible, initialTerminalState: initial, terminalCommands } = readModule('../lib/terminal-commands.ts');
 const { collection } = readModule('../data/collection.ts');
 const { valueOrder } = readModule('../data/value-order.ts');
 const cards = collection.map(card => ({ ...card, valueOrder: valueOrder.indexOf(card.id) }));
@@ -67,11 +67,23 @@ test('value order is available without exposing prices', () => {
   }
 });
 test('owner and display commands request explicit effects without private data', () => {
-  assert.equal(execute('owner', initial, cards).effect, 'owner');
   assert.equal(execute('logout', initial, cards).effect, 'logout');
   assert.equal(execute('rain off', initial, cards).effect, 'rain-off');
   assert.equal(execute('view list', initial, cards).state.layout, 'list');
   assert.equal(execute('clear', initial, cards).state.query, '');
+});
+test('the hidden owner keyword only requests navigation and is absent from autocomplete', () => {
+  for(const input of ['vault', ' VAULT ']) {
+    const result=execute(input, initial, cards);
+    assert.equal(result.effect,'owner-login');
+    assert.deepEqual(result.state,initial);
+    assert.equal(Object.hasOwn(result,'records'),false);
+  }
+  assert.equal(terminalCommands.includes('vault'),false);
+  assert.equal(terminalCommands.includes('owner'),false);
+  assert.equal(execute('owner',initial,cards).effect,undefined);
+  assert.equal(execute('login',initial,cards).effect,undefined);
+  assert.equal(execute('vault card',initial,cards).effect,undefined);
 });
 test('opening, flipping, and closing a record preserve the current result set', () => {
   const search = execute('find mgk 2011', initial, cards).state;

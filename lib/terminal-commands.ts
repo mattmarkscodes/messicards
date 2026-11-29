@@ -15,13 +15,13 @@ export interface TerminalState {
 export interface CommandResult {
   state: TerminalState;
   message: string;
-  effect?: 'clear' | 'owner' | 'rain-on' | 'rain-off' | 'flip' | 'logout';
+  effect?: 'clear' | 'owner-login' | 'rain-on' | 'rain-off' | 'flip' | 'logout';
   tone?: 'normal' | 'warning';
 }
 export const initialTerminalState: TerminalState = {
   view: 'collection', filter: 'all', sort: 'narrative', condition: 'all', query: '', selectedId: null, layout: 'cards', checklist: 'base',
 };
-export const terminalCommands = ['collection', 'find', 'filter', 'sort', 'open', 'grails', 'megacracks', 'next', 'prev', 'back', 'flip', 'owner', 'logout', 'view', 'rain', 'clear', 'help'];
+export const terminalCommands = ['collection', 'find', 'filter', 'sort', 'open', 'grails', 'megacracks', 'next', 'prev', 'back', 'flip', 'logout', 'view', 'rain', 'clear', 'help'];
 function normalized(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -78,6 +78,9 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
   const resetView = (view: TerminalView) => Object.assign(state, initialTerminalState, { view });
   if (!trimmed)
     return reply('Enter a command, or type help.');
+  // Deliberately omitted from help and autocomplete. This only opens sign-in.
+  if (command === 'vault' && !args)
+    return reply('Opening owner access…', { effect: 'owner-login' });
   if (['ls', 'dir', 'collection', 'reset'].includes(command)) {
     resetView('collection');
     return reply(`${cards.length} records mounted. Select a card to inspect it.`);
@@ -97,7 +100,7 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
   }
   if (command === 'help' || command === '?') {
     resetView('help');
-    return reply('Command reference opened. Every command also has a touch control.');
+    return reply('Command reference opened.');
   }
   if (command === 'view') {
     if (!['cards', 'list'].includes(args))
@@ -109,8 +112,6 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
     return reply('Closing owner session…', { effect: 'logout' });
   if (command === 'clear')
     return reply('Terminal cleared. Collection state preserved.', { effect: 'clear' });
-  if (command === 'owner' || command === 'login')
-    return reply('Checking owner session…', { effect: 'owner' });
   if (command === 'rain') {
     if (!['on', 'off'].includes(args))
       return reply('Usage: rain on | rain off', { tone: 'warning' });
