@@ -5,3 +5,140 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--sans);
 }
+
+:root {
+  --background: #030906;
+  --foreground: #bdd0c2;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; color: inherit; }
+button:disabled { cursor: default; opacity: .45; }
+button, a { touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 2px solid #7dff9f;
+  outline-offset: 5px;
+}
+input:focus-visible { outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+svg { flex-shrink: 0; }
+::selection { background: #a0ffb8; color: #030906; }
+main { min-height: 65vh; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  background: #bdd0c2;
+  color: #030906;
+  padding: 12px 20px;
+}
+.skip-link:focus { top: 12px; }
+
+/* Shared image viewer, also used inside the terminal inspector. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: #020805fa;
+  color: #a0ffb8;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 20px;
+  margin: 0;
+  overflow: hidden;
+}
+.lightbox::backdrop { background: #010503; }
+.lightbox-close {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #447753;
+  background: #061209;
+  color: #a0ffb8;
+  z-index: 3;
+}
+.lightbox-title {
+  text-align: center;
+  font-size: 12px;
+  color: #bdd0c2;
+  max-width: 75%;
+  margin: 12px auto;
+  line-height: 1.5;
+}
+.lightbox-image {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 80px;
+  bottom: 95px;
+  pointer-events: none;
+}
+.lightbox-navigation {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  font-size: 12px;
+  color: #bdd0c2;
+}
+.lightbox-navigation button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #447753;
+  background: #061209;
+  color: #a0ffb8;
+}
+@media (max-width: 700px) {
+  .lightbox-title { font-size: 11px; margin-top: 65px; max-width: 95%; }
+  .lightbox-image { top: 140px; bottom: 105px; left: 5%; right: 5%; }
+  .lightbox-close { top: 17px; right: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *:before, *:after { animation: none !important; transition: none !important; }
+}

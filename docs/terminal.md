@@ -1,8 +1,12 @@
 # Collection terminal concept
 
-The Matrix-inspired collection terminal is at `/`. The earlier gallery concept has
-been retired; `/gallery` redirects to the terminal. Public inventory and the private
-owner API are unchanged. Nothing in the terminal language is passed to a shell.
+The Matrix-inspired collection terminal is the only collection interface, at `/`.
+The earlier gallery pages, components, and stylesheet have been removed.
+`/gallery` redirects to `/`; `/cards/[slug]` redirects to `/?card=[slug]`, which opens
+the terminal inspector; `/megacracks` redirects to `/?section=megacracks#collection`.
+Unknown card slugs return 404. Private card links retain `owner=1` only to request
+server-side session verification; the flag never grants access. Public inventory
+and the private owner API are unchanged. Nothing in the terminal language is passed to a shell.
 
 ## Commands
 
@@ -18,7 +22,7 @@ owner API are unchanged. Nothing in the terminal language is passed to a shell.
 | `grails` | Show the two explicitly designated grails |
 | `megacracks` | Main-set Barcelona base run |
 | `megacracks full` | Main-set base and insert checklist |
-| `view list`, `view cards` | Compact file index or visual contact sheet |
+| `view --list`, `view --cards`, `view --focus` | Compact file index, visual contact sheet, or images without record details |
 | `logout` | Close an owner session and clear private records from the terminal |
 | `rain off`, `rain on` | Control the digital rain; respect reduced-motion preferences |
 | `clear` | Clear the transcript, preserving filters |

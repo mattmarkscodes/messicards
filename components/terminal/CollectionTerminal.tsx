@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import type { CollectionCard, OwnerRecord } from '@/lib/collection-types';
 import type { MegacracksTarget } from '@/data/megacracks-checklist';
-import { cardMatches, executeTerminalCommand, getTerminalCards, initialTerminalState, terminalCommands, type TerminalState } from '@/lib/terminal-commands';
+import { cardMatches, executeTerminalCommand, getTerminalCards, terminalStateFromQuery, terminalCommands, type TerminalState } from '@/lib/terminal-commands';
 import { MatrixRain } from './MatrixRain';
 import { TerminalTitle } from './TerminalTitle';
 import { TerminalHeader } from './TerminalHeader';
@@ -18,15 +18,19 @@ type Entry = {
 };
 const help = [
   ['collection', 'List the complete collection.'],
+  ['megacracks', 'Explore the main-set Barcelona run.'],
   ['find mgk 2011', 'Search by year, set, number, or grade. Plain text works too.'],
   ['filter argentina', 'Narrow the index: club, argentina, mgk, raw, graded, color-match, signed, numbered.'],
-  ['sort population', 'Order by population, year, newest, value, or narrative.'],
   ['open 71bis', 'Inspect a card by name, or use its result number: open 3.'],
-  ['grails', 'Open the two pinned collection cornerstones.'],
-  ['megacracks', 'Explore the main-set Barcelona run.'],
-  ['view list', 'Switch between a visual contact sheet and a compact file index.'],
-  ['rain off', 'Disable the digital rain.'],
+  ['view --list', 'Switch between a visual contact sheet and a compact file index.'],
+  ['view --focus', 'Show card images without record details.'],
+  ['rain --off', 'Disable the digital rain.'],
   ['clear', 'Clear the command log while keeping the collection state.'],
+  ['sort --narrative', 'Follow the collection narrative.'],
+  ['sort --oldest', 'Order by year, oldest first.'],
+  ['sort --newest', 'Order by year, newest first.'],
+  ['sort --value', 'Order by relative value.'],
+  ['sort --population', 'Order by recorded population at grade.'],
 ];
 const teamName = (card: CollectionCard) => card.club === 'argentina' ? 'ARG' : card.club === 'barcelona' ? 'FCB' : card.club === 'psg' ? 'PSG' : 'MIA';
 export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
@@ -35,14 +39,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
   initialQuery?: Record<string, string>;
 }) {
   const router = useRouter();
-  const [state, setState] = useState<TerminalState>(() => ({
-    ...initialTerminalState,
-    query: initialQuery.q ?? '',
-    filter: initialQuery.filter === 'international' ? 'argentina' : initialQuery.filter === 'megacracks' ? 'mgk' : initialQuery.filter === 'club' ? 'club' : 'all',
-    sort: initialQuery.sort === 'oldest' ? 'year' : ['newest', 'value', 'population'].includes(initialQuery.sort ?? '') ? initialQuery.sort as TerminalState['sort'] : 'narrative',
-    condition: ['raw', 'graded'].includes(initialQuery.condition ?? '') ? initialQuery.condition as TerminalState['condition'] : 'all',
-    layout: initialQuery.view === 'list' ? 'list' : 'cards',
-  }));
+  const [state, setState] = useState<TerminalState>(() => terminalStateFromQuery(initialQuery, cards));
   const [command, setCommand] = useState('');
   const [entries, setEntries] = useState<Entry[]>([]);
   const [history, setHistory] = useState<string[]>([]);
@@ -62,7 +59,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
   const grails = cards.filter(card => card.grail);
   const activeId = visible.some(card => card.id === cursor) ? cursor : visible[0]?.id;
   const isDefault = state.view === 'collection' && state.filter === 'all' && state.condition === 'all' && !state.query;
-  const archivePath = state.view === 'grails' ? '/collection/grails' : state.view === 'megacracks' ? '/collection/megacracks' : state.view === 'help' ? '/manual' : `/collection${state.filter === 'all' ? '' : '/' + state.filter}`;
+  const archivePath = state.view === 'grails' ? '/collection/grails' : state.view === 'megacracks' ? '/collection/megacracks' : state.view === 'help' ? '/commands' : `/collection${state.filter === 'all' ? '' : '/' + state.filter}`;
   const append = useCallback((entry: Entry) => setEntries(previous => [...previous.slice(-11), entry]), []);
   const checkOwner = useCallback(async () => {
     setOwnerStatus('checking');
@@ -202,7 +199,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
     return state.query.toLowerCase().trim().split(/\s+/).every(word => `${target.title} ${target.season} ${target.cardNumber}`.toLowerCase().includes(word));
   }).sort((a, b) => a.season.localeCompare(b.season));
   return <div className={`terminal-app${rain ? '' : ' effects-off'}${entries.length > 0 || !isDefault ? ' terminal-focused' : ''}`} onPointerMove={() => { if (keyboardSelection) setKeyboardSelection(false); }} onPointerDown={() => { if (keyboardSelection) setKeyboardSelection(false); }}>
-    <TerminalHeader status={ownerStatus === 'owner' ? 'OWNER SESSION' : 'PUBLIC ARCHIVE'} />
+    <TerminalHeader status={ownerStatus === 'owner' ? 'OWNER SESSION' : 'PUBLIC'} />
     <main id="main-content" className="terminal-main">
       <section className="terminal-masthead" aria-labelledby="terminal-title">
         <MatrixRain enabled={rain} />
@@ -212,7 +209,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         </div>
         <div className="terminal-boot">
           <p>
-            <span>archive</span>
+            <span>collection</span>
             <strong>mounted</strong>
           </p>
           <p>
@@ -248,7 +245,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         </div>{grails.map(card => <button className="terminal-pinned-card" key={card.id} onClick={() => open(card)} aria-label={`Inspect grail: ${card.title}`}>
           <span className="terminal-pinned-scan">{card.frontImage && <Image unoptimized src={cardPreviewPath(card.frontImage)} alt={card.title} width={240} height={405} priority  />}</span>
           <span className="terminal-pinned-text">
-            <span className="terminal-kicker">{card.grail === 'rookie' ? 'ORIGIN / 2004' : 'SINGULAR / 2024'}</span>
+            <span className="terminal-kicker">{card.grail === 'rookie' ? 'ORIGIN / 2004' : 'CORONATION / 2024'}</span>
             <strong>{card.grail === 'rookie' ? '71 BIS' : '1 / 1'}</strong>
             <span>{card.grail === 'rookie' ? 'THE TRUE ROOKIE' : 'PITCH KINGS BLACK'}</span>
             <span className="terminal-pinned-grade">{card.gradeLabel.replace(/\s*\(.*\)/, '')}</span>
@@ -259,7 +256,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         <aside className="terminal-sidebar">
           <div className="terminal-sidebar-section">
             <h2>DIRECTORIES</h2>{[
-              ['collection', '/collection'], ['grails', '/grails'], ['megacracks', '/megacracks'], ['help', '/manual'],
+              ['collection', '/collection'], ['grails', '/grails'], ['megacracks', '/megacracks'], ['help', '/commands'],
             ].map(([value, label]) => <button key={value} onClick={() => run(value)} data-active={value === state.view}> {label}</button>)}</div>
           <div className="terminal-sidebar-section">
             <h2>QUICK FILTERS</h2>{[['filter mgk', 'All Megacracks'], ['filter color-match', 'Color matches'], ['filter numbered', 'Numbered'], ['filter signed', 'Signed'], ['filter raw', 'Raw copies']].map(([value, label]) => <button key={value} onClick={() => run(value)}>{label}</button>)}</div>
@@ -280,20 +277,10 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               <h2 id="terminal-index-title">{state.view === 'help' ? 'COMMAND REFERENCE' : state.view === 'megacracks' ? 'THE BARCELONA RUN' : state.view === 'grails' ? 'PINNED RECORDS' : 'COLLECTION INDEX'}</h2>
             </div>
             <div className="terminal-index-tools">{state.view !== 'help' && state.view !== 'megacracks' && <>
-              <label>
-                <span className="sr-only">Sort terminal records</span>
-                <select aria-label="Sort terminal records" value={state.sort} onChange={event => run(`sort ${event.target.value}`)}>
-                  <option value="narrative">NARRATIVE</option>
-                  <option value="year">YEAR: OLDEST</option>
-                  <option value="newest">YEAR: NEWEST</option>
-                  <option value="population">POPULATION</option>
-                  <option value="value">VALUE ORDER</option>
-                </select>
-                <span aria-hidden="true">⌄</span>
-              </label>
               <div className="terminal-layout-controls" role="group" aria-label="Index layout">
-                <button onClick={() => run('view cards')} aria-pressed={state.layout === 'cards'}>CARDS</button>
-                <button onClick={() => run('view list')} aria-pressed={state.layout === 'list'}>LIST</button>
+                <button onClick={() => run('view --cards')} aria-pressed={state.layout === 'cards'}>CARDS</button>
+                <button onClick={() => run('view --list')} aria-pressed={state.layout === 'list'}>LIST</button>
+                <button onClick={() => run('view --focus')} aria-pressed={state.layout === 'focus'}>FOCUS</button>
               </div>
             </>}</div>
           </div>
@@ -303,10 +290,9 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
             <button onClick={() => { setState(previous => ({ ...previous, query: '' })); append({ command: 'find', message: 'Search cleared. Current directory preserved.' }); }}>CLEAR QUERY ×</button>
           </div>}
           {state.view === 'help' ? <div className="terminal-manual">
-            <p className="terminal-manual-intro">A collection you can navigate. Click any command below to run it. Search also accepts a plain year, set, or card name.</p>{help.map(([example, description]) => <button key={example} onClick={() => run(example)}>
+            <p className="terminal-manual-intro">A collection you can navigate. Find also accepts a plain year, set, or card name.</p>{help.map(([example, description]) => <button key={example} onClick={() => run(example)}>
               <code>{example}</code>
               <span>{description}</span>
-              <span className="terminal-manual-enter">ENTER</span>
             </button>)}<div className="terminal-manual-keys">
               <p>
                 <kbd>/</kbd> focus command</p>
@@ -348,27 +334,27 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
             <div className="terminal-result-bar">
               <p role="status">
                 <span className="terminal-live-square" />{String(visible.length).padStart(3, '0')} RECORDS{state.condition !== 'all' ? ` / ${state.condition.toUpperCase()}` : ''}{state.filter !== 'all' ? ` / ${state.filter.toUpperCase()}` : ''}</p>
-              <span>{state.layout === 'list' ? 'FILE INDEX' : 'VISUAL INDEX'}</span>
-            </div>{state.sort === 'population' && <p className="terminal-index-note">POP = RECORDED COUNT AT THE DISPLAYED GRADE. AUTOGRAPH POPULATIONS LABELED “AUTO”. UNKNOWN COUNTS SORT LAST.</p>}{visible.length ? <div ref={index} className={`terminal-records ${state.layout === 'list' ? 'is-list' : ''}`}>{visible.map((card, number) => <button key={card.id} ref={element => {
+              <span>{state.layout === 'list' ? 'FILE INDEX' : state.layout === 'focus' ? 'FOCUS VIEW' : 'VISUAL INDEX'}</span>
+            </div>{state.sort === 'population' && state.layout !== 'focus' && <p className="terminal-index-note">POP = RECORDED COUNT AT THE DISPLAYED GRADE. AUTOGRAPH POPULATIONS LABELED “AUTO”. UNKNOWN COUNTS SORT LAST.</p>}{visible.length ? <div ref={index} className={`terminal-records is-${state.layout}`}>{visible.map((card, number) => <button key={card.id} ref={element => {
               if (element)
                 recordButtons.current.set(card.id, element);
               else
                 recordButtons.current.delete(card.id);
             }} className="terminal-record" data-cursor={keyboardSelection && card.id === activeId} onFocus={() => setCursor(card.id)} onClick={() => open(card)} aria-label={`Inspect ${card.title}, ${card.gradeLabel}`}>
-              <div className="terminal-record-number">
+              {state.layout !== 'focus' && <div className="terminal-record-number">
                 <span>{String(number + 1).padStart(3, '0')}</span>
                 <span>{card.grail ? 'PINNED' : teamName(card)}</span>
-              </div>
+              </div>}
               <div className="terminal-card-scan">{card.frontImage ? <Image unoptimized src={cardPreviewPath(card.frontImage)} alt={card.title} width={240} height={405} loading="eager"  /> : <span>NO SCAN</span>}<span className="terminal-scan-corner corner-tl" />
                 <span className="terminal-scan-corner corner-br" />
               </div>
-              <div className="terminal-record-caption">
+              {state.layout !== 'focus' && <div className="terminal-record-caption">
                 <span className="terminal-record-season">{card.season}</span>
                 <h3>{card.shortTitle}</h3>
                 <div className="terminal-card-metrics">
                   <span>{card.gradeLabel.replace(/\s*\(.*\)/, '')}</span>
                   <span>{card.population?.atGrade !== undefined ? `${card.population.kind === 'autograph' ? 'AUTO' : 'POP'} ${card.population.atGrade}` : card.serial ?? 'POP —'}</span>
-                </div>{ownerRecords && <span className="terminal-private-marker">OWNER RECORD AVAILABLE</span>}</div>
+                </div>{ownerRecords && <span className="terminal-private-marker">OWNER RECORD AVAILABLE</span>}</div>}
             </button>)}</div> : <div className="terminal-empty">
               <span>∅</span>
               <h3>NO MATCHING RECORDS</h3>
@@ -390,15 +376,15 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
     <section className="terminal-command-dock" aria-label="Collection command terminal">
       <div className="terminal-command-inner">{historyOpen && <div className="terminal-transcript" role="log" aria-label="Command log">{entries.length ? entries.map((entry, number) => <div key={number}>
         <p>
-          <span>mc:~$</span> {entry.command}</p>
+          <span>mc~$</span> {entry.command}</p>
         <p className={entry.warning ? 'terminal-warning' : ''}>{entry.message}</p>
       </div>) : <p>Command log empty. Your collection state is preserved.</p>}</div>}<div className="terminal-last-response" aria-live="polite" hidden={!last && !historyOpen}>
           <span className={last?.warning ? 'terminal-warning' : ''}>{last?.message ?? ''}</span>
           <button onClick={() => setHistoryOpen(previous => !previous)} aria-expanded={historyOpen}>LOG {historyOpen ? '−' : '+'}</button>
         </div>
         <form className="terminal-command-form" onSubmit={event => { event.preventDefault(); run(command); }}>
-          <label htmlFor="collection-command" className="terminal-prompt">mc:~$</label>
-          <input id="collection-command" ref={input} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="find a card… or type help" aria-label="Collection command" onKeyDown={event => {
+          <label htmlFor="collection-command" className="terminal-prompt">mc~$</label>
+          <input id="collection-command" ref={input} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="type sort, view --list, or find..." aria-label="Collection command" onKeyDown={event => {
             if (event.key === 'ArrowUp' && history.length) {
               event.preventDefault();
               historyPosition.current = Math.min(historyPosition.current + 1, history.length);
@@ -421,8 +407,6 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               input.current?.blur();
             }
           }} />
-          <button type="submit" aria-label="Run command">ENTER <span aria-hidden="true">↵</span>
-          </button>
         </form>
 
       </div>

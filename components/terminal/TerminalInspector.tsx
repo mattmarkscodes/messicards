@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { CollectionCard, OwnerRecord } from '@/lib/collection-types';
 import { Lightbox } from '@/components/ui/Lightbox';
 import { cardPreviewPath } from '@/lib/card-images';
@@ -146,7 +145,6 @@ export function TerminalInspector({ card, side, onSide, onClose, onCommand, owne
           </dl>
           <p>{ownerRecord?.upgrade?.active ? ownerRecord.upgrade.target ?? 'Open to upgrading.' : 'No upgrade pursuit recorded.'}</p>{ownerRecord?.upgrade?.budget !== undefined && <p>Budget: {money(ownerRecord.upgrade.budget)}</p>}{ownerRecord?.upgrade?.notes && <p>{ownerRecord.upgrade.notes}</p>}{ownerRecord?.notes && <p>{ownerRecord.notes}</p>}</section>}
         <div className="terminal-record-links">
-          <Link href={`/cards/${card.slug}`}>PERMANENT RECORD</Link>
           <button onClick={() => onCommand('prev')}>PREV RECORD</button>
           <button onClick={() => onCommand('next')}>NEXT RECORD</button>
         </div>

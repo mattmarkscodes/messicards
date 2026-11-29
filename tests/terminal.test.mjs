@@ -10,10 +10,38 @@ function readModule(file) {
   vm.runInNewContext(output, context);
   return context.exports;
 }
-const { executeTerminalCommand: execute, getTerminalCards: visible, initialTerminalState: initial, terminalCommands } = readModule('../lib/terminal-commands.ts');
+const { executeTerminalCommand: execute, getTerminalCards: visible, initialTerminalState: initial, terminalStateFromQuery: fromQuery, terminalCommands } = readModule('../lib/terminal-commands.ts');
 const { collection } = readModule('../data/collection.ts');
 const { valueOrder } = readModule('../data/value-order.ts');
 const cards = collection.map(card => ({ ...card, valueOrder: valueOrder.indexOf(card.id) }));
+
+test('public card links open the matching terminal inspector for every card', () => {
+  for (const card of cards) {
+    const state = fromQuery({ card: card.slug }, cards);
+    assert.equal(state.selectedId, card.id);
+    assert.equal(state.view, 'collection');
+    assert.equal(visible(cards, state).length, cards.length);
+    assert.equal(execute('back', state, cards).state.selectedId, null);
+  }
+  assert.deepEqual(fromQuery({}, cards), initial);
+  assert.deepEqual(fromQuery({ card: 'not-a-card', owner: '1' }, cards), initial);
+});
+test('Megacracks links open the terminal checklist with the requested scope', () => {
+  const base = fromQuery({ section: 'megacracks' }, cards);
+  assert.equal(base.view, 'megacracks');
+  assert.equal(base.checklist, 'base');
+  assert.equal(visible(cards, base).length, 9);
+  assert.equal(fromQuery({ section: 'megacracks', checklist: 'all' }, cards).checklist, 'all');
+});
+test('existing public search links preserve filters, sort, condition, and list view', () => {
+  const state = fromQuery({ q: 'topps', filter: 'international', sort: 'oldest', condition: 'graded', view: 'list' }, cards);
+  assert.equal(state.query, 'topps');
+  assert.equal(state.filter, 'argentina');
+  assert.equal(state.sort, 'year');
+  assert.equal(state.condition, 'graded');
+  assert.equal(state.layout, 'list');
+  assert.equal(fromQuery({ filter: 'megacracks' }, cards).filter, 'mgk');
+});
 
 test('find by set and year returns the correct owned copy', () => {
   const result = execute('find mgk 2011', initial, cards);
@@ -34,6 +62,35 @@ test('result-number lookup respects the active search and sorting', () => {
   assert.equal(execute('open 1', state, cards).state.selectedId, expected.id);
   assert.equal(execute('open 0', state, cards).state.selectedId, null);
 });
+test('sort flags order filtered results without changing the search or filters', () => {
+  const current = execute('find topps', execute('filter argentina', initial, cards).state, cards).state;
+  const comparisons = {
+    narrative: (a, b) => a.narrativeOrder - b.narrativeOrder,
+    oldest: (a, b) => a.year - b.year || a.narrativeOrder - b.narrativeOrder,
+    newest: (a, b) => b.year - a.year || a.narrativeOrder - b.narrativeOrder,
+    value: (a, b) => a.valueOrder - b.valueOrder,
+  };
+  const original = visible(cards, current);
+  assert.ok(original.length > 1);
+  for (const [option, compare] of Object.entries(comparisons)) {
+    const result = execute(`sort --${option}`, current, cards);
+    assert.equal(result.tone, undefined);
+    assert.equal(result.state.query, current.query);
+    assert.equal(result.state.filter, current.filter);
+    assert.equal(
+      visible(cards, result.state).map(card => card.id).join(','),
+      [...original].sort(compare).map(card => card.id).join(','),
+    );
+  }
+});
+test('missing or invalid sort flags explain usage and preserve collection state', () => {
+  for (const command of ['sort', 'sort --unknown', 'sort --oldest --newest']) {
+    const result = execute(command, initial, cards);
+    assert.equal(result.tone, 'warning');
+    assert.match(result.message, /sort --oldest/);
+    assert.deepEqual(result.state, initial);
+  }
+});
 test('only the two designated cards are grails', () => {
   const matches = visible(cards, execute('grails', initial, cards).state);
   assert.equal(matches.length, 2);
@@ -49,6 +106,28 @@ test('raw filter reports an unindexed inventory rather than asserting missing ow
   assert.equal(visible(cards, result.state).length, 0);
   assert.match(result.message, /not been indexed/);
   assert.match(result.message, /unknown/);
+});
+test('switching filters clears the previous raw or graded restriction', () => {
+  for (const condition of ['raw', 'graded']) {
+    const restricted = execute(`filter ${condition}`, initial, cards).state;
+    for (const filter of ['all', 'club', 'argentina', 'mgk', 'color-match', 'signed', 'numbered']) {
+      const next = execute(`filter ${filter}`, restricted, cards).state;
+      const expected = execute(`filter ${filter}`, initial, cards).state;
+      assert.equal(next.condition, 'all');
+      assert.ok(visible(cards, next).length > 0);
+      assert.deepEqual(next, expected);
+    }
+  }
+});
+test('raw and graded filters replace the previous category while preserving search and sort', () => {
+  const current = execute('sort --newest', execute('find topps', execute('filter signed', initial, cards).state, cards).state, cards).state;
+  for (const condition of ['raw', 'graded']) {
+    const next = execute(`filter ${condition}`, current, cards).state;
+    assert.equal(next.filter, 'all');
+    assert.equal(next.condition, condition);
+    assert.equal(next.query, current.query);
+    assert.equal(next.sort, current.sort);
+  }
 });
 test('population sorting leaves unknown counts last and preserves the source array', () => {
   const order = cards.map(card => card.id).join(',');
@@ -71,6 +150,31 @@ test('owner and display commands request explicit effects without private data',
   assert.equal(execute('rain off', initial, cards).effect, 'rain-off');
   assert.equal(execute('view list', initial, cards).state.layout, 'list');
   assert.equal(execute('clear', initial, cards).state.query, '');
+});
+test('rain and view accept flags for both directions and reject invalid options', () => {
+  assert.equal(execute('rain --off', initial, cards).effect, 'rain-off');
+  assert.equal(execute('rain --on', initial, cards).effect, 'rain-on');
+  const list = execute('view --list', initial, cards).state;
+  assert.equal(list.layout, 'list');
+  assert.equal(execute('view --cards', list, cards).state.layout, 'cards');
+  for (const command of ['rain --unknown', 'rain --on --off', 'view --unknown', 'view --list --cards']) {
+    const result = execute(command, initial, cards);
+    assert.equal(result.tone, 'warning');
+    assert.equal(result.effect, undefined);
+    assert.deepEqual(result.state, initial);
+  }
+});
+test('focus view works from commands and links and preserves the current results', () => {
+  const current = execute('sort --newest', execute('find topps', execute('filter argentina', initial, cards).state, cards).state, cards).state;
+  for (const command of ['view --focus', 'view focus']) {
+    const result = execute(command, current, cards);
+    assert.equal(result.tone, undefined);
+    assert.deepEqual({ ...result.state }, { ...current, layout: 'focus' });
+    assert.equal(visible(cards, result.state).map(card => card.id).join(','), visible(cards, current).map(card => card.id).join(','));
+    assert.equal(execute('view --list', result.state, cards).state.layout, 'list');
+    assert.equal(execute('view --cards', result.state, cards).state.layout, 'cards');
+  }
+  assert.equal(fromQuery({ view: 'focus' }, cards).layout, 'focus');
 });
 test('the hidden owner keyword only requests navigation and is absent from autocomplete', () => {
   for(const input of ['vault', ' VAULT ']) {

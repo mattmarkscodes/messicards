@@ -11,14 +11,14 @@ This is the Next.js 16 application for **messicards.com** only. Keep changes foc
 - `data/owner-ledger.enc.json`: encrypted private ledger; plaintext in Git-ignored `.private/`.
 - `public/cards/`: card images, referenced as `/cards/filename.jpg`.
 - `public/og-image.svg`: social preview image.
-- `app/page.tsx`: featured grails and mobile collection browser.
-- `app/cards/[slug]/page.tsx`: permanent individual card pages.
+- `app/page.tsx`: terminal collection interface, including featured grails, inspection, and the Megacracks run.
+- `app/cards/[slug]/page.tsx` and `app/megacracks/page.tsx`: redirect-only compatibility routes into the terminal. Do not restore the retired gallery design.
 - `app/10/` and `app/api/owner/`: server-verified private owner access.
 - `app/layout.tsx`: SEO metadata and native typography.
-- `app/collection.css`: responsive visual system.
-- `components/collection/`: browser, galleries, checklist, and private owner UI.
+- `app/globals.css`: dark base styles, accessibility helpers, and shared lightbox layout.
+- `app/terminal.css` and `components/terminal/`: the sole collection visual system and UI.
+- `components/collection/`: private owner access, Identity callbacks, and shared icons.
 - `components/ui/Lightbox.tsx`: accessible modal image viewer.
-- `components/layout/NavigationPills.tsx`: optional navigation preserved but currently hidden.
 - `lib/types.ts`: collection and config interfaces.
 - `lib/card-sort.ts`: collection sorting.
 - `docs/`: deployment instructions and collection writing notes. Live card data is authoritative.

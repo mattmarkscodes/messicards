@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-Builds use native system fonts and webpack, with no remote font fetch. Check the home page, filters, sorting, individual card pages, Megacracks run, and lightbox. Legacy `/messi/filename.jpg` links redirect to `/cards/filename.jpg`; `/messi/og-image.svg` redirects to `/og-image.svg`.
+Builds use native system fonts and webpack, with no remote font fetch. Check the terminal home page, filters, sorting, card inspector, Megacracks run, and lightbox. Existing `/cards/[slug]` and `/megacracks` links must redirect into the terminal, with no gallery design rendered. Legacy `/messi/filename.jpg` links redirect to `/cards/filename.jpg`; `/messi/og-image.svg` redirects to `/og-image.svg`.
 
 ## Local workflow
 

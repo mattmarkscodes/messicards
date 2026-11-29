@@ -14,5 +14,6 @@ export default async function Home({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
-  return <CollectionTerminal cards={getCollection()} targets={megacracksChecklist} initialQuery={Object.fromEntries(Object.entries(query).filter(([, value]) => typeof value === 'string')) as Record<string, string>} />;
+  const initialQuery = Object.fromEntries(Object.entries(query).filter(([, value]) => typeof value === 'string')) as Record<string, string>;
+  return <CollectionTerminal key={JSON.stringify(initialQuery)} cards={getCollection()} targets={megacracksChecklist} initialQuery={initialQuery} />;
 }

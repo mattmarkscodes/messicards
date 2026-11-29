@@ -9,7 +9,7 @@ export interface TerminalState {
   condition: 'all' | 'raw' | 'graded';
   query: string;
   selectedId: string | null;
-  layout: 'cards' | 'list';
+  layout: 'cards' | 'list' | 'focus';
   checklist: 'base' | 'all';
 }
 export interface CommandResult {
@@ -21,6 +21,20 @@ export interface CommandResult {
 export const initialTerminalState: TerminalState = {
   view: 'collection', filter: 'all', sort: 'narrative', condition: 'all', query: '', selectedId: null, layout: 'cards', checklist: 'base',
 };
+/** Public links open the same terminal views used by touch controls and commands. */
+export function terminalStateFromQuery(query: Record<string, string>, cards: readonly CollectionCard[]): TerminalState {
+  return {
+    ...initialTerminalState,
+    view: query.section === 'megacracks' ? 'megacracks' : 'collection',
+    query: query.q ?? '',
+    filter: ['international', 'argentina'].includes(query.filter) ? 'argentina' : ['megacracks', 'mgk'].includes(query.filter) ? 'mgk' : query.filter === 'club' ? 'club' : 'all',
+    sort: query.sort === 'oldest' ? 'year' : ['newest', 'value', 'population'].includes(query.sort) ? query.sort as TerminalSort : 'narrative',
+    condition: ['raw', 'graded'].includes(query.condition) ? query.condition as TerminalState['condition'] : 'all',
+    layout: query.view === 'focus' ? 'focus' : query.view === 'list' ? 'list' : 'cards',
+    checklist: query.checklist === 'all' ? 'all' : 'base',
+    selectedId: cards.find(card => card.slug === query.card)?.id ?? null,
+  };
+}
 export const terminalCommands = ['collection', 'find', 'filter', 'sort', 'open', 'grails', 'megacracks', 'next', 'prev', 'back', 'flip', 'logout', 'view', 'rain', 'clear', 'help'];
 function normalized(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -103,19 +117,21 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
     return reply('Command reference opened.');
   }
   if (command === 'view') {
-    if (!['cards', 'list'].includes(args))
-      return reply('Usage: view cards | view list', { tone: 'warning' });
-    state.layout = args as 'cards' | 'list';
-    return reply(`Index view: ${args}.`);
+    const option = args.toLowerCase().replace(/^--/, '');
+    if (!['cards', 'list', 'focus'].includes(option))
+      return reply('Usage: view --cards | view --list | view --focus', { tone: 'warning' });
+    state.layout = option as TerminalState['layout'];
+    return reply(`Index view: ${option}.`);
   }
   if (command === 'logout')
     return reply('Closing owner session…', { effect: 'logout' });
   if (command === 'clear')
     return reply('Terminal cleared. Collection state preserved.', { effect: 'clear' });
   if (command === 'rain') {
-    if (!['on', 'off'].includes(args))
-      return reply('Usage: rain on | rain off', { tone: 'warning' });
-    return reply(`Digital rain ${args === 'on' ? 'enabled' : 'disabled'}. Reduced-motion preferences are always respected.`, { effect: args === 'on' ? 'rain-on' : 'rain-off' });
+    const option = args.toLowerCase().replace(/^--/, '');
+    if (!['on', 'off'].includes(option))
+      return reply('Usage: rain --on | rain --off', { tone: 'warning' });
+    return reply(`Digital rain ${option === 'on' ? 'enabled' : 'disabled'}. Reduced-motion preferences are always respected.`, { effect: option === 'on' ? 'rain-on' : 'rain-off' });
   }
   if (['back', 'close', 'esc'].includes(command)) {
     state.selectedId = null;
@@ -139,12 +155,13 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
   }
   if (command === 'filter') {
     const aliases: Record<string, TerminalFilter> = { all: 'all', club: 'club', argentina: 'argentina', international: 'argentina', arg: 'argentina', mgk: 'mgk', megacracks: 'mgk', 'color-match': 'color-match', 'color match': 'color-match', signed: 'signed', numbered: 'numbered' };
-    if (args.toLowerCase() === 'raw' || args.toLowerCase() === 'graded')
+    if (args.toLowerCase() === 'raw' || args.toLowerCase() === 'graded') {
       state.condition = args.toLowerCase() as 'raw' | 'graded';
+      state.filter = 'all';
+    }
     else if (aliases[args.toLowerCase()]) {
       state.filter = aliases[args.toLowerCase()];
-      if (args.toLowerCase() === 'all')
-        state.condition = 'all';
+      state.condition = 'all';
     }
     else
       return reply('Filters: all, club, argentina, mgk, raw, graded, color-match, signed, numbered.', { tone: 'warning' });
@@ -152,12 +169,13 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
     state.selectedId = null;
     return reply(state.condition === 'raw' && count() === 0 ? 'Raw holdings have not been indexed yet. Ownership is unknown for unlisted cards.' : `${count()} records match the current filters.`);
   }
-  if (command === 'sort') {
+  if (command === 'sort' || command === '/sort') {
     const aliases: Record<string, TerminalSort> = { narrative: 'narrative', year: 'year', chronological: 'year', oldest: 'year', newest: 'newest', value: 'value', population: 'population', pop: 'population' };
-    if (!aliases[args.toLowerCase()])
-      return reply('Sort options: narrative, year, newest, value, population.', { tone: 'warning' });
-    state.sort = aliases[args.toLowerCase()];
-    return reply(state.sort === 'value' ? 'Sorted by value order. Dollar amounts remain private.' : state.sort === 'population' ? 'Sorted by recorded population at grade. Unknown counts appear last; autograph populations are labeled separately.' : `Sorted by ${state.sort}.`);
+    const option = args.toLowerCase().replace(/^--/, '');
+    if (!Object.hasOwn(aliases, option))
+      return reply('Usage: sort --narrative | sort --oldest | sort --newest | sort --value | sort --population', { tone: 'warning' });
+    state.sort = aliases[option];
+    return reply(state.sort === 'value' ? 'Sorted by value order. Dollar amounts remain private.' : state.sort === 'population' ? 'Sorted by recorded population at grade. Unknown counts appear last; autograph populations are labeled separately.' : state.sort === 'year' ? 'Sorted by oldest first.' : `Sorted by ${state.sort}.`);
   }
   if (['open', 'show', 'inspect'].includes(command)) {
     if (!args)

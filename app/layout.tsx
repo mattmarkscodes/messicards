@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import './collection.css';
 import './terminal.css';
 import siteConfig from '@/config/site';
 import { IdentityCallback } from '@/components/collection/IdentityCallback';
+export const viewport: Viewport = { themeColor: '#030906', colorScheme: 'dark' };
 export const metadata: Metadata = {
   metadataBase: new URL('https://messicards.com'),
   title: { default: siteConfig.metadata.title, template: '%s · Messi Cards' },
