@@ -5,12 +5,19 @@ This is the Next.js 16 application for **messicards.com** only. Keep changes foc
 ## Architecture
 
 - `config/site.ts`: the single site configuration, imported directly by pages and components. No config loader, site IDs, or site-selection environment variables.
-- `data/`: card data by narrative era, exported through `data/index.ts`.
+- `data/collection.ts`: authoritative structured public inventory; no financial or upgrade fields.
+- `data/megacracks-checklist.ts`: verified main-set target checklist, separate from inventory.
+- `data/value-order.ts`: public relative value sorting, no dollar amounts.
+- `data/owner-ledger.enc.json`: encrypted private ledger; plaintext in Git-ignored `.private/`.
 - `public/cards/`: card images, referenced as `/cards/filename.jpg`.
 - `public/og-image.svg`: social preview image.
-- `app/page.tsx`: builds one ordered collection for the grid and continuous card details.
-- `app/layout.tsx`: SEO metadata, fonts, and CSS theme variables.
-- `components/ui/`: collection grid, card details, and lightbox.
+- `app/page.tsx`: featured grails and mobile collection browser.
+- `app/cards/[slug]/page.tsx`: permanent individual card pages.
+- `app/owner/` and `app/api/owner/`: server-verified private owner access.
+- `app/layout.tsx`: SEO metadata and native typography.
+- `app/collection.css`: responsive visual system.
+- `components/collection/`: browser, galleries, checklist, and private owner UI.
+- `components/ui/Lightbox.tsx`: accessible modal image viewer.
 - `components/layout/NavigationPills.tsx`: optional navigation preserved but currently hidden.
 - `lib/types.ts`: collection and config interfaces.
 - `lib/card-sort.ts`: collection sorting.
@@ -22,12 +29,15 @@ This is the Next.js 16 application for **messicards.com** only. Keep changes foc
 npm run dev
 ```
 
-No environment variables are required. `npm start` serves a production build.
+The public collection requires no environment variables. Owner access uses the private variables in `.env.example`; see `docs/owner-access.md`. `npm start` serves a production build.
 
 ## Changes
 
 - Update site metadata, theme, and era order in `config/site.ts`.
-- Add or update cards in the appropriate `data/` file and confirm referenced assets exist in `public/cards/`.
+- Add or update public cards in `data/collection.ts` and confirm referenced assets exist.
+- Keep permanent IDs stable. Keep private costs, sources, and upgrade plans in the encrypted ledger.
+- Never commit `.private/`, `.env.local`, or encryption keys.
+- Never infer missing checklist ownership from absence in the public collection.
 - Preserve existing filters, sorting, lightbox behavior, and the era order when refactoring UI.
 - Preserve redirects from legacy `/messi/` asset URLs in `next.config.ts`.
 - Only add config or theme fields when rendered components need them.
@@ -36,10 +46,11 @@ No environment variables are required. `npm start` serves a production build.
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
-Production builds may need network access for `next/font` Google Fonts fetching unless fonts are cached.
+Production builds use native fonts and webpack; no Google Fonts network access is needed.
 
 ## Deployment
 

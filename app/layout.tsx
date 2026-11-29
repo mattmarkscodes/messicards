@@ -1,69 +1,24 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pinyon_Script } from "next/font/google";
-import "./globals.css";
-import siteConfig from "@/config/site";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const pinyonScript = Pinyon_Script({
-  weight: "400",
-  variable: "--font-pinyon-script",
-  subsets: ["latin"],
-});
-
-// Generate metadata based on site configuration
-export async function generateMetadata(): Promise<Metadata> {
-  
-  return {
-    metadataBase: new URL("https://messicards.com"),
-    title: siteConfig.metadata.title,
-    description: siteConfig.metadata.description,
-    keywords: siteConfig.metadata.keywords,
-    openGraph: {
-      title: siteConfig.metadata.title,
-      description: siteConfig.metadata.description,
-      images: [siteConfig.metadata.ogImage],
-      siteName: siteConfig.name,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: siteConfig.metadata.title,
-      description: siteConfig.metadata.description,
-      images: [siteConfig.metadata.ogImage],
-    },
-  };
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
+import type { Metadata } from 'next';
+import './globals.css';
+import './collection.css';
+import './terminal.css';
+import siteConfig from '@/config/site';
+import { IdentityCallback } from '@/components/collection/IdentityCallback';
+export const metadata: Metadata = {
+  metadataBase: new URL('https://messicards.com'),
+  title: { default: siteConfig.metadata.title, template: '%s · Messi Cards' },
+  description: siteConfig.metadata.description,
+  keywords: siteConfig.metadata.keywords,
+  icons: { icon: '/icon.svg' },
+  openGraph: { title: siteConfig.metadata.title, description: siteConfig.metadata.description, images: [siteConfig.metadata.ogImage], siteName: siteConfig.name },
+  twitter: { card: 'summary_large_image', title: siteConfig.metadata.title, description: siteConfig.metadata.description, images: [siteConfig.metadata.ogImage] },
+};
+export default function RootLayout({ children }: {
   children: React.ReactNode;
-}>) {
-  
-  return (
-    <html lang="en">
-      <head>
-        <style>{`
-          :root {
-            --color-primary: ${siteConfig.theme.primary};
-            --background: ${siteConfig.theme.background};
-            --foreground: ${siteConfig.theme.foreground};
-          }
-        `}</style>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pinyonScript.variable} antialiased flex min-h-screen flex-col`}
-      >
-        <main className="flex-1">{children}</main>
-      </body>
-    </html>
-  );
+}) {
+  return <html lang="en">
+    <body>
+      <IdentityCallback />
+      <a className="skip-link" href="#main-content">Skip to content</a>{children}</body>
+  </html>;
 }

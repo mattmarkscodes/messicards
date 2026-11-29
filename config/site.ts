@@ -1,16 +1,16 @@
 import type { SiteConfig } from "@/lib/types";
 
 const siteConfig: SiteConfig = {
-  name: "The Messi Card Collection",
+  name: "Messi Cards",
   theme: {
-    primary: "#1E90FF", // Argentina blue
+    primary: "#1676a9", // Argentina blue
     background: "#ffffff",
     foreground: "#171717",
   },
   metadata: {
-    title: "The Messi Card Collection",
+    title: "Messi Cards — The art of the pursuit",
     description:
-      "This collection documents Lionel Messi's full arc — emergence, dominance, international pursuit, culmination, coronation, and reverence — using culturally authentic, era-correct, and visually authoritative artifacts.",
+      "A personal Lionel Messi card collection, built on purpose. Explore early Barcelona cards, Argentina milestones, scarce designs, and the Barcelona-era Megacracks run.",
     ogImage: "/og-image.svg",
     keywords: [
       "Messi cards",

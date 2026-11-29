@@ -1,0 +1,54 @@
+# Collection terminal concept
+
+The Matrix-inspired collection terminal is at `/`. The earlier gallery concept has
+been retired; `/gallery` redirects to the terminal. Public inventory and the private
+owner API are unchanged. Nothing in the terminal language is passed to a shell.
+
+## Commands
+
+| Command | Behavior |
+| --- | --- |
+| `collection`, `ls`, `dir` | Reset to the full collection |
+| `find mgk 2011` | Search public card facts; plain text also works |
+| `filter argentina` | Filter by all, club, argentina, mgk, raw, graded, color-match, signed, numbered |
+| `sort population` | Sort by narrative, year, newest, population, or relative value |
+| `open 71bis` | Inspect the true rookie |
+| `open 1/1` | Inspect the one-of-one |
+| `open 3` | Inspect the third current search result |
+| `grails` | Show the two explicitly designated grails |
+| `megacracks` | Main-set Barcelona base run |
+| `megacracks full` | Main-set base and insert checklist |
+| `view list`, `view cards` | Compact file index or visual contact sheet |
+| `owner` | Verify the owner session before requesting private records |
+| `logout` | Close an owner session and clear private records from the terminal |
+| `rain off`, `rain on` | Control the digital rain; respect reduced-motion preferences |
+| `clear` | Clear the transcript, preserving filters |
+| `help` | Open the interactive command reference |
+
+Search, filtering, sorting, directory navigation, and inspection also have touch
+controls. Typing is optional. The grail scans lead their pinned records, with smaller identifying captions.
+Keyboard selection and pointer hover are independent. Result thumbnails load
+eagerly from static WebP display copies so filtering, sorting, and layout changes
+do not depend on native lazy loading or responsive image candidate selection.
+`npm run dev` and `npm run build` generate these copies from the original scans
+through `scripts/card-previews.mjs`. Original files are preserved.
+The welcome area collapses after a command to make
+room for results. The command prompt stays available at the bottom of the screen: a centered,
+compact panel on desktop and a full-width bar on phones. The idle state shows
+only the input; command feedback and the expandable log appear after an action.
+Examples and keyboard instructions live in the command reference.
+
+The masthead cycles MESSI → GOAT → KING with a short hold, backspacing, and
+typing. Reduced-motion preferences and `rain off` keep the title static.
+
+Keyboard: `/` focuses the prompt. Arrow keys and J/K move through the index. Enter
+opens a selected record. While typing, Up/Down recall command history and Tab
+completes command names. The inspector uses F or Left/Right for card sides, J/K for
+adjacent records, and Escape to close. Standard dialog focus trapping is retained.
+
+The exact Megacracks checklist and raw inventory still await the collector's
+spreadsheet. The terminal never infers missing ownership from an absent record.
+
+Private amounts and upgrade plans are fetched only after server verification via
+`/api/owner/session`. The `owner` command does not bypass sign-in or enable access;
+Netlify Identity activation and live verification are still required.

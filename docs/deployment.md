@@ -33,10 +33,11 @@ The separate Netlify project `verdecards` is disabled and its automatic builds a
 
 ```bash
 npm run lint
+npm test
 npm run build
 ```
 
-Builds fetch Google Fonts through `next/font`, so network access is required unless fonts are cached. Check the resulting home page, filters, sorting, and lightbox. Legacy `/messi/filename.jpg` links redirect to `/cards/filename.jpg`; `/messi/og-image.svg` redirects to `/og-image.svg`.
+Builds use native system fonts and webpack, with no remote font fetch. Check the home page, filters, sorting, individual card pages, Megacracks run, and lightbox. Legacy `/messi/filename.jpg` links redirect to `/cards/filename.jpg`; `/messi/og-image.svg` redirects to `/og-image.svg`.
 
 ## Local workflow
 

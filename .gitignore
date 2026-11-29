@@ -43,3 +43,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private plaintext collector records (encrypted copy may be tracked)
+/.private/
+
+# Rebuilt from original card scans by predev/prebuild
+/public/card-previews/
