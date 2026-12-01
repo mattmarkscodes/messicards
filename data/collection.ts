@@ -25,7 +25,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/1_04mundicromo.jpg",
     "backImage": "/cards/1_04mundicromob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 99,
+      "kind": "card",
+      "total": 2252,
+      "asOf": "2026-11-30",
+      "gems": 66
+    },
+    "certNumber": "135540478",
+    "certUrl": "https://www.psacard.com/cert/135540478/psa"
   },
   {
     "id": "1_04megacracks_71bis",
@@ -55,7 +64,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/1_04megacracks_71bis.jpg",
     "backImage": "/cards/1_04megacracks_71bisb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 42,
+      "kind": "card",
+      "total": 2483,
+      "asOf": "2026-11-30",
+      "gems": 102
+    },
+    "certNumber": "72638749",
+    "certUrl": "https://www.psacard.com/cert/72638749/psa"
   },
   {
     "id": "1_04megacracks_accion",
@@ -82,7 +100,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/1_04megacracks_accion.jpg",
     "backImage": "/cards/1_04megacracks_accionb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 148,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 850,
+      "gems": 96
+    },
+    "certNumber": "49879028",
+    "certUrl": "https://www.psacard.com/cert/49879028/psa"
   },
   {
     "id": "1_04megacracks_auto",
@@ -111,7 +138,15 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/1_04megacracks_auto.jpg",
     "backImage": "/cards/1_04megacracks_autob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 47,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 2260,
+      "gems": 346
+    },
+    "certNumber": "0017884283"
   },
   {
     "id": "1_2013firstgoal",
@@ -129,17 +164,23 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 3)",
+    "gradeLabel": "PSA 10",
     "population": {
       "atGrade": 3,
-      "kind": "card"
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 8,
+      "gems": 3
     },
     "purpose": "A look back at the first senior goal. A PSA 10 with a recorded population of three.",
     "description": "While chronologically not belonging to the emergence era, this rare PSA 10 sanctifies the beginning, created in hindsight. The image depicts group celebration after Messi scored his first senior goal on 1 May 2005, becoming the youngest-ever scorer for FC Barcelona at the time.",
     "tags": [],
     "frontImage": "/cards/1_2013firstgoal.jpg",
     "backImage": "/cards/1_2013firstgoalb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "R2",
+    "certNumber": "91454289",
+    "certUrl": "https://www.psacard.com/cert/91454289/psa"
   },
   {
     "id": "2005-06_mgk",
@@ -168,7 +209,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2005-06_mgk.jpg",
     "backImage": "/cards/2005-06_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 102,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 374,
+      "gems": 2
+    },
+    "certNumber": "150660462",
+    "certUrl": "https://www.psacard.com/cert/150660462/psa"
   },
   {
     "id": "1_06mundicromo",
@@ -192,7 +242,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/1_06mundicromo.jpg",
     "backImage": "/cards/1_06mundicromob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "19",
+    "population": {
+      "atGrade": 97,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 396,
+      "gems": 12
+    },
+    "certNumber": "49445868",
+    "certUrl": "https://www.psacard.com/cert/49445868/psa"
   },
   {
     "id": "2007-08_mgk",
@@ -221,7 +281,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2007-08_mgk.jpg",
     "backImage": "/cards/2007-08_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 34,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 209,
+      "gems": 9
+    },
+    "certNumber": "150643637",
+    "certUrl": "https://www.psacard.com/cert/150643637/psa"
   },
   {
     "id": "2008-09_mgk",
@@ -250,7 +319,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2008-09_mgk.jpg",
     "backImage": "/cards/2008-09_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 20,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 168,
+      "gems": 20
+    },
+    "certNumber": "161001049",
+    "certUrl": "https://www.psacard.com/cert/161001049/psa"
   },
   {
     "id": "2_2008mundicromo",
@@ -274,7 +352,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/2_2008mundicromo.jpg",
     "backImage": "/cards/2_2008mundicromob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "74",
+    "population": {
+      "atGrade": 57,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 222,
+      "gems": 10
+    },
+    "certNumber": "136707571",
+    "certUrl": "https://www.psacard.com/cert/136707571/psa"
   },
   {
     "id": "2009-10_mgk",
@@ -303,7 +391,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2009-10_mgk.jpg",
     "backImage": "/cards/2009-10_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 46,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 134,
+      "gems": 14
+    },
+    "certNumber": "162502526",
+    "certUrl": "https://www.psacard.com/cert/162502526/psa"
   },
   {
     "id": "2_2010autografo",
@@ -329,7 +426,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2_2010autografo.jpg",
     "backImage": "/cards/2_2010autografob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "119",
+    "population": {
+      "atGrade": 622,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 1428,
+      "gems": 308
+    },
+    "certNumber": "110635723",
+    "certUrl": "https://www.psacard.com/cert/110635723/psa"
   },
   {
     "id": "2011-12_mgk",
@@ -358,7 +465,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2011-12_mgk.jpg",
     "backImage": "/cards/2011-12_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 8,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 80,
+      "gems": 4
+    },
+    "certNumber": "151670788",
+    "certUrl": "https://www.psacard.com/cert/151670788/psa"
   },
   {
     "id": "3_2012titulometro",
@@ -376,17 +492,21 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 30)",
+    "gradeLabel": "PSA 10",
     "population": {
-      "atGrade": 30,
-      "kind": "card"
+      "atGrade": 49,
+      "kind": "card",
+      "asOf": "2026-11-30"
     },
     "purpose": "Trophies, records, and a design that puts the achievements on the card.",
     "description": "2012–13 is the statistical apex of Messi’s Barcelona years — record‑breaking goal totals and relentless silverware. By this time, Messi had won his third consecutive Ballon d'Or, and became the top goalscorer in Barcelona's history. The sticker visually depicts trophy‑in‑hand and a scoreboard‑style list of achievements: 5 La Liga titles, 3 Champions League trophies, and so much more. This is dominance quantified. The PSA 10 signifies perfection, and the low population reinforces the rarity of both the collectible and Messi’s talent.",
     "tags": [],
     "frontImage": "/cards/3_2012titulometro.jpg",
     "backImage": "/cards/3_2012titulometrob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "174",
+    "certNumber": "119465849",
+    "certUrl": "https://www.psacard.com/cert/119465849/psa"
   },
   {
     "id": "3_2015uclshowcase",
@@ -405,17 +525,22 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "8",
-    "gradeLabel": "PSA 8 (Pop 21)",
+    "gradeLabel": "PSA 8",
     "population": {
-      "atGrade": 21,
-      "kind": "card"
+      "atGrade": 17,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 28,
+      "gems": 0
     },
     "purpose": "A composed portrait of Messi at the height of his Barcelona career.",
     "description": "2015 sits at the mature end of dominance — after multiple Champions Leagues, four straight Ballon d’Ors, and with Messi as the unquestioned leader of the team. The Topps Showcase was the first mainstream set that featured Messi at the #1 checklist spot. Calm, composed, armband visible — no celebration, no motion blur. Where the Titulómetro sticker shouts with statistics, this card whispers with posture.",
     "tags": [],
     "frontImage": "/cards/3_2015uclshowcase.jpg",
     "backImage": "/cards/3_2015uclshowcaseb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "certNumber": "49403064",
+    "certUrl": "https://www.psacard.com/cert/49403064/psa"
   },
   {
     "id": "2016-17_mgk",
@@ -444,7 +569,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2016-17_mgk.jpg",
     "backImage": "/cards/2016-17_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 18,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 59,
+      "gems": 3
+    },
+    "certNumber": "114417663",
+    "certUrl": "https://www.psacard.com/cert/114417663/psa"
   },
   {
     "id": "2017-18_mgk",
@@ -473,7 +607,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2017-18_mgk.jpg",
     "backImage": "/cards/2017-18_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 9,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 51,
+      "gems": 4
+    },
+    "certNumber": "150643620",
+    "certUrl": "https://www.psacard.com/cert/150643620/psa"
   },
   {
     "id": "2019-20_mgk",
@@ -502,7 +645,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/2019-20_mgk.jpg",
     "backImage": "/cards/2019-20_mgkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 21,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 83,
+      "gems": 15
+    },
+    "certNumber": "53104496",
+    "certUrl": "https://www.psacard.com/cert/53104496/psa"
   },
   {
     "id": "4_2006firstwc",
@@ -526,7 +678,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/4_2006firstwc.jpg",
     "backImage": "/cards/4_2006firstwcb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "47",
+    "population": {
+      "atGrade": 749,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 2733,
+      "gems": 217
+    },
+    "certNumber": "56043949",
+    "certUrl": "https://www.psacard.com/cert/56043949/psa"
   },
   {
     "id": "4_2010wcpremium",
@@ -544,17 +706,23 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 117)",
+    "gradeLabel": "PSA 10",
     "population": {
-      "atGrade": 117,
-      "kind": "card"
+      "atGrade": 119,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 451,
+      "gems": 119
     },
     "purpose": "2010, number 10, PSA 10. An intentional match of year, player, and grade.",
     "description": "An artifact of the 2010 struggle — a perfect storm of pressure, tactics, and timing. Although he had zero goals in five matches, he remained the engine behind the team in South Africa: drawing defenders, creating chances, and bending the attack through gravity. The important thing, historically, is that 2010 became a hinge point — the weight before the breakthrough. A card from the year '10, depciting Argentina's #10, deserves a PSA 10 representation in the collection.",
     "tags": [],
     "frontImage": "/cards/4_2010wcpremium.jpg",
     "backImage": "/cards/4_2010wcpremiumb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "44",
+    "certNumber": "49718289",
+    "certUrl": "https://www.psacard.com/cert/49718289/psa"
   },
   {
     "id": "2013_futera",
@@ -572,18 +740,23 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "narrativeOrder": 20,
     "condition": "graded",
     "gradingCompany": "PSA",
-    "grade": "8",
-    "gradeLabel": "PSA 8 (Pop 3)",
+    "grade": "9",
+    "gradeLabel": "PSA 9",
     "population": {
-      "atGrade": 3,
-      "kind": "card"
+      "atGrade": 2,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 7,
+      "gems": 1
     },
     "purpose": "An Argentina portrait chosen for its elegant design.",
     "description": "",
     "tags": [],
     "frontImage": "/cards/2013_futera.jpg",
     "backImage": "/cards/2013_futerab.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "certNumber": "152352764",
+    "certUrl": "https://www.psacard.com/cert/152352764/psa"
   },
   {
     "id": "4_2014wc",
@@ -607,7 +780,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/4_2014wc.jpg",
     "backImage": "/cards/4_2014wcb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "12",
+    "population": {
+      "atGrade": 2593,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 8635,
+      "gems": 3115
+    },
+    "certNumber": "129954015",
+    "certUrl": "https://www.psacard.com/cert/129954015/psa"
   },
   {
     "id": "4_2018redblue",
@@ -631,7 +814,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/4_2018redblue.jpg",
     "backImage": "/cards/4_2018redblueb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "1",
+    "population": {
+      "atGrade": 179,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 347,
+      "gems": 179
+    },
+    "certNumber": "50577724",
+    "certUrl": "https://www.psacard.com/cert/50577724/psa"
   },
   {
     "id": "5_2021obsidianauto",
@@ -649,10 +842,12 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA/DNA Auto",
     "grade": "10",
-    "gradeLabel": "PSA/DNA Auto 10 (Pop 2)",
+    "gradeLabel": "PSA/DNA Auto 10",
     "population": {
-      "atGrade": 2,
-      "kind": "autograph"
+      "atGrade": 1,
+      "kind": "autograph",
+      "asOf": "2026-11-30",
+      "total": 1
     },
     "serial": "/10",
     "purpose": "The collection’s only hand-signed Messi card: Argentina colors on a yellow parallel numbered to ten.",
@@ -663,7 +858,10 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/5_2021obsidianauto.jpg",
     "backImage": "/cards/5_2021obsidianautob.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "1",
+    "certNumber": "129842501",
+    "certUrl": "https://www.psacard.com/cert/129842501/psa"
   },
   {
     "id": "2022_pitchkings",
@@ -688,7 +886,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/2022_pitchkings.jpg",
     "backImage": "/cards/2022_pitchkingsb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "population": {
+      "atGrade": 447,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 627,
+      "gems": 456
+    },
+    "certNumber": "153624993",
+    "certUrl": "https://www.psacard.com/cert/153624993/psa"
   },
   {
     "id": "6_2022wcqatar",
@@ -712,7 +919,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/6_2022wcqatar.jpg",
     "backImage": "/cards/6_2022wcqatarb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "118",
+    "population": {
+      "atGrade": 1351,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 6313,
+      "gems": 4475
+    },
+    "certNumber": "138875786",
+    "certUrl": "https://www.psacard.com/cert/138875786/psa"
   },
   {
     "id": "6_2022wcqatarteam",
@@ -736,7 +953,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/6_2022wcqatarteam.jpg",
     "backImage": "/cards/6_2022wcqatarteamb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "119",
+    "population": {
+      "atGrade": 424,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 707,
+      "gems": 465
+    },
+    "certNumber": "99773918",
+    "certUrl": "https://www.psacard.com/cert/99773918/psa"
   },
   {
     "id": "6_2023champions150",
@@ -754,10 +981,13 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 12)",
+    "gradeLabel": "PSA 10",
     "population": {
-      "atGrade": 12,
-      "kind": "card"
+      "atGrade": 13,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 27,
+      "gems": 13
     },
     "serial": "/150",
     "purpose": "Argentine visual character in the Fileteado design, on a yellow parallel numbered to 150.",
@@ -767,7 +997,10 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/6_2023champions150.jpg",
     "backImage": "/cards/6_2023champions150b.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "CH9",
+    "certNumber": "88466610",
+    "certUrl": "https://www.psacard.com/cert/88466610/psa"
   },
   {
     "id": "6_2023champions",
@@ -791,7 +1024,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/6_2023champions.jpg",
     "backImage": "/cards/6_2023championsb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "CH9",
+    "population": {
+      "atGrade": 37,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 75,
+      "gems": 9
+    },
+    "certNumber": "88413420",
+    "certUrl": "https://www.psacard.com/cert/88413420/psa"
   },
   {
     "id": "7_oneofone",
@@ -819,7 +1062,16 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/7_oneofone.jpg",
     "backImage": "/cards/7_oneofoneb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "10",
+    "population": {
+      "atGrade": 1,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 1
+    },
+    "certNumber": "158154254",
+    "certUrl": "https://www.psacard.com/cert/158154254/psa"
   },
   {
     "id": "7_2022_700thgoal",
@@ -837,10 +1089,13 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "8",
-    "gradeLabel": "PSA 8 (Pop 2)",
+    "gradeLabel": "PSA 8",
     "population": {
-      "atGrade": 2,
-      "kind": "card"
+      "atGrade": 1,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 2,
+      "gems": 1
     },
     "serial": "/10",
     "purpose": "A scarce red Futera parallel from the PSG chapter, numbered to ten.",
@@ -850,7 +1105,10 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/7_2022_700thgoal.jpg",
     "backImage": "/cards/7_2022_700thgoalb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "PH32",
+    "certNumber": "86232469",
+    "certUrl": "https://www.psacard.com/cert/86232469/psa"
   },
   {
     "id": "7_2023firstmiami",
@@ -868,17 +1126,23 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 172)",
+    "gradeLabel": "PSA 10",
     "population": {
-      "atGrade": 172,
-      "kind": "card"
+      "atGrade": 174,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 242,
+      "gems": 174
     },
     "purpose": "The first Inter Miami goal, preserved as a moment in the collection.",
     "description": "",
     "tags": [],
     "frontImage": "/cards/7_2023firstmiami.jpg",
     "backImage": "/cards/7_2023firstmiamib.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "LMB1",
+    "certNumber": "99119843",
+    "certUrl": "https://www.psacard.com/cert/99119843/psa"
   },
   {
     "id": "7_2023miamipink",
@@ -896,10 +1160,13 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "8",
-    "gradeLabel": "PSA 8 (Pop 87)",
+    "gradeLabel": "PSA 8",
     "population": {
-      "atGrade": 87,
-      "kind": "card"
+      "atGrade": 21,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 93,
+      "gems": 1
     },
     "purpose": "Pink on pink. The Inter Miami color match is the reason this copy belongs.",
     "description": "",
@@ -908,7 +1175,10 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     ],
     "frontImage": "/cards/7_2023miamipink.jpg",
     "backImage": "/cards/7_2023miamipinkb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "58",
+    "certNumber": "94386725",
+    "certUrl": "https://www.psacard.com/cert/94386725/psa"
   },
   {
     "id": "7_2024copa",
@@ -932,7 +1202,17 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "tags": [],
     "frontImage": "/cards/7_2024copa.jpg",
     "backImage": "/cards/7_2024copab.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "43",
+    "population": {
+      "atGrade": 1562,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 2975,
+      "gems": 2201
+    },
+    "certNumber": "122327956",
+    "certUrl": "https://www.psacard.com/cert/122327956/psa"
   },
   {
     "id": "7_2025mlsmvp",
@@ -950,16 +1230,22 @@ export const collection: Omit<CollectionCard, 'valueOrder'>[] = [
     "condition": "graded",
     "gradingCompany": "PSA",
     "grade": "10",
-    "gradeLabel": "PSA 10 (Pop 26)",
+    "gradeLabel": "PSA 10",
     "population": {
-      "atGrade": 26,
-      "kind": "card"
+      "atGrade": 486,
+      "kind": "card",
+      "asOf": "2026-11-30",
+      "total": 531,
+      "gems": 486
     },
     "purpose": "The Miami chapter continues, with a card marking back-to-back MVP recognition.",
     "description": "",
     "tags": [],
     "frontImage": "/cards/7_2025mlsmvp.jpg",
     "backImage": "/cards/7_2025mlsmvpb.jpg",
-    "extraImages": []
+    "extraImages": [],
+    "cardNumber": "145",
+    "certNumber": "143975109",
+    "certUrl": "https://www.psacard.com/cert/143975109/psa"
   }
 ];

@@ -30,7 +30,7 @@ const help = [
   ['sort --oldest', 'Order by year, oldest first.'],
   ['sort --newest', 'Order by year, newest first.'],
   ['sort --value', 'Order by relative value.'],
-  ['sort --population', 'Order by recorded population at grade.'],
+  ['sort --pop', 'Order by total population across graders, lowest first.'],
 ];
 const teamName = (card: CollectionCard) => card.club === 'argentina' ? 'ARG' : card.club === 'barcelona' ? 'FCB' : card.club === 'psg' ? 'PSG' : 'MIA';
 export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
@@ -335,7 +335,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               <p role="status">
                 <span className="terminal-live-square" />{String(visible.length).padStart(3, '0')} RECORDS{state.condition !== 'all' ? ` / ${state.condition.toUpperCase()}` : ''}{state.filter !== 'all' ? ` / ${state.filter.toUpperCase()}` : ''}</p>
               <span>{state.layout === 'list' ? 'FILE INDEX' : state.layout === 'focus' ? 'FOCUS VIEW' : 'VISUAL INDEX'}</span>
-            </div>{state.sort === 'population' && state.layout !== 'focus' && <p className="terminal-index-note">POP = RECORDED COUNT AT THE DISPLAYED GRADE. AUTOGRAPH POPULATIONS LABELED “AUTO”. UNKNOWN COUNTS SORT LAST.</p>}{visible.length ? <div ref={index} className={`terminal-records is-${state.layout}`}>{visible.map((card, number) => <button key={card.id} ref={element => {
+            </div>{state.sort === 'population' && state.layout !== 'focus' && <p className="terminal-index-note">SORTED BY TOTAL POPULATION ACROSS GRADERS / LOWEST FIRST / UNKNOWN TOTALS LAST.</p>}{visible.length ? <div ref={index} className={`terminal-records is-${state.layout}`}>{visible.map((card, number) => <button key={card.id} ref={element => {
               if (element)
                 recordButtons.current.set(card.id, element);
               else
@@ -384,7 +384,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         </div>
         <form className="terminal-command-form" onSubmit={event => { event.preventDefault(); run(command); }}>
           <label htmlFor="collection-command" className="terminal-prompt">mc~$</label>
-          <input id="collection-command" ref={input} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="type sort, view --list, or find..." aria-label="Collection command" onKeyDown={event => {
+          <input id="collection-command" ref={input} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="type sort --pop, view --list, or find..." aria-label="Collection command" onKeyDown={event => {
             if (event.key === 'ArrowUp' && history.length) {
               event.preventDefault();
               historyPosition.current = Math.min(historyPosition.current + 1, history.length);
@@ -395,8 +395,9 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               historyPosition.current -= 1;
               setCommand(historyPosition.current ? history[history.length - historyPosition.current] : '');
             }
-            if (event.key === 'Tab' && command && !command.includes(' ')) {
-              const match = terminalCommands.find(item => item.startsWith(command.toLowerCase()));
+            if (event.key === 'Tab' && command) {
+              const options = command.toLowerCase().startsWith('sort ') ? ['sort --pop', 'sort --narrative', 'sort --oldest', 'sort --newest', 'sort --value'] : terminalCommands;
+              const match = options.find(item => item.startsWith(command.toLowerCase()));
               if (match) {
                 event.preventDefault();
                 setCommand(match + ' ');

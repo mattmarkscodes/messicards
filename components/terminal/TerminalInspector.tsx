@@ -4,6 +4,7 @@ import Image from 'next/image';
 import type { CollectionCard, OwnerRecord } from '@/lib/collection-types';
 import { Lightbox } from '@/components/ui/Lightbox';
 import { cardPreviewPath } from '@/lib/card-images';
+import { CardCertificate } from './CardCertificate';
 export function TerminalInspector({ card, side, onSide, onClose, onCommand, ownerRecord, isOwner }: {
   card: CollectionCard;
   side: number;
@@ -89,7 +90,9 @@ export function TerminalInspector({ card, side, onSide, onClose, onCommand, owne
           </div>{card.cardNumber && <div>
             <dt>CARD</dt>
             <dd>#{card.cardNumber}</dd>
-          </div>}<div>
+          </div>}
+          <CardCertificate card={card} />
+          <div>
             <dt>CHAPTER</dt>
             <dd>{card.era}</dd>
           </div>{card.tags.length > 0 && <div>
@@ -101,18 +104,18 @@ export function TerminalInspector({ card, side, onSide, onClose, onCommand, owne
           <div className="terminal-population-grid">
             <div>
               <strong>{card.population?.atGrade ?? '—'}</strong>
-              <span>AT GRADE</span>
+              <span>AT {card.gradingCompany} {card.grade}</span>
             </div>
             <div>
-              <strong>{card.population?.tens ?? (card.grade === '10' && card.population?.kind === 'card' ? card.population.atGrade : '—')}</strong>
-              <span>CARD PSA 10</span>
+              <strong>{card.population?.gems ?? '—'}</strong>
+              <span>TOTAL GEMS</span>
             </div>
             <div>
               <strong>{card.population?.total ?? '—'}</strong>
-              <span>ALL GRADES</span>
+              <span>TOTAL POPULATION</span>
             </div>
           </div>
-          <p>{card.population ? card.population.asOf ? `SNAPSHOT: ${card.population.asOf}` : 'HISTORICAL SNAPSHOT / DATE UNRECORDED' : 'POPULATION NOT RECORDED'}<br />A dash means unknown.</p>
+          {card.population?.asOf && <p>SNAPSHOT: {card.population.asOf}</p>}
         </section>
         {card.description && <details className="terminal-story">
           <summary>READ COLLECTION NOTES <span aria-hidden="true">+</span>

@@ -130,11 +130,18 @@ test('raw and graded filters replace the previous category while preserving sear
   }
 });
 test('population sorting leaves unknown counts last and preserves the source array', () => {
-  const order = cards.map(card => card.id).join(',');
-  const matches = visible(cards, execute('sort population', initial, cards).state);
-  assert.equal(matches[0].population.atGrade, 2);
-  assert.equal(matches.at(-1).population, undefined);
-  assert.equal(cards.map(card => card.id).join(','), order);
+  const sample = [
+    { ...cards[0], population: { atGrade: 1, total: 100, kind: 'card' } },
+    { ...cards[1], population: { atGrade: 3, kind: 'card' } },
+    { ...cards[2], population: { atGrade: 2, total: 12, kind: 'card' } },
+  ];
+  const order = sample.map(card => card.id).join(',');
+  const state = execute('sort --pop', initial, sample).state;
+  const matches = visible(sample, state);
+  assert.equal(matches[0].population.total, 12);
+  assert.equal(matches.at(-1).population.total, undefined);
+  assert.deepEqual(execute('sort --population', initial, sample).state, state);
+  assert.equal(sample.map(card => card.id).join(','), order);
 });
 test('value order is available without exposing prices', () => {
   const result = execute('sort value', initial, cards);

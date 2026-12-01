@@ -1,6 +1,8 @@
 export interface Population {
   atGrade?: number;
-  tens?: number;
+  /** Gem-mint count across multiple grading companies; never inferred from PSA 10s. */
+  gems?: number;
+  /** Total graded population across multiple grading companies. */
   total?: number;
   asOf?: string;
   kind: 'card' | 'autograph';
@@ -24,6 +26,9 @@ export interface CollectionCard {
   gradingCompany?: string;
   grade?: string;
   gradeLabel: string;
+  /** Optional public certificate details, applied from reviewed collector notes. */
+  certNumber?: string;
+  certUrl?: string;
   population?: Population;
   serial?: string;
   series?: 'megacracks';

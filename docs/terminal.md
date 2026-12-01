@@ -15,7 +15,7 @@ and the private owner API are unchanged. Nothing in the terminal language is pas
 | `collection`, `ls`, `dir` | Reset to the full collection |
 | `find mgk 2011` | Search public card facts; plain text also works |
 | `filter argentina` | Filter by all, club, argentina, mgk, raw, graded, color-match, signed, numbered |
-| `sort population` | Sort by narrative, year, newest, population, or relative value |
+| `sort --pop` | Total population across graders, lowest first; unknown totals last. `sort --population` also works. |
 | `open 71bis` | Inspect the true rookie |
 | `open 1/1` | Inspect the one-of-one |
 | `open 3` | Inspect the third current search result |

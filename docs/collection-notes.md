@@ -9,12 +9,14 @@ long description, and a short `purpose`.
 
 Keep card identity, grading, scarcity, and collecting purpose separate. Population
 is context, not an overall score. For a PSA 10, population at 10 matters. For lower
-grades, total graded population and the number of 10s add context when recorded.
+grades, total graded population and total gems across graders add context when recorded.
 Narrative purchases can matter regardless of high population.
 
 - Raw cards use `condition: "raw"`, `gradeLabel: "Raw"`, and no grade or grading
   company. They are first-class collection records.
-- Population counts have optional `atGrade`, `tens`, `total`, and `asOf` fields.
+- Population counts have optional `atGrade`, `gems`, `total`, and `asOf` fields.
+  `atGrade` refers to the stated grading company and owned grade. `gems` and
+  `total` aggregate multiple graders. Never infer total gems from a PSA 10 count.
   Missing counts remain unknown. Existing counts have no known snapshot dates.
 - `population.kind: "autograph"` distinguishes autograph grading populations.
 - `serial` describes print-run numbering, independently of grading population.
@@ -28,6 +30,67 @@ Narrative purchases can matter regardless of high population.
 
 The public `data/value-order.ts` contains IDs ordered for value sorting. Dollar
 amounts belong exclusively in the private ledger. See `owner-access.md`.
+
+## Card Ladder import
+
+The November 29, 2026 export contains 62 entries. All 35 existing site records
+were matched: 34 by certificate against their scans and the black 1/1 by its
+unique set, variation, card number, and PSA 7 grade. All card numbers and grading
+populations are now recorded. The Futera #125 grade was corrected to PSA 9,
+confirmed by both its existing scan and the export.
+
+The export's `Population` is the count at its listed condition. It supplies only
+`population.atGrade`. Total gems and total population across grading companies
+must be supplied separately by the collector. Earlier PSA-only derived gem counts
+were removed after the collector clarified this scope. The first two cards now
+have explicitly supplied aggregate counts and a November 30, 2026 report date.
+The Obsidian count remains an autograph population. The export does not include
+population report dates, so `population.asOf` stays unrecorded. Never substitute
+a purchase date or import date for a report date.
+
+`Investment` and `Date Purchased` fill private cost and purchase date fields.
+Existing collector value estimates, notes, and upgrade plans are preserved;
+the previously unrecorded black 1/1 estimate is filled from `Current Value`.
+Seller/source and valuation dates are not supplied and remain unknown. Import
+provenance is recorded privately, rather than identifying Card Ladder as a seller.
+
+The original CSV, certificate matching, before-import backups, and reconciliation
+are in Git-ignored `.private/imports/cardladder-2026-11-29/`. The reconciliation
+retains the 27 additional export entries for follow-up, including extra copies,
+grades, and variants. They are not automatically published or treated as a
+complete Megacracks target checklist. Only the encrypted owner ledger is tracked.
+
+## Collector notes and certificate links
+
+The collector's completed local notes have been applied to all 35 existing graded
+records. Population snapshots and private valuation dates use November 30, 2026.
+Private costs, dates, valuations, and supplied purchase sources are encrypted;
+relative value sorting was refreshed from those valuations. The inventory remains
+35 records, with 34 PSA cert links and the BGS certificate shown as text. The
+collector explicitly supplied the black 1/1 certificate in these completed notes.
+
+One unresolved entry is Titulómetro #174: its notes list 49 PSA 10s but only four
+total gems (and total population 80). Its gem and total-population fields are held
+pending confirmation; never copy or infer replacements. Purchase sources remain
+unknown for Icons First Goal, 2006 Mundicromo, and 2011–12 Megacracks #53.
+The completed notes themselves are preserved unchanged in `.private/`.
+
+The working update file is `.private/collection-updates.txt`. Its `Known`,
+`Population`, and `Private` lines reflect current project data. The blank
+population fields and `Useful gaps` identify remaining research. Preserve
+everything written under `My updates` when refreshing this file; those notes
+are pending edits and must not silently replace inventory or private records.
+
+`Cert number` and `Cert URL` map to the optional public `certNumber` and `certUrl`
+fields. They are draft inputs until the collector asks to apply the notes.
+Verified scan/export certs are prefilled in the notes. The black 1/1 is left
+blank because its existing scan conceals the cert. Leave its cert unpublished
+until the collector supplies it in their reviewed notes.
+
+The inspector displays a cert number when present. PSA certs link to the matching
+official HTTPS `psacard.com/cert/...` record in a new tab; a missing URL can be
+derived from the number. Mismatched cert URLs and other domains do not become
+links. Non-PSA certs display as text; never send a BGS number to a PSA lookup.
 
 ## Megacracks
 

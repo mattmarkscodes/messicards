@@ -76,7 +76,7 @@ export function getTerminalCards(cards: readonly CollectionCard[], state: Termin
     if (state.sort === 'value')
       return a.valueOrder - b.valueOrder;
     if (state.sort === 'population')
-      return (a.population?.atGrade ?? Infinity) - (b.population?.atGrade ?? Infinity) || a.narrativeOrder - b.narrativeOrder;
+      return (a.population?.total ?? Infinity) - (b.population?.total ?? Infinity) || a.narrativeOrder - b.narrativeOrder;
     return a.narrativeOrder - b.narrativeOrder;
   });
 }
@@ -173,9 +173,9 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
     const aliases: Record<string, TerminalSort> = { narrative: 'narrative', year: 'year', chronological: 'year', oldest: 'year', newest: 'newest', value: 'value', population: 'population', pop: 'population' };
     const option = args.toLowerCase().replace(/^--/, '');
     if (!Object.hasOwn(aliases, option))
-      return reply('Usage: sort --narrative | sort --oldest | sort --newest | sort --value | sort --population', { tone: 'warning' });
+      return reply('Usage: sort --narrative | sort --oldest | sort --newest | sort --value | sort --pop', { tone: 'warning' });
     state.sort = aliases[option];
-    return reply(state.sort === 'value' ? 'Sorted by value order. Dollar amounts remain private.' : state.sort === 'population' ? 'Sorted by recorded population at grade. Unknown counts appear last; autograph populations are labeled separately.' : state.sort === 'year' ? 'Sorted by oldest first.' : `Sorted by ${state.sort}.`);
+    return reply(state.sort === 'value' ? 'Sorted by value order. Dollar amounts remain private.' : state.sort === 'population' ? 'Sorted by total population across graders, lowest first. Unknown totals appear last.' : state.sort === 'year' ? 'Sorted by oldest first.' : `Sorted by ${state.sort}.`);
   }
   if (['open', 'show', 'inspect'].includes(command)) {
     if (!args)
