@@ -15,7 +15,7 @@ export interface TerminalState {
 export interface CommandResult {
   state: TerminalState;
   message: string;
-  effect?: 'clear' | 'owner-login' | 'rain-on' | 'rain-off' | 'flip' | 'logout';
+  effect?: 'clear' | 'minimize' | 'owner-login' | 'rain-on' | 'rain-off' | 'flip' | 'logout';
   tone?: 'normal' | 'warning';
 }
 export const initialTerminalState: TerminalState = {
@@ -35,7 +35,7 @@ export function terminalStateFromQuery(query: Record<string, string>, cards: rea
     selectedId: cards.find(card => card.slug === query.card)?.id ?? null,
   };
 }
-export const terminalCommands = ['collection', 'find', 'filter', 'sort', 'open', 'grails', 'megacracks', 'next', 'prev', 'back', 'flip', 'logout', 'view', 'rain', 'clear', 'help'];
+export const terminalCommands = ['collection', 'find', 'filter', 'sort', 'open', 'grails', 'megacracks', 'next', 'prev', 'back', 'flip', 'logout', 'view', 'rain', 'clear', 'minimize', 'help'];
 function normalized(value: string): string {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -127,6 +127,8 @@ export function executeTerminalCommand(input: string, current: TerminalState, ca
     return reply('Closing owner session…', { effect: 'logout' });
   if (command === 'clear')
     return reply('Terminal cleared. Collection state preserved.', { effect: 'clear' });
+  if (command === 'minimize' && !args)
+    return reply('Command bar minimized. Press / or click the prompt to restore it.', { effect: 'minimize' });
   if (command === 'rain') {
     const option = args.toLowerCase().replace(/^--/, '');
     if (!['on', 'off'].includes(option))

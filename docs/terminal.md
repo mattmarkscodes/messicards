@@ -26,6 +26,7 @@ and the private owner API are unchanged. Nothing in the terminal language is pas
 | `logout` | Close an owner session and clear private records from the terminal |
 | `rain off`, `rain on` | Control the digital rain; respect reduced-motion preferences |
 | `clear` | Clear the transcript, preserving filters |
+| `minimize` | Hide the command bar behind a bottom-right terminal icon; click it or press `/` to restore |
 | `help` | Open the interactive command reference |
 
 Search, filtering, sorting, directory navigation, and inspection also have touch
@@ -36,15 +37,20 @@ do not depend on native lazy loading or responsive image candidate selection.
 `npm run dev` and `npm run build` generate these copies from the original scans
 through `scripts/card-previews.mjs`. Original files are preserved.
 The welcome area collapses after a command to make
-room for results. The command prompt stays available at the bottom of the screen: a centered,
+room for results. The command prompt starts collapsed behind the bottom-right terminal icon.
+Click the icon or press `/` to open it: a centered,
 compact panel on desktop and a full-width bar on phones. The idle state shows
 only the input; command feedback and the expandable log appear after an action.
 Examples and keyboard instructions live in the command reference.
+The minus button, `minimize` command, or Escape hide the entire bar behind a
+44px circular terminal icon fixed to the bottom-right corner of the window on
+desktop and phones. The log and any unfinished input are preserved while
+minimized; clicking the icon or pressing `/` restores and focuses the input.
 
 The masthead cycles MESSI → GOAT → KING with a short hold, backspacing, and
 typing. Reduced-motion preferences and `rain off` keep the title static.
 
-Keyboard: `/` focuses the prompt. Arrow keys and J/K move through the index. Enter
+Keyboard: `/` restores and focuses the prompt; Escape minimizes it outside the inspector. Arrow keys and J/K move through the index. Enter
 opens a selected record. While typing, Up/Down recall command history and Tab
 completes command names. The inspector uses F or Left/Right for card sides, J/K for
 adjacent records, and Escape to close. Standard dialog focus trapping is retained.

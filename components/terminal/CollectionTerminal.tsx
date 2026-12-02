@@ -26,6 +26,7 @@ const help = [
   ['view --focus', 'Show card images without record details.'],
   ['rain --off', 'Disable the digital rain.'],
   ['clear', 'Clear the command log while keeping the collection state.'],
+  ['minimize', 'Shrink the command bar. Press / or click the compact prompt to restore it.'],
   ['sort --narrative', 'Follow the collection narrative.'],
   ['sort --oldest', 'Order by year, oldest first.'],
   ['sort --newest', 'Order by year, newest first.'],
@@ -44,6 +45,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [history, setHistory] = useState<string[]>([]);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [dockMinimized, setDockMinimized] = useState(true);
   const [rain, setRain] = useState(true);
   const [cursor, setCursor] = useState('');
   const [keyboardSelection, setKeyboardSelection] = useState(false);
@@ -51,6 +53,15 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
   const [ownerRecords, setOwnerRecords] = useState<Record<string, OwnerRecord> | null>(null);
   const [ownerStatus, setOwnerStatus] = useState<'public' | 'checking' | 'owner' | 'unconfigured'>('public');
   const input = useRef<HTMLInputElement>(null);
+  const compactPrompt = useRef<HTMLButtonElement>(null);
+  const minimizeDock = useCallback(() => {
+    setDockMinimized(true);
+    requestAnimationFrame(() => compactPrompt.current?.focus({ preventScroll: true }));
+  }, []);
+  const restoreDock = useCallback(() => {
+    setDockMinimized(false);
+    requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+  }, []);
   const historyPosition = useRef(0);
   const recordButtons = useRef(new Map<string, HTMLButtonElement>());
   const index = useRef<HTMLDivElement>(null);
@@ -127,25 +138,27 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
       setRain(true);
     if (result.effect === 'rain-off')
       setRain(false);
+    if (result.effect === 'minimize')
+      minimizeDock();
     if (result.effect === 'flip') {
       const count = (selected?.frontImage ? 1 : 0) + (selected?.backImage ? 1 : 0) + (selected?.extraImages.length ?? 0);
       setSide(previous => (previous + 1) % Math.max(count, 1));
     }
     if (result.effect === 'logout')
       void logout();
-  }, [state, cards, selected, append, logout, router]);
+  }, [state, cards, selected, append, logout, router, minimizeDock]);
   useEffect(() => {
     function keys(event: KeyboardEvent) {
       const target = event.target as HTMLElement;
-      if (state.selectedId || target.closest('dialog') || target.matches('input,textarea,select') || event.metaKey || event.ctrlKey || event.altKey)
+      if (state.selectedId || target.closest('dialog, [contenteditable]:not([contenteditable="false"])') || target.matches('input,textarea,select') || event.metaKey || event.ctrlKey || event.altKey)
         return;
       if (event.key === '/') {
         event.preventDefault();
-        input.current?.focus();
+        restoreDock();
         return;
       }
       if (event.key === 'Escape') {
-        input.current?.blur();
+        minimizeDock();
         return;
       }
       if (state.view === 'help' || visible.length === 0)
@@ -169,7 +182,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
     }
     window.addEventListener('keydown', keys);
     return () => window.removeEventListener('keydown', keys);
-  }, [state.view, state.layout, state.selectedId, visible, activeId, run]);
+  }, [state.view, state.layout, state.selectedId, visible, activeId, run, minimizeDock, restoreDock]);
   useEffect(() => {
     if (initialQuery.owner === '1') void checkOwner();
   }, [initialQuery.owner, checkOwner]);
@@ -295,7 +308,9 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               <span>{description}</span>
             </button>)}<div className="terminal-manual-keys">
               <p>
-                <kbd>/</kbd> focus command</p>
+                <kbd>/</kbd> restore and focus command</p>
+              <p>
+                <kbd>Esc</kbd> minimize command bar</p>
               <p>
                 <kbd>↑ ↓ ← →</kbd> move selection</p>
               <p>
@@ -373,8 +388,9 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         <span>COLLECTED WITH PURPOSE.</span>
       </footer>
     </main>
-    <section className="terminal-command-dock" aria-label="Collection command terminal">
-      <div className="terminal-command-inner">{historyOpen && <div className="terminal-transcript" role="log" aria-label="Command log">{entries.length ? entries.map((entry, number) => <div key={number}>
+    <section className={dockMinimized ? 'terminal-command-launcher' : 'terminal-command-dock'} aria-label="Collection command terminal">
+      {dockMinimized && <button ref={compactPrompt} className="terminal-command-restore" onClick={restoreDock} aria-label="Restore command bar (/)" aria-expanded={false} aria-controls="terminal-command-panel" title="Restore command bar (/)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 6 6 6-6 6M13 18h6" /></svg></button>}
+      <div id="terminal-command-panel" className="terminal-command-inner" hidden={dockMinimized}>{historyOpen && <div className="terminal-transcript" role="log" aria-label="Command log">{entries.length ? entries.map((entry, number) => <div key={number}>
         <p>
           <span>mc~$</span> {entry.command}</p>
         <p className={entry.warning ? 'terminal-warning' : ''}>{entry.message}</p>
@@ -384,7 +400,7 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
         </div>
         <form className="terminal-command-form" onSubmit={event => { event.preventDefault(); run(command); }}>
           <label htmlFor="collection-command" className="terminal-prompt">mc~$</label>
-          <input id="collection-command" ref={input} autoFocus autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="type sort --pop, view --list, or find..." aria-label="Collection command" onKeyDown={event => {
+          <input id="collection-command" ref={input} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="search" value={command} onChange={event => { setCommand(event.target.value); historyPosition.current = 0; }} placeholder="type sort --pop, view --list, or find..." aria-label="Collection command" onKeyDown={event => {
             if (event.key === 'ArrowUp' && history.length) {
               event.preventDefault();
               historyPosition.current = Math.min(historyPosition.current + 1, history.length);
@@ -404,10 +420,12 @@ export function CollectionTerminal({ cards, targets, initialQuery = {} }: {
               }
             }
             if (event.key === 'Escape') {
-              setCommand('');
-              input.current?.blur();
+              event.preventDefault();
+              event.stopPropagation();
+              minimizeDock();
             }
           }} />
+          <button type="button" className="terminal-command-minimize" onClick={minimizeDock} aria-label="Minimize command bar (Escape)" aria-expanded={true} aria-controls="terminal-command-panel" title="Minimize command bar (Escape)">−</button>
         </form>
 
       </div>

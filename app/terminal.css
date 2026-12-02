@@ -182,6 +182,11 @@
 .terminal-command-dock { position: fixed; z-index: 60; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 48px); max-width: 760px; border: 1px solid var(--t-line-bright); background: #061009f7; backdrop-filter: blur(18px); box-shadow: 0 8px 35px #0006; padding: 10px 15px; }
 .terminal-command-dock:focus-within { border-color: var(--t-green); }
 .terminal-command-inner { min-width: 0; }
+.terminal-command-inner[hidden] { display: none; }
+.terminal-command-launcher { position: fixed; z-index: 60; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); width: 44px; height: 44px; border: 1px solid var(--t-line-bright); border-radius: 50%; background: #061009f7; box-shadow: 0 4px 18px #0006; }
+.terminal-command-restore { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: var(--t-green); }
+.terminal-command-minimize { flex-shrink: 0; width: 44px; min-height: 44px; border: 0; background: transparent; color: var(--t-muted); font-size: 22px; }
+.terminal-command-minimize:hover, .terminal-command-restore:hover { color: var(--t-green); background: #ffffff08; }
 .terminal-last-response[hidden] { display: none; }
 .terminal-last-response { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 37px; font-size: 10px; color: #8fa998; padding: 8px 0; }
 .terminal-last-response>span { line-height: 1.6; }
