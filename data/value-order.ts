@@ -9,6 +9,7 @@ export const valueOrder: string[] = [
   "5_2021obsidianauto",
   "4_2018redblue",
   "4_2006firstwc",
+  "4_2006firstwc2",
   "4_2014wc",
   "6_2023champions150",
   "1_2013firstgoal",

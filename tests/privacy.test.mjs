@@ -39,8 +39,13 @@ const context=action=>({params:Promise.resolve({action})});
 const request=(action,body={},origin='https://messicards.com')=>new Request(`https://messicards.com/api/owner/${action}`,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
 
 test('public projection excludes financial and private fields from every card',()=>{
-  const {getCollection}=loader()('@/lib/collection');const cards=getCollection();
-  assert.equal(cards.length,35);assert.equal(new Set(cards.map(c=>c.id)).size,35);assert.equal(new Set(cards.map(c=>c.slug)).size,35);
+  const load=loader();
+  const cards=load('@/lib/collection').getCollection();
+  const {collection}=load('@/data/collection');
+  assert.deepEqual(new Set(cards.map(card=>card.id)),new Set(collection.map(card=>card.id)));
+  assert.equal(cards.length,collection.length);
+  assert.equal(new Set(cards.map(card=>card.id)).size,cards.length);
+  assert.equal(new Set(cards.map(card=>card.slug)).size,cards.length);
   const banned=['value','cost','purchaseDate','source','upgrade','notes','budget'];
   for(const card of cards){for(const key of banned)assert.equal(Object.hasOwn(card,key),false,`${card.id} exposes ${key}`);assert.equal(typeof card.valueOrder,'number');}
   assert.equal(cards.filter(c=>c.grail).length,2);
