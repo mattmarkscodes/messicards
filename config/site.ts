@@ -30,12 +30,12 @@ const siteConfig: SiteConfig = {
       title: "Emergence",
     },
     {
-      id: "dominance",
-      title: "Dominance",
-    },
-    {
       id: "international-pursuit",
       title: "International Pursuit",
+    },
+    {
+      id: "dominance",
+      title: "Dominance",
     },
     {
       id: "culmination",

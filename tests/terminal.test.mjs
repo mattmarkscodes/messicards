@@ -13,7 +13,7 @@ function readModule(file) {
 const { executeTerminalCommand: execute, getTerminalCards: visible, initialTerminalState: initial, terminalStateFromQuery: fromQuery, terminalCommands } = readModule('../lib/terminal-commands.ts');
 const { collection } = readModule('../data/collection.ts');
 const { valueOrder } = readModule('../data/value-order.ts');
-const cards = collection.map(card => ({ ...card, valueOrder: valueOrder.indexOf(card.id) }));
+const cards = collection.map((card, index) => ({ ...card, valueOrder: valueOrder.includes(card.id) ? valueOrder.indexOf(card.id) : valueOrder.length + index }));
 
 test('public card links open the matching terminal inspector for every card', () => {
   for (const card of cards) {
@@ -30,7 +30,7 @@ test('Megacracks links open the terminal checklist with the requested scope', ()
   const base = fromQuery({ section: 'megacracks' }, cards);
   assert.equal(base.view, 'megacracks');
   assert.equal(base.checklist, 'base');
-  assert.equal(visible(cards, base).length, 9);
+  assert.equal(visible(cards, base).length, 14);
   assert.equal(fromQuery({ section: 'megacracks', checklist: 'all' }, cards).checklist, 'all');
 });
 test('existing public search links preserve filters, sort, condition, and list view', () => {
@@ -44,14 +44,15 @@ test('existing public search links preserve filters, sort, condition, and list v
 });
 
 test('find by set and year returns the correct owned copy', () => {
-  const result = execute('find mgk 2011', initial, cards);
+  const result = execute('find mgk 2011-12 #53', initial, cards);
   const matches = visible(cards, result.state);
   assert.equal(matches.length, 1);
   assert.equal(matches[0].id, '2011-12_mgk');
   assert.equal(matches[0].grade, '6');
 });
 test('plain phone search and punctuation-insensitive rookie lookup work', () => {
-  assert.equal(visible(cards, execute('2011 mgk', initial, cards).state)[0].id, '2011-12_mgk');
+  assert.equal(visible(cards, execute('2011-12 mgk #53', initial, cards).state)[0].id, '2011-12_mgk');
+  assert.equal(visible(cards, execute('2011-12 mgk', initial, cards).state).length, 3);
   assert.equal(execute('open 71bis', initial, cards).state.selectedId, '1_04megacracks_71bis');
   assert.equal(execute('open 1/1', initial, cards).state.selectedId, '7_oneofone');
 });
@@ -97,8 +98,8 @@ test('only the two designated cards are grails', () => {
   assert.equal(matches.some(card => card.id === '5_2021obsidianauto'), false);
 });
 test('the main Megacracks run excludes commemorative sets but the MGK filter includes them', () => {
-  assert.equal(visible(cards, execute('megacracks', initial, cards).state).length, 9);
-  assert.equal(visible(cards, execute('filter mgk', initial, cards).state).length, 11);
+  assert.equal(visible(cards, execute('megacracks', initial, cards).state).length, 14);
+  assert.equal(visible(cards, execute('filter mgk', initial, cards).state).length, 16);
   assert.equal(execute('megacracks full', initial, cards).state.checklist, 'all');
 });
 test('raw filter reports an unindexed inventory rather than asserting missing ownership', () => {
@@ -197,12 +198,12 @@ test('the hidden owner keyword only requests navigation and is absent from autoc
   assert.equal(execute('vault card',initial,cards).effect,undefined);
 });
 test('opening, flipping, and closing a record preserve the current result set', () => {
-  const search = execute('find mgk 2011', initial, cards).state;
+  const search = execute('find mgk 2011-12 #53', initial, cards).state;
   const opened = execute('open 1', search, cards).state;
   assert.equal(execute('flip', opened, cards).effect, 'flip');
   const closed = execute('back', opened, cards).state;
   assert.equal(closed.selectedId, null);
-  assert.equal(closed.query, 'mgk 2011');
+  assert.equal(closed.query, 'mgk 2011-12 #53');
   assert.equal(visible(cards, closed).length, 1);
   assert.equal(initial.query, '');
 });

@@ -2,8 +2,9 @@
 
 ## Public inventory
 
-`data/collection.ts` is authoritative for the website. It contains 35 verified
-records migrated from the previous chapter files. Every record has a permanent
+`data/collection.ts` is authoritative for the website. It contains 36 earlier
+records and 16 new photo-based draft records added in December 2026, for 52
+total. Every record has a permanent
 `id`, a shareable `slug`, structured card facts, front/back images, an optional
 long description, and a short `purpose`.
 
@@ -26,10 +27,25 @@ Narrative purchases can matter regardless of high population.
 - Chapter order is controlled in `config/site.ts`; `narrativeOrder` controls
   ordering within a chapter. The chapter is a grouping, not the inventory's file
   structure.
+- `docs/narrative-order-review.md` is the collector-reviewed ordering worksheet.
+  Its December 2026 order places International Pursuit before Dominance and
+  moves eight records between chapters. The six revised card names were applied
+  to public titles and, where applicable, matching set and short titles.
 - Keep purchase details and upgrade plans out of all public record fields.
 
-The public `data/value-order.ts` contains IDs ordered for value sorting. Dollar
-amounts belong exclusively in the private ledger. See `owner-access.md`.
+The public `data/value-order.ts` contains IDs ordered for value sorting. The
+16 photo-based records have been merged into that relative order using the
+collector's December 2026 estimates. Dollar amounts belong exclusively in
+the private ledger. See `owner-access.md`.
+
+The 16 new photo-based records have draft public descriptions based on their
+backs, including translated Spanish copy. The original front/back pairs are in
+`cards-to-be-added/`; optimized full-slab images are in `public/cards/`. The
+private worksheet `.private/new-cards-intake.md` supplied all 16 dated
+population snapshots and owner estimates, now applied to the public records
+and encrypted owner ledger respectively. Its corrections identify the Poderes
+and Mega Podium inserts as 2011–12; their permanent card IDs stay unchanged.
+Unfilled purchase dates and the Red Pitch Kings purchase cost remain unknown.
 
 ## Card Ladder import
 
