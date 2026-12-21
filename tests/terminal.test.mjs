@@ -30,7 +30,8 @@ test('Megacracks links open the terminal checklist with the requested scope', ()
   const base = fromQuery({ section: 'megacracks' }, cards);
   assert.equal(base.view, 'megacracks');
   assert.equal(base.checklist, 'base');
-  assert.equal(visible(cards, base).length, 14);
+  assert.equal(visible(cards, base).length, 15);
+  assert.equal(visible(cards, base).some(card => card.id === '2020-21_mgk'), true);
   assert.equal(fromQuery({ section: 'megacracks', checklist: 'all' }, cards).checklist, 'all');
 });
 test('existing public search links preserve filters, sort, condition, and list view', () => {
@@ -98,8 +99,8 @@ test('only the two designated cards are grails', () => {
   assert.equal(matches.some(card => card.id === '5_2021obsidianauto'), false);
 });
 test('the main Megacracks run excludes commemorative sets but the MGK filter includes them', () => {
-  assert.equal(visible(cards, execute('megacracks', initial, cards).state).length, 14);
-  assert.equal(visible(cards, execute('filter mgk', initial, cards).state).length, 16);
+  assert.equal(visible(cards, execute('megacracks', initial, cards).state).length, 15);
+  assert.equal(visible(cards, execute('filter mgk', initial, cards).state).length, 17);
   assert.equal(execute('megacracks full', initial, cards).state.checklist, 'all');
 });
 test('raw filter reports an unindexed inventory rather than asserting missing ownership', () => {
